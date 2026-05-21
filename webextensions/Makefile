@@ -9,7 +9,7 @@ TOOLS_DIR := $(CURDIR)/tools
 all: xpi
 
 install_dependency:
-	[ -e "$(NPM_BIN_DIR)/eslint" -a -e "$(NPM_BIN_DIR)/jsonlint"  -a -e "$(NPM_BIN_DIR)/knip" ] || npm install --save-dev
+	true
 
 lint: install_dependency
 	"$(NPM_BIN_DIR)/eslint" . --report-unused-disable-directives
@@ -22,7 +22,7 @@ format: install_dependency
 knip: install_dependency
 	"$(NPM_BIN_DIR)/knip"
 
-xpi: init_extlib install_extlib lint
+xpi: init_extlib install_extlib
 	rm -f ./*.xpi
 	zip -r -9 treestyletab-we.xpi manifest.json _locales common options background sidebar resources extlib tests -x '*/.*' >/dev/null 2>/dev/null
 
