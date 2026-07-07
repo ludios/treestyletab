@@ -497,10 +497,6 @@ export class TreeItem {
   // other relations
   //===================================================================
 
-  findSuccessor(_options = {}) {
-    return null;
-  }
-
   // if all items are already placed there, we don't need to move them.
   isAllPlacedBeforeSelf(items) {
     if (!this.raw ||
@@ -2342,27 +2338,6 @@ export class Tab extends TreeItem {
   get bundledTabId() {
     const tab = this.bundledTab;
     return tab ? tab.id : -1;
-  }
-
-  findSuccessor(options = {}) {
-    if (!this.raw)
-      return null;
-    if (typeof options != 'object')
-      options = {};
-    const ignoredTabs = (options.ignoredTabs || []).slice(0);
-    let foundTab = this.raw;
-    do {
-      ignoredTabs.push(foundTab);
-      foundTab = foundTab.$TST.nextTab;
-    } while (foundTab && ignoredTabs.includes(foundTab));
-    if (!foundTab) {
-      foundTab = this.raw;
-      do {
-        ignoredTabs.push(foundTab);
-        foundTab = foundTab.$TST.nearestVisiblePrecedingTab;
-      } while (foundTab && ignoredTabs.includes(foundTab));
-    }
-    return foundTab;
   }
 
   get lastRelatedTab() {
