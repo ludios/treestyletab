@@ -19,6 +19,9 @@ function log(...args) {
   internalLogger('common/Window', ...args);
 }
 
+function* emptyIterator() {
+}
+
 export default class Window {
   constructor(windowId, tabGroups) {
     const alreadyTracked = TabsStore.windows.get(windowId);
@@ -160,44 +163,80 @@ export default class Window {
     this.pinnedContainerClassList = null;
   }
 
+  // Returns the position of the tab in this.order.
+  // O(1) when the invariant `this.order[tab.index] == tab.id` holds (it is
+  // actively maintained by trackTab/detachTab/syncTabsOrder), with an O(N)
+  // indexOf fallback for transient states while the invariant is being
+  // restored. Returns -1 for unknown tabs, like Array.prototype.indexOf.
+  positionInOrder(tabId) {
+    const tab = this.tabs.get(tabId);
+    if (tab &&
+        this.order[tab.index] === tabId)
+      return tab.index;
+    return this.order.indexOf(tabId);
+  }
+
   getOrderedTabs(startId, endId, tabs) {
-    const orderedIds = this.sliceOrder(startId, endId);
-    tabs = tabs || this.tabs;
-    return (function*() {
-      for (const id of orderedIds) {
-        const tab = tabs.get(id);
-        if (tab)
-          yield tab;
-      }
-    }).call(this);
-  }
-
-  getReversedOrderedTabs(startId, endId, tabs) {
-    const orderedIds = this.sliceOrder(startId, endId, this.order.slice(0).reverse());
-    tabs = tabs || this.tabs;
-    return (function*() {
-      for (const id of orderedIds) {
-        const tab = tabs.get(id);
-        if (tab)
-          yield tab;
-      }
-    }).call(this);
-  }
-
-  sliceOrder(startId, endId, orderedIds) {
-    if (!orderedIds)
-      orderedIds = this.order;
+    const order = this.order;
+    let start = 0;
     if (startId) {
       if (!this.tabs.has(startId))
-        return [];
-      orderedIds = orderedIds.slice(orderedIds.indexOf(startId));
+        return emptyIterator();
+      const position = this.positionInOrder(startId);
+      // mimic Array.prototype.slice(-1) for tabs tracked but missing from
+      // the order, just in case
+      start = position < 0 ? order.length - 1 : position;
     }
     if (endId) {
       if (!this.tabs.has(endId))
-        return [];
-      orderedIds = orderedIds.slice(0, orderedIds.indexOf(endId) + 1);
+        return emptyIterator();
+      const endPosition = this.positionInOrder(endId);
+      if (endPosition < start) // this also covers "endId is missing from the order"
+        return emptyIterator();
     }
-    return orderedIds;
+    tabs = tabs || this.tabs;
+    return (function*() {
+      for (let i = start, maxi = order.length; i < maxi; i++) {
+        const id  = order[i];
+        const tab = tabs.get(id);
+        if (tab)
+          yield tab;
+        if (id === endId)
+          return;
+      }
+    })();
+  }
+
+  getReversedOrderedTabs(startId, endId, tabs) {
+    const order = this.order;
+    let start = order.length - 1;
+    if (startId) {
+      if (!this.tabs.has(startId))
+        return emptyIterator();
+      const position = this.positionInOrder(startId);
+      // mimic Array.prototype.slice(-1) on the reversed array for tabs
+      // tracked but missing from the order, just in case
+      start = position < 0 ? 0 : position;
+    }
+    if (endId) {
+      if (!this.tabs.has(endId))
+        return emptyIterator();
+      const endPosition = this.positionInOrder(endId);
+      if (endPosition < 0 ||
+          endPosition > start)
+        return emptyIterator();
+    }
+    tabs = tabs || this.tabs;
+    return (function*() {
+      for (let i = start; i > -1; i--) {
+        const id  = order[i];
+        const tab = tabs.get(id);
+        if (tab)
+          yield tab;
+        if (id === endId)
+          return;
+      }
+    })();
   }
 
   trackTab(tab) {
@@ -259,7 +298,12 @@ export default class Window {
     tab.$TST.detach();
     this.tabs.delete(tabId);
     const order = this.order;
-    const index = order.indexOf(tab.id);
+    // O(1) via the invariant `order[tab.index] == tab.id`, with an O(N)
+    // indexOf fallback for transient states. We cannot use positionInOrder()
+    // here because the tab is already deleted from this.tabs.
+    const index = order[tab.index] === tab.id ?
+      tab.index :
+      order.indexOf(tab.id);
     if (index < 0) // the tab is not tracked yet!
       return;
     order.splice(index, 1);
