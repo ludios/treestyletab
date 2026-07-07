@@ -115,7 +115,7 @@ export default class Window {
         element.parentNode.removeChild(element);
     }
     if (this.pinnedContainerElement) {
-      const element = this.element;
+      const element = this.pinnedContainerElement;
       if (element.parentNode && !element.hasChildNodes())
         element.parentNode.removeChild(element);
     }
@@ -317,7 +317,7 @@ export default class Window {
           if (this.tabs &&
               this.tabs.size == 0)
             this.destroy();
-        }, (configs.collapseDuration, 1000) * 5);
+        }, Math.max(configs.collapseDuration, 1000) * 5);
       }
     }
     else {
