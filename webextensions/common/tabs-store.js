@@ -183,7 +183,10 @@ function* getMatchedTabsIterator(tabsInStore, query, offset) {
 }
 
 function matchedWithQuery(tab, query) {
-  for (const attribute of MATCHING_ATTRIBUTES) {
+  // query.$matchingAttributes is precomputed by fixupQuery(); the fallback
+  // covers direct callers which did not pass through query()/queryAll().
+  const attributes = query.$matchingAttributes || MATCHING_ATTRIBUTES;
+  for (const attribute of attributes) {
     if (attribute in query &&
         !matched(tab[attribute], query[attribute]))
       return false;
@@ -331,6 +334,18 @@ function fixupQuery(query) {
        query.pinned) &&
       !('living' in query))
     query.living = true;
+  if (!query.$matchingAttributes) {
+    // Precompute the attributes actually constrained by this query, so that
+    // matchedWithQuery() doesn't have to probe all of MATCHING_ATTRIBUTES
+    // (and their inverted variants) again for every single scanned tab.
+    const attributes = [];
+    for (const attribute of MATCHING_ATTRIBUTES) {
+      if (attribute in query ||
+          `!${attribute}` in query)
+        attributes.push(attribute);
+    }
+    query.$matchingAttributes = attributes;
+  }
 }
 
 
