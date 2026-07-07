@@ -435,7 +435,14 @@ export async function reserveToCacheTree(windowId, trigger) {
     trigger = new Error().stack;
 
   log('reserveToCacheTree for window ', windowId, stack(trigger));
-  TabsInternalOperation.clearCache(win.lastWindowCacheOwner);
+  if (!win.waitingToCacheTree) {
+    // Invalidate the now-stale cache when a flush window opens. While a
+    // flush is already pending the cache is known to be cleared, so we can
+    // skip the browser.sessions.removeTabValue round trips (one per cache
+    // key) which otherwise fire for every single tab event during bulk
+    // operations like closing or moving a large tree.
+    TabsInternalOperation.clearCache(win.lastWindowCacheOwner);
+  }
 
   if (trigger)
     reserveToCacheTree.triggers.add(trigger);
@@ -443,6 +450,7 @@ export async function reserveToCacheTree(windowId, trigger) {
   if (win.waitingToCacheTree)
     clearTimeout(win.waitingToCacheTree);
   win.waitingToCacheTree = setTimeout(() => {
+    win.waitingToCacheTree = null;
     const triggers = [...reserveToCacheTree.triggers];
     reserveToCacheTree.triggers.clear();
     cacheTree(windowId, triggers);
