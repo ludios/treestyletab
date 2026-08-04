@@ -1,0 +1,99 @@
+# Tab open/close latency at 4000 tabs (2026-08-04)
+
+Investigation of why opening or closing a tab still took a few hundred
+milliseconds with ~4000 tabs, after the earlier round of query
+optimizations (`db9f8166b`, `16152e8f3`, `a85d00e4f`). Measured in a real
+Firefox 153 under Xvfb, with TST loaded as a temporary add-on from
+`webextensions/` and a 4001-tab window (discarded tabs), using the
+harness in [`harness/`](harness/).
+
+Two metrics per operation, both captured by a driver extension sharing
+the WebExtensions process main thread with the TST background page and
+sidebar:
+
+- **apiMs** — the `browser.tabs.create()` / `remove()` promise round trip.
+- **settleMs** — from operation start until the extension-process event
+  loop has been quiet (8 consecutive 25ms timers with <8ms lag), i.e. all
+  TST JS plus sidebar style/layout triggered by the operation.
+
+## Baseline
+
+| scenario | apiMs (avg) | settleMs (avg) |
+|---|---|---|
+| create at end, inactive | 138 | 353 |
+| create at end, active | 152 | 370 |
+| create child of active | 146 | 376 |
+| remove active | 23 | 140 |
+| remove inactive | 29 | 143 |
+
+## Where the time went (Gecko profiler, 1ms sampling, symbolicated)
+
+Per tab open:
+
+| cost | location | culprit |
+|---|---|---|
+| ~140ms | parent process | Servo restyle + flex relayout of the **native XUL tab strip** (4000 `<tab>` elements) inside the `tabs.create` implementation; the parent main thread is 159/160ms busy during the API round trip. Same story on close (~114ms layout flush + ~107ms styles). Not TST code. |
+| ~56ms | sidebar | The smooth-scroll animation: each `requestAnimationFrame` step called `renderVirtualScrollViewport(position)` directly with an empty trigger set, which failed the `scrollOnly` test and re-collected **all** renderable items every frame (~6ms × ~10 frames per 150ms animation). |
+| ~27ms | background | `saveTreeStructure()` (debounced 150ms, fires after every open/close/move/attach/detach/collapse) passed a 4001-element array to `browser.sessions.setWindowValue()`; the WebExtensions schema layer walks such values property-by-property through cross-compartment Xray wrappers before cloning. |
+| ~6ms | sidebar | `getItemRect()` re-collected all renderable items on every rect-cache miss (at least twice per open: scroll-delta calculation + `isItemInViewport`). |
+| ~19ms | sidebar | Style/layout for actually inserting the row — legitimate work. |
+
+The extension process is otherwise mostly idle inside the window;
+"settle" stays high because debounced follow-ups (tree-structure save,
+session cache flush) keep interrupting the quiet period.
+
+## Fixes landed
+
+- `6489c10ac` — store the tree structure as a JSON string
+  (`js::Stringify` ~2ms in-compartment instead of ~25ms of Xray walking;
+  `loadTreeStructure()` still accepts legacy arrays).
+- `47d824b54` — treat an empty trigger set as scroll-only in
+  `renderVirtualScrollViewport()` (every tabs/tree modification is
+  reported via `reserveToRenderVirtualScrollViewport()` with a trigger,
+  so an empty set means only the scroll position changed), and cache
+  sticky-candidate items under the same invariant. Per-frame animation
+  cost drops from ~6ms to ~0.2ms.
+- `c8552edb6` — memoize the renderable-id lists used by `getItemRect()`
+  with the same lifetime as the existing rect cache.
+
+## After the fixes
+
+| scenario | apiMs (avg) | settleMs (avg) | settleMs before |
+|---|---|---|---|
+| create at end, inactive | 137 | 151 | 353 |
+| create at end, active | 136 | 146 | 370 |
+| create child of active | 140 | 195 | 376 |
+| remove active | 31 | 69 | 140 |
+| remove inactive | 30 | 67 | 143 |
+
+Functional checks in the live browser: attach via `openerTabId`,
+`collapse-tree` / `expand-tree` / `scroll-to-tab` via the TST API, and
+tree states all behave as before.
+
+## The remaining ~140ms is the native tab strip
+
+A/B test of hiding `#TabsToolbar` in the same session:
+
+| native tab strip | `tabs.create` round trip |
+|---|---|
+| visible | ~137ms |
+| `visibility: collapse` | ~130–144ms — **no improvement**, the 4000 tab frames stay in style/layout |
+| `display: none` | **~30ms** |
+
+The common userChrome.css recipe using `visibility: collapse` does not
+avoid the restyle/reflow cost at all. For large tab counts use:
+
+```css
+#TabsToolbar { display: none !important; }
+```
+
+With all fixes plus `display: none`, opens measured ~30–90ms end to end
+and closes ~25–30ms at 4001 tabs.
+
+## Remaining known costs (small)
+
+- `extractMatchedTabs` / `getOrderedTabs` sweeps from event handling,
+  ~8–10ms per open scattered across handlers.
+- Sidebar row insert style/layout, ~19ms per open.
+- Debounced background-cache session flush ~500ms after each event burst
+  (invisible to the user, but shows up in event-loop lag measurements).
