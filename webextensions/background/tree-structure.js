@@ -77,10 +77,14 @@ async function saveTreeStructure(windowId) {
     return;
 
   const structure = TreeBehavior.getTreeStructureFromTabs(Tab.getAllTabs(windowId));
+  // The structure is stored as a JSON string: passing a large object graph
+  // to the API would be validated and cloned item by item through
+  // cross-compartment wrappers, which costs tens of milliseconds for
+  // thousands of tabs.
   await browser.sessions.setWindowValue(
     windowId,
     Constants.kWINDOW_STATE_TREE_STRUCTURE,
-    structure
+    JSON.stringify(structure)
   ).catch(ApiTabs.createErrorSuppressor());
 }
 
@@ -115,7 +119,9 @@ export async function loadTreeStructure(windows, restoredFromCacheResults) {
     const tabs = Tab.getAllTabs(win.id);
     let windowStateCompletelyApplied = false;
     try {
-      const structure = await browser.sessions.getWindowValue(win.id, Constants.kWINDOW_STATE_TREE_STRUCTURE).catch(ApiTabs.createErrorHandler());
+      let structure = await browser.sessions.getWindowValue(win.id, Constants.kWINDOW_STATE_TREE_STRUCTURE).catch(ApiTabs.createErrorHandler());
+      if (typeof structure == 'string') // saved as a JSON string (see saveTreeStructure)
+        structure = JSON.parse(structure);
       let uniqueIds = tabs.map(tab => tab.$TST.uniqueId || '?');
       MetricsData.add('loadTreeStructure: read stored data');
       if (structure &&
