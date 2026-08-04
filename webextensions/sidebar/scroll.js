@@ -86,9 +86,11 @@ const mOutOfViewTabNotifier = document.querySelector('#out-of-view-tab-notifier'
 let mTabbarSpacerSize = 0;
 
 const mCachedItemRects = new Map();
+const mCachedRenderableIdLists = new Map();
 
 export function clearItemRectCache() {
   mCachedItemRects.clear();
+  mCachedRenderableIdLists.clear();
 }
 
 
@@ -642,25 +644,7 @@ export function getItemRect(item, { afterAnimation } = {}) {
   if (mCachedItemRects.has(cacheKey))
     return mCachedItemRects.get(cacheKey);
 
-  let renderableItems;
-  if (afterAnimation) {
-    // We need to ignore preceding "going to be collapsed" tabs on determination of the
-    // final tab position.
-    const calculationTargetTabs = TabsStore.scrollPositionCalculationTargetTabsInWindow.get(item.windowId);
-    // On the other hand, preceding "going to be expanded" tabs are naturally included
-    // in the "renderable" tabs (because they are still visible in the tab bar).
-    const sourceRenderableItems = getRenderableTreeItems(item.windowId);
-    // So, we can get the collection of finally visible tabs with "renderable tabs" - "collapsing tabs".
-    renderableItems = mapAndFilter(sourceRenderableItems, item => {
-      if (item.type == 'tab' && !calculationTargetTabs.has(item.id)) {
-        return undefined;
-      }
-      return item.id;
-    });
-  }
-  else {
-    renderableItems = getRenderableTreeItems(item.windowId).map(item => item.id);
-  }
+  const renderableItems = getRenderableItemIdsForRectCalculation(!!afterAnimation, item.windowId);
   const itemSize       = Size.getTabHeight();
   const scrollBox      = getScrollBoxFor(item);
   const scrollBoxRect  = Size.getScrollBoxRect(scrollBox);
@@ -698,6 +682,36 @@ export function getItemRect(item, { afterAnimation } = {}) {
   };
   mCachedItemRects.set(cacheKey, rect);
   return rect;
+}
+
+// Collecting renderable items over thousands of tabs is expensive, so the
+// result is cached with the same lifetime as mCachedItemRects.
+function getRenderableItemIdsForRectCalculation(afterAnimation, windowId) {
+  const cached = mCachedRenderableIdLists.get(afterAnimation);
+  if (cached)
+    return cached;
+
+  let renderableItemIds;
+  if (afterAnimation) {
+    // We need to ignore preceding "going to be collapsed" tabs on determination of the
+    // final tab position.
+    const calculationTargetTabs = TabsStore.scrollPositionCalculationTargetTabsInWindow.get(windowId);
+    // On the other hand, preceding "going to be expanded" tabs are naturally included
+    // in the "renderable" tabs (because they are still visible in the tab bar).
+    const sourceRenderableItems = getRenderableTreeItems(windowId);
+    // So, we can get the collection of finally visible tabs with "renderable tabs" - "collapsing tabs".
+    renderableItemIds = mapAndFilter(sourceRenderableItems, item => {
+      if (item.type == 'tab' && !calculationTargetTabs.has(item.id)) {
+        return undefined;
+      }
+      return item.id;
+    });
+  }
+  else {
+    renderableItemIds = getRenderableTreeItems(windowId).map(item => item.id);
+  }
+  mCachedRenderableIdLists.set(afterAnimation, renderableItemIds);
+  return renderableItemIds;
 }
 
 configs.$addObserver(key => {
