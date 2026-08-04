@@ -300,7 +300,12 @@ function renderVirtualScrollViewport(scrollPosition = undefined) {
 
   const outOfScreenPages = configs.outOfScreenTabsRenderingPages;
   const staticRendering  = outOfScreenPages < 0;
-  const scrollOnly       = triggers.size == 1 && triggers.has('scroll');
+  // An empty triggers set means nothing has changed since the last
+  // rendering: all modifications of the tabs/tree are reported via
+  // reserveToRenderVirtualScrollViewport() with a trigger, so direct calls
+  // (e.g. per-frame renderings from a smooth scroll animation) can safely
+  // reuse the previously collected items.
+  const scrollOnly       = triggers.size == 0 || (triggers.size == 1 && triggers.has('scroll'));
   const skipRefreshItems = staticRendering && scrollOnly;
 
   const itemSize           = Size.getRenderedTabHeight();
@@ -364,7 +369,7 @@ function renderVirtualScrollViewport(scrollPosition = undefined) {
     onVirtualScrollViewportUpdated.dispatch(resized);
   }
 
-  const stickyItems = updateStickyItems(renderableItems, { staticRendering, skipRefreshItems });
+  const stickyItems = updateStickyItems(renderableItems, { scrollOnly });
 
   if (skipRefreshItems) {
     log('renderVirtualScrollViewport: skip re-rendering of items, rendered = ', renderableItems);
@@ -508,7 +513,7 @@ let mLastStickyItemIdsAbove = new Set();
 let mLastStickyItemIdsBelow = new Set();
 let mLastCanBeStickyItems;
 
-function updateStickyItems(renderableItems, { staticRendering, skipRefreshItems } = {}) {
+function updateStickyItems(renderableItems, { scrollOnly } = {}) {
   const itemSize       = Size.getRenderedTabHeight();
   const windowId       = TabsStore.getCurrentWindowId();
   const scrollPosition = mScrollPosition;
@@ -521,10 +526,13 @@ function updateStickyItems(renderableItems, { staticRendering, skipRefreshItems 
   const stickyItemIdsBelow = new Set();
   const stickyItems = [];
 
-  const canBeStickyItems = skipRefreshItems && mLastCanBeStickyItems || renderableItems.filter(item => item.$TST.canBecomeSticky);
+  // Sticky candidacy depends only on the tabs/tree state, not on the
+  // scroll position, so we can reuse the last result until something
+  // is changed. (See also the comment for "scrollOnly" in
+  // renderVirtualScrollViewport().)
+  const canBeStickyItems = scrollOnly && mLastCanBeStickyItems || renderableItems.filter(item => item.$TST.canBecomeSticky);
   log('canBeStickyItems ', canBeStickyItems);
-  if (staticRendering)
-    mLastCanBeStickyItems = canBeStickyItems;
+  mLastCanBeStickyItems = canBeStickyItems;
 
   const removedOrCollapsedTabsCount = parseInt(mNormalScrollBox.querySelector(`.${Constants.kTABBAR_SPACER}`).dataset.removedOrCollapsedTabsCount || 0);
   for (const item of canBeStickyItems.slice(0).reverse()) { // first try: find bottom sticky items from bottom
