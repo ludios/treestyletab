@@ -427,7 +427,7 @@ async function renderVirtualScrollViewport(scrollPosition = undefined) {
     onVirtualScrollViewportUpdated.dispatch(resized);
   }
 
-  const stickyItems = updateStickyItems(renderableItems, { scrollOnly });
+  const stickyItems = updateStickyItems(renderableItems, { scrollOnly, skipRefreshItems });
 
   if (skipRefreshItems) {
     log('renderVirtualScrollViewport: skip re-rendering of items, rendered = ', renderableItems);
@@ -571,7 +571,7 @@ let mLastStickyItemIdsAbove = new Set();
 let mLastStickyItemIdsBelow = new Set();
 let mLastCanBeStickyItems;
 
-function updateStickyItems(renderableItems, { scrollOnly } = {}) {
+function updateStickyItems(renderableItems, { scrollOnly, skipRefreshItems } = {}) {
   const itemSize       = Size.getRenderedTabHeight();
   const windowId       = TabsStore.getCurrentWindowId();
   const scrollPosition = mScrollPosition;
@@ -587,8 +587,12 @@ function updateStickyItems(renderableItems, { scrollOnly } = {}) {
   // Sticky candidacy depends only on the tabs/tree state, not on the
   // scroll position, so we can reuse the last result until something
   // is changed. (See also the comment for "scrollOnly" in
-  // renderVirtualScrollViewport().)
-  const canBeStickyItems = scrollOnly && mLastCanBeStickyItems || renderableItems.filter(item => item.$TST.canBecomeSticky);
+  // renderVirtualScrollViewport().) Auto-sticky states are the exception:
+  // they can change with no trigger (e.g. "active", which the sidebar
+  // updates by itself), so we need to collect candidates again while any
+  // of them is registered, unless items are not going to be refreshed.
+  const reusable = skipRefreshItems || (scrollOnly && TreeItem.allAutoStickyStates.size == 0);
+  const canBeStickyItems = reusable && mLastCanBeStickyItems || renderableItems.filter(item => item.$TST.canBecomeSticky);
   log('canBeStickyItems ', canBeStickyItems);
   mLastCanBeStickyItems = canBeStickyItems;
 
