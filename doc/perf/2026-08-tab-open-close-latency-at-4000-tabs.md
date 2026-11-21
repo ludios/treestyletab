@@ -16,6 +16,14 @@ sidebar:
   loop has been quiet (8 consecutive 25ms timers with <8ms lag), i.e. all
   TST JS plus sidebar style/layout triggered by the operation.
 
+Note added 2026-11-21: the rows for an active tab below are suspect. In
+a fresh profile, Firefox 160 opens a window-modal welcome dialog that
+blocks every tab switch, and the harness set no pref against it before
+`36cb78360ece`. Whether Firefox 153 showed it in these runs isn't known,
+but "active" rows that match the "inactive" ones fit tabs that never
+switched: with switching working (Firefox 160, 4001 tabs, this fork),
+removing the active tab took 75ms of apiMs and an inactive one 7ms.
+
 ## Baseline
 
 | scenario | apiMs (avg) | settleMs (avg) |
