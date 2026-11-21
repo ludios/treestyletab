@@ -89,7 +89,7 @@ When there are multiple good ways to implement something, especially involving s
 
 # This fork
 
-This repository is a fork of upstream Tree Style Tab (remote `origin`, branch `trunk`); the fork's work is on `prime`, which is pushed to the remote `gh`. Changes should stay upstreamable: follow the surrounding upstream code's style (2-space indentation, single quotes, `else` and `catch` on the line after the `}`, `function(` and `catch(` without a space, object values aligned with spaces, the rules in `webextensions/eslint.config.mjs`). New strings go in both `_locales/en/messages.json` and `_locales/ja/messages.json`, as upstream does; the other locales come from GitLocalize.
+This repository is a fork of upstream Tree Style Tab (github.com/piroor/treestyletab, branch `trunk`; the remote `origin` in the user's checkout); the fork's work is on `prime`, pushed to github.com/ludios/treestyletab (the remote `gh`). The local `trunk` branch has commits of the user's own, so compare with `origin/trunk`, not `trunk`. Changes should stay upstreamable: follow the surrounding upstream code's style (2-space indentation, single quotes, `else` and `catch` on the line after the `}`, `function(` and `catch(` without a space, object values aligned with spaces, the rules in `webextensions/eslint.config.mjs`). Add new strings to `webextensions/_locales/en/messages.json`, and to `ja` as upstream usually does.
 
 The user keeps 4000+ tabs in one window, so work that grows with the number of tabs on every tab event is this fork's main concern. Measure performance changes in a real Firefox with `doc/perf/harness/` (see its README), and put the before/after numbers in the commit message. `doc/perf/2026-08-tab-open-close-latency-at-4000-tabs.md` says where the time went in 2026-08; most of what remains is Firefox laying out its own tab strip, not TST.
 
@@ -98,22 +98,32 @@ The user keeps 4000+ tabs in one window, so work that grows with the number of t
 The extension is `webextensions/`, a Manifest V2 WebExtension with no bundler: its ES modules load as they are, importing each other by absolute paths such as `/common/common.js`.
 
 - `background/`: the background page. `api-tabs-listener.js` receives the `browser.tabs` events, the `handle-*.js` modules react to them, `tree.js` attaches and detaches tabs, and `tree-structure.js` saves the tree to the session store and restores it.
-- `sidebar/`: the tree panel, a virtually scrolled list (`scroll.js`, `sidebar-items.js`). Every change to the tabs or the tree reaches its rendering through `reserveToRenderVirtualScrollViewport({ trigger })` or `clearItemRectCache()`, so a render with no triggers means only the scroll position changed; the caches in `scroll.js` rely on that.
+- `sidebar/`: the tree panel, a virtually scrolled list (`scroll.js`, `sidebar-items.js`). A change to the tabs or the tree must call `reserveToRenderVirtualScrollViewport({ trigger })`: a render with no triggers reuses the item lists that the last render collected (`clearItemRectCache()` drops only the item rect caches).
 - `common/`: shared by both. The tab model is `TreeItem.js`, `tabs-store.js` (the tabs and windows, and queries on them) and `Window.js` (each window's tab order); `common.js` has the configs and their defaults; `tst-api.js` is the API that other add-ons use.
 - `options/` is the options page; `resources/` has the icons, the group tab page and the dialogs.
-- `extlib/` is generated and ignored by git: `make` fills it from the git submodules in `submodules/` and from `node_modules/`. Change a library in its submodule, not there.
-- `tests/` is an in-browser suite (`tests/runner.html` in the installed extension). It isn't a check: in the harness it hangs partway through, on upstream's `trunk` too, and its hidden-tab tests need the optional `tabHide` permission.
+- `extlib/` is generated and ignored by git: `make` fills it from the git submodules in `submodules/` (checking them out at the commits this repository records) and from `node_modules/`, so don't edit it.
+- `tests/` is an in-browser suite: `tests/runner.html` in the installed extension, where `runner.html?testName,/^testMove/` runs only the tests named or matched. It isn't a check: in the harness the whole suite hangs partway through, on upstream's `trunk` too, and its hidden-tab tests need the optional `tabHide` permission.
 
 # Before committing
 
 In the top directory, run:
 
-	make lint
 	make
+	make lint
 
-`make lint` runs eslint and jsonlint and must report 0 errors. Its 200 or so `no-dead-event-listener` warnings are there on a clean checkout too (the rule reports both ends of every listener and dispatch pair); any other warning is new. `make` regenerates `extlib/` and builds `treestyletab-we.xpi`, copying it to the top directory, where git doesn't ignore it: don't commit it, nor `webextensions/pnpm-lock.yaml` (upstream's lockfile is `package-lock.json`). `make knip` fails in this checkout, whose `node_modules` lacks `oxc-resolver`'s native binding for Linux.
+`make` regenerates `extlib/` (without which lint can't resolve the `/extlib/` imports) and builds `treestyletab-we.xpi`, copying it to the top directory. `make lint` runs eslint and jsonlint, and must report no errors and no warnings.
 
-To try a change in Firefox, install `webextensions/` as a temporary add-on, e.g. with the harness's `node send.js install`.
+In a fresh clone (such as a `git clone --shared` copy), install `node_modules/` first, flat and with upstream's recorded versions:
+
+	(cd webextensions && pnpm import && pnpm install --frozen-lockfile --config.node-linker=hoisted)
+
+The `no-dead-event-listener` lint rule finds the project three directories up from its own file, so with pnpm's default symlinked layout it scans the wrong directory and warns about some 200 listeners and dispatches that are fine; a symlink to another checkout's `node_modules/` makes it scan that checkout. `make knip` isn't a check: it exits with status 1, listing unused files, dependencies and exports, as it does on upstream's `trunk`.
+
+`treestyletab-we.xpi` and `webextensions/pnpm-lock.yaml` (made by `pnpm import`; upstream's lockfile is `package-lock.json`) are always untracked here: don't commit them, and don't count them as changes that another session made.
+
+To try a change in Firefox, start the harness (`node doc/perf/harness/harness.js`, see its README), then install the extension as a temporary add-on with an absolute path:
+
+	node doc/perf/harness/send.js install "$PWD/webextensions"
 
 # Using git safely
 
