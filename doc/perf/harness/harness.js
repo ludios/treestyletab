@@ -96,6 +96,8 @@ user_pref("extensions.update.enabled", false);
 user_pref("browser.region.update.enabled", false);
 user_pref("captivedetect.canonicalURL", "");
 user_pref("network.connectivity-service.enabled", false);
+user_pref("browser.preonboarding.enabled", false);
+user_pref("termsofuse.bypassNotification", true);
 `;
   fs.writeFileSync(path.join(PROFILE, 'user.js'), prefs);
 }
