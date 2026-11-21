@@ -22,6 +22,13 @@ async function settle(t0, capMs = 20000) {
   return performance.now() - t0;
 }
 
+// A window-modal dialog in the browser window (e.g. Firefox's first-run
+// welcome dialog) blocks every tab switch without any error.
+function assertActive(tab) {
+  if (!tab.active)
+    throw new Error(`tab ${tab.id} was not activated: is a modal dialog open in the browser window?`);
+}
+
 const out = [];
 async function timeOp(name, fn) {
   performance.mark(name + '-start');
@@ -51,6 +58,7 @@ const bIds = [];
 for (let i = 0; i < reps; i++)
   await timeOp(`B-create-end-active-${i}`, async () => {
     const t = await browser.tabs.create({ url: 'about:blank', active: true, windowId: win });
+    assertActive(t);
     bIds.push(t.id);
   });
 
@@ -60,6 +68,7 @@ for (let i = 0; i < reps; i++)
   await timeOp(`C-create-child-active-${i}`, async () => {
     const cur = (await browser.tabs.query({ windowId: win, active: true }))[0];
     const t = await browser.tabs.create({ url: 'about:blank', active: true, windowId: win, openerTabId: cur.id });
+    assertActive(t);
     cIds.push(t.id);
   });
 

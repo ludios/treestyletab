@@ -72,6 +72,11 @@ so use official Firefox binaries.
 - The geckoProfiler WebExtension API only works if the extension id is
   listed in the `extensions.geckoProfiler.acceptedExtensionIds` pref
   (harness.js sets it for the driver).
+- A window-modal dialog in the browser window blocks every tab switch:
+  `browser.tabs.update(id, { active: true })` resolves with
+  `active: false` and nothing follows the active tab. Firefox's first-run
+  welcome dialog is one (harness.js sets prefs against it, but `--attach`
+  doesn't write prefs); `gDialogBox.isOpen` in browser chrome tells.
 - Extension pages reject `new Function` unless the manifest CSP includes
   `'unsafe-eval'`.
 - Screenshots of the Xvfb root window (`gm import`) show remote-process
