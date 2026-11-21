@@ -102,7 +102,7 @@ The extension is `webextensions/`, a Manifest V2 WebExtension with no bundler: i
 - `common/`: shared by both. The tab model is `TreeItem.js`, `tabs-store.js` (the tabs and windows, and queries on them) and `Window.js` (each window's tab order); `common.js` has the configs and their defaults; `tst-api.js` is the API that other add-ons use.
 - `options/` is the options page; `resources/` has the icons, the group tab page and the dialogs.
 - `extlib/` is generated and ignored by git: `make` fills it from the git submodules in `submodules/` (checking them out at the commits this repository records) and from `node_modules/`, so don't edit it.
-- `tests/` is an in-browser suite: `tests/runner.html` in the installed extension, where `runner.html?testName,/^testMove/` runs only the tests named or matched. It isn't a check: in the harness the whole suite hangs partway through, on upstream's `trunk` too, and its hidden-tab tests need the optional `tabHide` permission.
+- `tests/` is an in-browser suite: `tests/runner.html` in the installed extension, where `runner.html?testName,/^testMove/` runs only the tests named or matched. Open it in a selected tab of the harness's Firefox and read `#results`: one `.`, `F` or `E` per test, then `Done.`. It isn't a clean check, so compare its failures with those of `origin/trunk` built the same way: on upstream's `trunk` of 2026-11 (34bc68a77) most of `test-close-parent-behavior.js` fails (22 of its 25 tests, 21 with this fork's commits), and the hidden-tab tests need the optional `tabHide` permission. (The suite used to hang partway through in the harness: Firefox's welcome dialog was blocking tab switches.)
 
 # Before committing
 
