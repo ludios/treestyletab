@@ -1643,11 +1643,12 @@ async function scrollByMessage(message, params = {}) {
 }
 
 CollapseExpand.onUpdating.addListener((item, options) => {
-  if (!configs.scrollToExpandedTree)
-    return;
+  clearItemRectCache();
   if (!item.pinned) {
     reserveToRenderVirtualScrollViewport({ trigger: 'collapseExpand' });
   }
+  if (!configs.scrollToExpandedTree)
+    return;
   if (options.last)
     scrollToItem(item, {
       anchor:            options.anchor,
@@ -1656,11 +1657,12 @@ CollapseExpand.onUpdating.addListener((item, options) => {
 });
 
 CollapseExpand.onUpdated.addListener((item, options) => {
-  if (!configs.scrollToExpandedTree)
-    return;
+  clearItemRectCache();
   if (!item.pinned) {
     reserveToRenderVirtualScrollViewport({ trigger: 'collapseExpand' });
   }
+  if (!configs.scrollToExpandedTree)
+    return;
   if (options.last)
     scrollToItem(item, {
       anchor:            options.anchor,
