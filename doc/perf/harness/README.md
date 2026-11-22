@@ -5,7 +5,10 @@ open/close latency, and captures/analyzes Gecko profiles with per-operation
 attribution. Used for the 2026-08 investigation
 ([../2026-08-tab-open-close-latency-at-4000-tabs.md](../2026-08-tab-open-close-latency-at-4000-tabs.md)).
 Requires only Node.js (22 or later), Python 3, Xvfb, Firefox and (from
-util-linux) `setpriv`, on Linux.
+util-linux) `setpriv`, on Linux. `firefox` on `PATH` must exec the
+browser, as Mozilla's builds and NixOS's wrapper do, not fork it: the
+harness takes the process it spawns to be Firefox, and that's the one
+that it kills and that dies with it.
 
 ## How it works
 
