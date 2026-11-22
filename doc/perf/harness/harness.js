@@ -35,7 +35,10 @@ const logStream = fs.createWriteStream(path.join(OUT, 'harness.log'), { flags: '
 function log(...args) {
   const line = `[${new Date().toISOString()}] ${args.join(' ')}`;
   console.log(line);
-  logStream.write(line + '\n');
+  // A write after quit() ended the stream would destroy it, dropping the
+  // lines that it hasn't written yet.
+  if (!logStream.writableEnded)
+    logStream.write(line + '\n');
 }
 
 /* ---------------- driver command plumbing ---------------- */
