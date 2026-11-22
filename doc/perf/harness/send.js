@@ -26,7 +26,9 @@ function post(urlPath, body, deadline = Date.now() + STARTING_MS) {
     });
     req.setTimeout(900000);
     req.on('error', e => {
-      if (e.code !== 'ECONNREFUSED')
+      if (e.code === 'ECONNRESET')
+        reject(new Error('the harness exited before answering; ../runs/harness.log says why'));
+      else if (e.code !== 'ECONNREFUSED')
         reject(e);
       else if (Date.now() < deadline)
         setTimeout(() => post(urlPath, body, deadline).then(resolve, reject), 100);
