@@ -4,8 +4,8 @@ Drives a real Firefox with TST and thousands of tabs, measures tab
 open/close latency, and captures/analyzes Gecko profiles with per-operation
 attribution. Used for the 2026-08 investigation
 ([../2026-08-tab-open-close-latency-at-4000-tabs.md](../2026-08-tab-open-close-latency-at-4000-tabs.md)).
-Requires only Node.js, Python 3, Xvfb, Firefox and (from util-linux)
-`setpriv`, on Linux.
+Requires only Node.js (22 or later), Python 3, Xvfb, Firefox and (from
+util-linux) `setpriv`, on Linux.
 
 ## How it works
 
