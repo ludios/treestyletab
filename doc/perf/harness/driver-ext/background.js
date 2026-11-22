@@ -3,7 +3,7 @@
    as the TST background page and sidebar. */
 'use strict';
 
-const SERVER = 'http://127.0.0.1:8931';
+// SERVER (the control server's URL) is in config.js, which harness.js writes.
 const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));

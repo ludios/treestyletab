@@ -1,15 +1,25 @@
 /* usage: node send.js drive <file.js> [json-params] [timeoutMs]
           node send.js chrome <file.js>
-          node send.js install <path> */
+          node send.js install <path>
+          node send.js quit
+   Talks to the harness that this checkout's harness.js started. */
 'use strict';
 const fs = require('fs');
 const http = require('http');
+const path = require('path');
 
-function post(path, body) {
+const STATE_FILE = path.join(__dirname, '..', 'runs', 'harness.json');
+
+function controlPort() {
+  try { return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')).port; }
+  catch (e) { throw new Error(`no harness is running from this checkout: ${e.message}`); }
+}
+
+function post(urlPath, body) {
   return new Promise((resolve, reject) => {
     const data = JSON.stringify(body);
     const req = http.request({
-      host: '127.0.0.1', port: 8931, path, method: 'POST',
+      host: '127.0.0.1', port: controlPort(), path: urlPath, method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data) },
     }, res => {
       let out = '';
@@ -37,6 +47,8 @@ function post(path, body) {
     console.log(await post('/chrome', { code }));
   } else if (mode === 'install') {
     console.log(await post('/install', { path: arg }));
+  } else if (mode === 'quit') {
+    console.log(await post('/quit', {}));
   } else {
     console.error('unknown mode');
     process.exit(1);
