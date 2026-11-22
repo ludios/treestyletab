@@ -291,7 +291,7 @@ async function handle(req, res) {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({
         driverSeen, queued: cmdQueue.length, pending: pending.size,
-        ...info, xvfbPid: xvfb && xvfb.pid, firefoxPid: firefox && firefox.pid,
+        ...info, pid: process.pid, xvfbPid: xvfb && xvfb.pid, firefoxPid: firefox && firefox.pid,
       })); return;
     }
     if (req.method === 'POST' && url.pathname === '/quit') {
