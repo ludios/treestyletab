@@ -165,7 +165,6 @@ export async function removeTabs(tabs, { keepDescendants, keepDescendantsBehavio
     for (const tab of tabs) {
       win.internalClosingTabs.add(tab.id);
       tab.$TST.addState(Constants.kTAB_STATE_TO_BE_REMOVED);
-      clearCache(tab);
       if (keepDescendants) {
         win.keepDescendantsTabs.add(tab.id);
         if (keepDescendantsBehavior)
@@ -259,15 +258,6 @@ export function clearOldActiveStateInWindow(windowId, exception) {
     Tab.onUnactivated.dispatch(oldTab);
   }
   return Array.from(oldTabs);
-}
-
-export function clearCache(tab) {
-  if (!tab)
-    return;
-  const errorHandler = ApiTabs.createErrorSuppressor(ApiTabs.handleMissingTabError);
-  for (const key of Constants.kCACHE_KEYS) {
-    browser.sessions.removeTabValue(tab.id, key).catch(errorHandler);
-  }
 }
 
 // Note: this treats the first specified tab as active.

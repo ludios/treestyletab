@@ -18,7 +18,6 @@ import {
 import * as ApiTabs from '/common/api-tabs.js';
 import * as CacheStorage from '/common/cache-storage.js';
 import * as Constants from '/common/constants.js';
-import * as TabsInternalOperation from '/common/tabs-internal-operation.js';
 import * as TabsStore from '/common/tabs-store.js';
 import * as TabsUpdate from '/common/tabs-update.js';
 import * as UniqueId from '/common/unique-id.js';
@@ -91,7 +90,6 @@ export async function restoreWindowFromEffectiveWindowCache(windowId, options = 
       signatureGeneratedFromCache
     });
     cache = cachedSignature = null;
-    TabsInternalOperation.clearCache(owner);
     MetricsData.add('restoreWindowFromEffectiveWindowCache: validity check: signature failed.');
   }
   else {
@@ -117,7 +115,6 @@ export async function restoreWindowFromEffectiveWindowCache(windowId, options = 
       cache.version != kCONTENTS_VERSION ||
       !signatureMatchResult.matched) {
     log(`restoreWindowFromEffectiveWindowCache for ${windowId}: no effective cache`);
-    TabsInternalOperation.clearCache(owner);
     MetricsData.add('restoreWindowFromEffectiveWindowCache: validity check: actual signature failed.');
     return false;
   }
@@ -435,14 +432,6 @@ export async function reserveToCacheTree(windowId, trigger) {
     trigger = new Error().stack;
 
   log('reserveToCacheTree for window ', windowId, stack(trigger));
-  if (!win.waitingToCacheTree) {
-    // Invalidate the now-stale cache when a flush window opens. While a
-    // flush is already pending the cache is known to be cleared, so we can
-    // skip the browser.sessions.removeTabValue round trips (one per cache
-    // key) which otherwise fire for every single tab event during bulk
-    // operations like closing or moving a large tree.
-    TabsInternalOperation.clearCache(win.lastWindowCacheOwner);
-  }
 
   if (trigger)
     reserveToCacheTree.triggers.add(trigger);
@@ -450,7 +439,6 @@ export async function reserveToCacheTree(windowId, trigger) {
   if (win.waitingToCacheTree)
     clearTimeout(win.waitingToCacheTree);
   win.waitingToCacheTree = setTimeout(() => {
-    win.waitingToCacheTree = null;
     const triggers = [...reserveToCacheTree.triggers];
     reserveToCacheTree.triggers.clear();
     cacheTree(windowId, triggers);
@@ -498,11 +486,6 @@ async function cacheTree(windowId, triggers) {
 // update cache on events
 
 Tab.onCreated.addListener((tab, _info = {}) => {
-  if (!tab.$TST.previousTab) { // it is a new cache owner
-    const win = TabsStore.windows.get(tab.windowId);
-    if (win.lastWindowCacheOwner)
-      TabsInternalOperation.clearCache(win.lastWindowCacheOwner);
-  }
   reserveToCacheTree(tab.windowId, 'tab created');
 });
 
@@ -548,8 +531,6 @@ Tab.onWindowRestoring.addListener(async ({ windowId, restoredCount }) => {
 });
 
 Tab.onRemoved.addListener((tab, info) => {
-  if (!tab.$TST.previousTab) // the tab was the cache owner
-    TabsInternalOperation.clearCache(tab);
   wait(0).then(() => {
   // "Restore Previous Session" closes some tabs at first, so we should not clear the old cache yet.
   // See also: https://dxr.mozilla.org/mozilla-central/rev/5be384bcf00191f97d32b4ac3ecd1b85ec7b18e1/browser/components/sessionstore/SessionStore.jsm#3053
@@ -558,8 +539,6 @@ Tab.onRemoved.addListener((tab, info) => {
 });
 
 Tab.onMoved.addListener((tab, info) => {
-  if (info.fromIndex == 0) // the tab is not the cache owner anymore
-    TabsInternalOperation.clearCache(tab);
   reserveToCacheTree(info.windowId, 'tab moved');
 });
 
@@ -587,7 +566,6 @@ Tree.onAttached.addListener((tab, _info) => {
 });
 
 Tree.onDetached.addListener((tab, _info) => {
-  TabsInternalOperation.clearCache(tab);
   wait(0).then(() => {
     // "Restore Previous Session" closes some tabs at first and it causes tree changes, so we should not clear the old cache yet.
     // See also: https://dxr.mozilla.org/mozilla-central/rev/5be384bcf00191f97d32b4ac3ecd1b85ec7b18e1/browser/components/sessionstore/SessionStore.jsm#3053
@@ -600,8 +578,6 @@ Tab.onPinned.addListener(tab => {
 });
 
 Tab.onUnpinned.addListener(tab => {
-  if (tab.$TST.previousTab) // the tab was the cache owner
-    TabsInternalOperation.clearCache(tab);
   reserveToCacheTree(tab.windowId, 'tab unpinned');
 });
 
@@ -632,16 +608,13 @@ function onConfigChange(key) {
     case 'useCachedTree':
     case 'persistCachedTree':
       browser.windows.getAll({
-        populate:    true,
         windowTypes: ['normal']
       }).then(windows => {
         for (const win of windows) {
-          const owner = win.tabs[win.tabs.length - 1];
           if (configs[key]) {
             reserveToCacheTree(win.id, 'config change');
           }
           else {
-            TabsInternalOperation.clearCache(owner);
             window.location.reload();
           }
         }
