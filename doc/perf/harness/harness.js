@@ -141,6 +141,7 @@ function startXvfb() {
       out += d;
       if (out.endsWith('\n')) resolve(':' + out.trim());
     });
+    xvfb.once('error', reject);
     xvfb.once('exit', code => reject(new Error(`Xvfb exited with ${code}`)));
   });
 }
