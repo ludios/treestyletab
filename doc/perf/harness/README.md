@@ -4,7 +4,8 @@ Drives a real Firefox with TST and thousands of tabs, measures tab
 open/close latency, and captures/analyzes Gecko profiles with per-operation
 attribution. Used for the 2026-08 investigation
 ([../2026-08-tab-open-close-latency-at-4000-tabs.md](../2026-08-tab-open-close-latency-at-4000-tabs.md)).
-Requires only Node.js, Python 3, Xvfb and Firefox.
+Requires only Node.js, Python 3, Xvfb, Firefox and (from util-linux)
+`setpriv`, on Linux.
 
 ## How it works
 
@@ -12,14 +13,14 @@ Requires only Node.js, Python 3, Xvfb and Firefox.
   (remote debugging enabled, prefs preconfigured), then installs
   `driver-ext/` as a temporary add-on over the remote debugging protocol
   (`rdp.js` is a minimal RDP client — temporary add-ons need no signing,
-  so release Firefox works). Its control API, Firefox's debugger server
-  and Xvfb take whatever port and display are free; it records them and
-  the pids in `../runs/harness.json`, which `send.js` reads, so
-  harnesses in different checkouts (a reviewer's clone, say) never
-  cross. A second harness from the same checkout refuses to start.
-  `--attach` reconnects to the Firefox recorded there, after the harness
-  process died.
-- `driver-ext/` long-polls the control server and evaluates JS sent to it.
+  so release Firefox works). Firefox's debugger server and Xvfb take
+  whatever port and display are free, and both die with the harness,
+  however it dies. `send.js` talks to it over an abstract unix socket
+  named after its checkout (`control-socket.js`), so harnesses in
+  different checkouts (a reviewer's clone, say) never cross, and a
+  second harness from the same checkout refuses to start.
+- `driver-ext/` long-polls the harness (on a TCP port that harness.js
+  writes into a copy of it) and evaluates JS sent to it.
   It has the `tabs` and `geckoProfiler` permissions and a CSP with
   `unsafe-eval`. Crucially it runs in the same WebExtensions process main
   thread as the TST background page *and* the TST sidebar, so its
@@ -32,12 +33,13 @@ Requires only Node.js, Python 3, Xvfb and Firefox.
     (parent process) via RDP;
   - `node send.js install <dir>` — install a temporary add-on
     (this is how TST itself is loaded, directly from `webextensions/`);
+  - `node send.js status` — the ports, `DISPLAY` and pids;
   - `node send.js quit` — stop the harness, Firefox and Xvfb.
 
 ## Typical session
 
 ```sh
-node harness.js &                      # wait for "READY" in ../runs/harness.log
+node harness.js &                      # wait for "READY" in its output
 node send.js drive cmds/populate.js '{"count":4000}' 600000
 node send.js install /path/to/treestyletab/webextensions
 node send.js chrome cmds/open-sidebar.js
@@ -81,12 +83,12 @@ so use official Firefox binaries.
 - A window-modal dialog in the browser window blocks every tab switch:
   `browser.tabs.update(id, { active: true })` resolves with
   `active: false` and nothing follows the active tab. Firefox's first-run
-  welcome dialog is one (harness.js sets prefs against it, but `--attach`
-  doesn't write prefs); `gDialogBox.isOpen` in browser chrome tells.
+  welcome dialog is one (harness.js sets prefs against it);
+  `gDialogBox.isOpen` in browser chrome tells.
 - Extension pages reject `new Function` unless the manifest CSP includes
   `'unsafe-eval'`.
 - Screenshots of the Xvfb root window (`gm import`, with `DISPLAY` from
-  `../runs/harness.json`) show remote-process content (web pages, the
+  `node send.js status`) show remote-process content (web pages, the
   sidebar panel) as blank — that is a capture artifact, not a rendering
   failure.
 - `measure.js`'s settleMs includes debounced follow-up work (e.g. the

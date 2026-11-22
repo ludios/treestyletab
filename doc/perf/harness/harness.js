@@ -1,14 +1,15 @@
 /* TST perf harness.
    - Spawns Xvfb + Firefox with a fresh profile and RDP enabled, on a free
-     display and free ports, which it records in ../runs/harness.json
-     (with the pids) for send.js and --attach. One harness runs from each
-     checkout at a time.
+     display and a free port. Both die with the harness, however it dies.
    - Installs the driver extension (temporary add-on).
+   - Serves send.js on this checkout's control socket (control-socket.js),
+     which keeps a second harness from starting here, and the driver on a
+     free TCP port.
    - HTTP control API for the operator:
        POST /drive    {code, params?, timeoutMs?}  -> eval in driver ext, returns {result|error}
        POST /chrome   {code}                       -> eval in browser chrome (parent process)
        POST /install  {path}                       -> installTemporaryAddon
-       GET  /status
+       GET  /status                                -> ports, display, pids
        POST /quit
    - Endpoints used by the driver extension:
        GET  /next     (long poll)   POST /result   POST /upload/<name> (binary)
@@ -20,12 +21,12 @@ const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
 const { RDP } = require('./rdp.js');
+const CONTROL_SOCKET = require('./control-socket.js');
 
 const BASE = path.dirname(__filename);
 const OUT = path.join(BASE, '..', 'runs');
 const PROFILE = path.join(BASE, '..', 'ff-profile');
-const STATE_FILE = path.join(OUT, 'harness.json');
-// a copy of driver-ext/ that knows the control port
+// a copy of driver-ext/ that knows the driver server's port
 const DRIVER = path.join(PROFILE, 'tst-perf-driver');
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -67,8 +68,8 @@ function driveEval(code, params, timeoutMs = 600000) {
 }
 
 /* ---------------- process management ---------------- */
-// { pid, port, rdpPort, display, xvfbPid, firefoxPid }, as in STATE_FILE
-let state;
+let xvfb, firefox;
+const info = {}; // { driverPort, rdpPort, display }
 const rdp = new RDP();
 rdp.log = (...a) => log('RDP', ...a);
 
@@ -110,28 +111,12 @@ user_pref("termsofuse.bypassNotification", true);
 function writeDriver() {
   fs.cpSync(path.join(BASE, 'driver-ext'), DRIVER, { recursive: true });
   fs.writeFileSync(path.join(DRIVER, 'config.js'),
-    `const SERVER = 'http://127.0.0.1:${state.port}';\n`);
+    `const SERVER = 'http://127.0.0.1:${info.driverPort}';\n`);
 }
 
-function saveState() {
-  fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
-}
-
-function readState() {
-  try { return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); }
-  catch (e) { return null; }
-}
-
-// Whether process `pid` is running with `needle` in its command line
-// (so a reused pid doesn't count).
-function isRunning(pid, needle) {
-  try { return fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8').includes(needle); }
-  catch (e) { return false; }
-}
-
-function stopBrowser({ firefoxPid, xvfbPid }, signal) {
-  if (isRunning(firefoxPid, PROFILE)) process.kill(firefoxPid, signal);
-  if (isRunning(xvfbPid, 'Xvfb')) process.kill(xvfbPid, signal);
+// Spawns a process that gets SIGTERM when the harness dies.
+function spawnChild(command, args, options) {
+  return spawn('setpriv', ['--pdeathsig', 'TERM', '--', command, ...args], options);
 }
 
 // A port that was free a moment ago, for Firefox's debugger server.
@@ -147,9 +132,8 @@ function freePort() {
 
 // Starts Xvfb on a free display, which it writes to fd 3 when it's ready.
 function startXvfb() {
-  const xvfb = spawn('Xvfb', ['-displayfd', '3', '-screen', '0', '1600x1200x24'],
+  xvfb = spawnChild('Xvfb', ['-displayfd', '3', '-screen', '0', '1600x1200x24'],
     { stdio: ['ignore', 'ignore', 'ignore', 'pipe'] });
-  state.xvfbPid = xvfb.pid;
   log('Xvfb started, pid', xvfb.pid);
   return new Promise((resolve, reject) => {
     let out = '';
@@ -161,36 +145,37 @@ function startXvfb() {
   });
 }
 
+// Exits once the log is written; Firefox and Xvfb go with the harness.
+function quit(status) {
+  logStream.end(() => process.exit(status));
+}
+
 process.on('unhandledRejection', e => log('unhandledRejection:', (e && e.stack) || e));
 process.on('uncaughtException', e => log('uncaughtException:', (e && e.stack) || e));
 
-const ATTACH = process.argv.includes('--attach');
-
 async function startBrowser() {
-  state.display = await startXvfb();
-  state.rdpPort = await freePort();
+  info.display = await startXvfb();
+  info.rdpPort = await freePort();
   writePrefs();
   writeDriver();
-  const firefox = spawn('firefox', [
+  firefox = spawnChild('firefox', [
     '--no-remote', '--new-instance',
     '--profile', PROFILE,
-    '--start-debugger-server', String(state.rdpPort),
+    '--start-debugger-server', String(info.rdpPort),
     'about:blank',
   ], {
-    env: { ...process.env, DISPLAY: state.display, MOZ_ENABLE_WAYLAND: '0', MOZ_CRASHREPORTER_DISABLE: '1' },
+    env: { ...process.env, DISPLAY: info.display, MOZ_ENABLE_WAYLAND: '0', MOZ_CRASHREPORTER_DISABLE: '1' },
     stdio: ['ignore',
       fs.openSync(path.join(OUT, 'firefox.stdout.log'), 'a'),
       fs.openSync(path.join(OUT, 'firefox.stderr.log'), 'a')],
   });
-  state.firefoxPid = firefox.pid;
-  saveState();
   log('firefox started, pid', firefox.pid);
   firefox.on('exit', code => log('firefox exited', code));
 
   // wait for RDP
   let greeted = null;
   for (let i = 0; i < 60; i++) {
-    try { greeted = await rdp.connect(state.rdpPort); break; }
+    try { greeted = await rdp.connect(info.rdpPort); break; }
     catch (e) { await new Promise(r => setTimeout(r, 1000)); }
   }
   if (!greeted) throw new Error('could not connect to RDP');
@@ -201,17 +186,11 @@ async function startBrowser() {
   log('driver installed:', JSON.stringify(inst.addon && inst.addon.id));
 }
 
-async function attachBrowser() {
-  const greeted = await rdp.connect(state.rdpPort);
-  log('RDP re-attached:', JSON.stringify(greeted).slice(0, 120));
-  await checkFirefox();
-}
-
 // Makes sure that the debugger server is our Firefox's, not another one's.
 async function checkFirefox() {
   const pid = await rdp.chromeEval('Services.appinfo.processID');
-  if (pid !== state.firefoxPid)
-    throw new Error(`RDP port ${state.rdpPort} is Firefox pid ${pid}'s, not ${state.firefoxPid}'s`);
+  if (pid !== firefox.pid)
+    throw new Error(`RDP port ${info.rdpPort} is Firefox pid ${pid}'s, not ${firefox.pid}'s`);
 }
 
 /* ---------------- HTTP server ---------------- */
@@ -225,7 +204,7 @@ function readBody(req, limit = 2 * 1024 * 1024 * 1024) {
   });
 }
 
-const server = http.createServer(async (req, res) => {
+async function handle(req, res) {
   const url = new URL(req.url, 'http://x');
   try {
     if (req.method === 'GET' && url.pathname === '/hello') {
@@ -278,14 +257,12 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({
         driverSeen, queued: cmdQueue.length, pending: pending.size,
-        ...state,
+        ...info, xvfbPid: xvfb && xvfb.pid, firefoxPid: firefox && firefox.pid,
       })); return;
     }
     if (req.method === 'POST' && url.pathname === '/quit') {
       res.writeHead(200); res.end('bye');
-      stopBrowser(state, 'SIGTERM');
-      fs.rmSync(STATE_FILE, { force: true });
-      setTimeout(() => process.exit(0), 500);
+      quit(0);
       return;
     }
     res.writeHead(404); res.end('nope');
@@ -296,45 +273,37 @@ const server = http.createServer(async (req, res) => {
       res.end(JSON.stringify({ error: String(e.stack || e) }));
     } catch (e2) {}
   }
-});
+}
 
-function listen(port) {
+const controlServer = http.createServer(handle); // for send.js
+const driverServer = http.createServer(handle);
+
+function listen(server, address) {
   return new Promise((resolve, reject) => {
     server.once('error', reject);
-    server.listen(port, '127.0.0.1', () => resolve(server.address().port));
+    server.listen(address, () => {
+      server.off('error', reject);
+      resolve(server.address());
+    });
   });
 }
 
 async function main() {
-  const old = readState();
-  if (old && isRunning(old.pid, 'harness.js'))
-    throw new Error(`a harness (pid ${old.pid}) is running from this checkout already; "node send.js quit" stops it`);
-  if (ATTACH) {
-    if (!old)
-      throw new Error(`no ${STATE_FILE} to attach to`);
-    // the driver polls the old control port
-    state = { ...old, pid: process.pid };
-    await listen(state.port);
-    saveState();
-    log(`control server on ${state.port}`);
-    await attachBrowser();
+  try {
+    await listen(controlServer, CONTROL_SOCKET);
   }
-  else {
-    // a Firefox and Xvfb that a harness left behind when it died
-    if (old)
-      stopBrowser(old, 'SIGKILL');
-    state = { pid: process.pid };
-    state.port = await listen(0);
-    saveState();
-    log(`control server on ${state.port}`);
-    await startBrowser();
+  catch (e) {
+    if (e.code === 'EADDRINUSE')
+      throw new Error('a harness is running from this checkout already; "node send.js quit" stops it');
+    throw e;
   }
-  log(`READY: control port ${state.port}, RDP port ${state.rdpPort}, DISPLAY=${state.display}`);
+  info.driverPort = (await listen(driverServer, { host: '127.0.0.1', port: 0 })).port;
+  log(`driver server on ${info.driverPort}`);
+  await startBrowser();
+  log(`READY: RDP port ${info.rdpPort}, DISPLAY=${info.display}`);
 }
 
 main().catch(e => {
   log('startup failed:', e.stack || e);
-  if (state && !ATTACH)
-    stopBrowser(state, 'SIGKILL');
-  process.exit(1);
+  quit(1);
 });

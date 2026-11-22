@@ -1,25 +1,19 @@
 /* usage: node send.js drive <file.js> [json-params] [timeoutMs]
           node send.js chrome <file.js>
           node send.js install <path>
+          node send.js status
           node send.js quit
-   Talks to the harness that this checkout's harness.js started. */
+   Talks to the harness that runs from this checkout. */
 'use strict';
 const fs = require('fs');
 const http = require('http');
-const path = require('path');
-
-const STATE_FILE = path.join(__dirname, '..', 'runs', 'harness.json');
-
-function controlPort() {
-  try { return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')).port; }
-  catch (e) { throw new Error(`no harness is running from this checkout: ${e.message}`); }
-}
+const CONTROL_SOCKET = require('./control-socket.js');
 
 function post(urlPath, body) {
   return new Promise((resolve, reject) => {
     const data = JSON.stringify(body);
     const req = http.request({
-      host: '127.0.0.1', port: controlPort(), path: urlPath, method: 'POST',
+      socketPath: CONTROL_SOCKET, path: urlPath, method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data) },
     }, res => {
       let out = '';
@@ -27,7 +21,8 @@ function post(urlPath, body) {
       res.on('end', () => resolve(out));
     });
     req.setTimeout(900000);
-    req.on('error', reject);
+    req.on('error', e => reject(e.code === 'ECONNREFUSED' ?
+      new Error('no harness is running from this checkout') : e));
     req.end(data);
   });
 }
@@ -47,6 +42,8 @@ function post(urlPath, body) {
     console.log(await post('/chrome', { code }));
   } else if (mode === 'install') {
     console.log(await post('/install', { path: arg }));
+  } else if (mode === 'status') {
+    console.log(await post('/status', {}));
   } else if (mode === 'quit') {
     console.log(await post('/quit', {}));
   } else {
