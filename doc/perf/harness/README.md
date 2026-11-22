@@ -37,14 +37,14 @@ Requires only Node.js, Python 3, Xvfb and Firefox.
 ## Typical session
 
 ```sh
-node harness.js &                      # wait for "READY" in runs/harness.log
+node harness.js &                      # wait for "READY" in ../runs/harness.log
 node send.js drive cmds/populate.js '{"count":4000}' 600000
 node send.js install /path/to/treestyletab/webextensions
 node send.js chrome cmds/open-sidebar.js
 node send.js drive cmds/tst-state.js   # → {"trackedTabs":4001}
 node send.js drive cmds/measure.js '{"reps":5}' 500000
 node send.js drive cmds/profile-run.js '{"reps":3,"name":"myprofile"}' 500000
-python3 analyze2.py runs/myprofile.json
+python3 analyze2.py ../runs/myprofile.json
 node send.js quit
 ```
 
@@ -57,7 +57,7 @@ preexisting window is itself worth profiling.
 All operate on the raw Gecko profile JSON uploaded by
 `cmds/profile-run.js`, using the UserTiming marks (`create-active-0`
 etc.) to delimit per-operation windows. Native frames are symbolicated
-via `symbolication.services.mozilla.com` (cached in `runs/symcache.json`),
+via `symbolication.services.mozilla.com` (cached in `../runs/symcache.json`),
 so use official Firefox binaries.
 
 - `analyze2.py profile.json [topN]` — per-scenario self/cumulative
