@@ -117,9 +117,11 @@ function writeDriver() {
     `const SERVER = 'http://127.0.0.1:${info.driverPort}';\n`);
 }
 
-// Spawns a process that gets SIGTERM when the harness dies.
+// Spawns a process that the kernel kills when the harness dies, at once,
+// so that it's gone before another harness can take the checkout and
+// wipe the profile.
 function spawnChild(command, args, options) {
-  return spawn('setpriv', ['--pdeathsig', 'TERM', '--', command, ...args], options);
+  return spawn('setpriv', ['--pdeathsig', 'KILL', '--', command, ...args], options);
 }
 
 // A port that was free a moment ago, for Firefox's debugger server.
@@ -149,8 +151,24 @@ function startXvfb() {
   });
 }
 
-// Exits once the log is written; Firefox and Xvfb go with the harness.
-function quit(status) {
+let stopping = false;
+
+// Kills Firefox (it needn't save anything) and Xvfb, and waits until
+// they're gone.
+async function stopBrowser() {
+  stopping = true;
+  for (const [child, signal] of [[firefox, 'SIGKILL'], [xvfb, 'SIGTERM']]) {
+    if (child && child.pid && child.exitCode === null && child.signalCode === null) {
+      child.kill(signal);
+      await new Promise(resolve => child.once('exit', resolve));
+    }
+  }
+}
+
+// Exits, freeing the control socket, once Firefox and Xvfb are gone and
+// the log is written.
+async function quit(status) {
+  await stopBrowser();
   if (!logStream.writableEnded)
     logStream.end(() => process.exit(status));
 }
@@ -178,7 +196,8 @@ async function startBrowser() {
   // without it, the harness has nothing to drive
   firefox.on('exit', (code, signal) => {
     log('firefox exited', code, signal);
-    quit(1);
+    if (!stopping)
+      quit(1);
   });
 
   // wait for RDP
@@ -276,6 +295,7 @@ async function handle(req, res) {
       })); return;
     }
     if (req.method === 'POST' && url.pathname === '/quit') {
+      await stopBrowser();
       res.writeHead(200); res.end('bye');
       quit(0);
       return;
