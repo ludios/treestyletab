@@ -20,7 +20,7 @@ class RDP {
       this.sock.on('error', reject);
       this.sock.on('data', d => this._onData(d));
       // server greets with a packet from "root"
-      this.expect(p => p.from === 'root' && p.applicationType).then(p => resolve(p));
+      this.expect(p => p.from === 'root' && p.applicationType).then(resolve, reject);
     });
   }
 
