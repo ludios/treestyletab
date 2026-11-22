@@ -9,7 +9,11 @@ const fs = require('fs');
 const http = require('http');
 const CONTROL_SOCKET = require('./control-socket.js');
 
-function post(urlPath, body) {
+// A harness started a moment ago (node harness.js &) may not have bound
+// its socket yet.
+const STARTING_MS = 3000;
+
+function post(urlPath, body, deadline = Date.now() + STARTING_MS) {
   return new Promise((resolve, reject) => {
     const data = JSON.stringify(body);
     const req = http.request({
@@ -21,8 +25,14 @@ function post(urlPath, body) {
       res.on('end', () => resolve(out));
     });
     req.setTimeout(900000);
-    req.on('error', e => reject(e.code === 'ECONNREFUSED' ?
-      new Error('no harness is running from this checkout') : e));
+    req.on('error', e => {
+      if (e.code !== 'ECONNREFUSED')
+        reject(e);
+      else if (Date.now() < deadline)
+        setTimeout(() => post(urlPath, body, deadline).then(resolve, reject), 100);
+      else
+        reject(new Error('no harness is running from this checkout'));
+    });
     req.end(data);
   });
 }
