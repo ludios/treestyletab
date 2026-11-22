@@ -1,5 +1,5 @@
 /* Capture a Gecko profile while performing tab open/close ops.
-   Uploads the raw profile JSON to the control server. */
+   Uploads the raw profile JSON to the harness. */
 const { reps = 3, gapMs = 1500, name = 'profile' } = params;
 
 await browser.geckoProfiler.start({

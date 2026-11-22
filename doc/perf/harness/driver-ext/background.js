@@ -1,9 +1,9 @@
-/* Perf driver: long-polls the control server for JS to evaluate.
+/* Perf driver: long-polls the harness (its driver server) for JS to evaluate.
    Runs in the shared WebExtensions process main thread, same event loop
    as the TST background page and sidebar. */
 'use strict';
 
-// SERVER (the control server's URL) is in config.js, which harness.js writes.
+// SERVER (the driver server's URL) is in config.js, which harness.js writes.
 const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
