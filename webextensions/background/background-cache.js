@@ -49,6 +49,23 @@ export function activate() {
       }
     });
   }
+
+  removeLegacyCacheFromTabsOnce();
+}
+
+// 3.5.22 and older saved the tree cache and the sidebar cache to the session
+// as values of a tab of each window, by default. Nothing reads them anymore,
+// so we remove them once from tabs which are open now.
+function removeLegacyCacheFromTabsOnce() {
+  if (configs.legacyCacheRemovedFromTabs)
+    return;
+  const errorHandler = ApiTabs.createErrorSuppressor(ApiTabs.handleMissingTabError);
+  for (const tab of Tab.getAllTabs(null, { iterator: true })) {
+    for (const key of Constants.kCACHE_KEYS) {
+      browser.sessions.removeTabValue(tab.id, key).catch(errorHandler);
+    }
+  }
+  configs.legacyCacheRemovedFromTabs = true;
 }
 
 

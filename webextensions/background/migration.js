@@ -14,7 +14,6 @@ import {
   isLinux,
   isMacOS,
 } from '/common/common.js';
-import * as ApiTabs from '/common/api-tabs.js';
 import * as Constants from '/common/constants.js';
 import * as Permissions from '/common/permissions.js';
 
@@ -23,7 +22,7 @@ function log(...args) {
   internalLogger('background/migration', ...args);
 }
 
-const kCONFIGS_VERSION = 38;
+const kCONFIGS_VERSION = 37;
 const kFEATURES_VERSION = 9;
 
 let migrating = false;
@@ -413,18 +412,6 @@ export function migrateConfigs() {
         configs.progressiveHighlightingInterval = configs.progressievHighlightingInterval;
         configs.progressievHighlightingInterval = null;
       }
-
-    case 37:
-      // TST 3.5.22 and older saved the tree cache as session values of
-      // tabs. Nothing reads them anymore.
-      browser.tabs.query({}).then(tabs => {
-        const errorHandler = ApiTabs.createErrorSuppressor(ApiTabs.handleMissingTabError);
-        for (const tab of tabs) {
-          for (const key of Constants.kCACHE_KEYS) {
-            browser.sessions.removeTabValue(tab.id, key).catch(errorHandler);
-          }
-        }
-      });
   }
   configs.configsVersion = kCONFIGS_VERSION;
 

@@ -17,6 +17,7 @@ export const DEVICE_SPECIFIC_CONFIG_KEYS = mapAndFilter(`
   lastConfirmedToCloseTabs
   lastDragOverSidebarOwnerWindowId
   lastDraggedTabs
+  legacyCacheRemovedFromTabs
   loggingConnectionMessages
   loggingQueries
   migratedBookmarkUrls
@@ -655,6 +656,10 @@ export const configs = new Configs({
   // Tree relations saved to the session by 4.2.12-4.4.9 can be outdated,
   // so they are resynced once. See background/background.js.
   persistentTreeRelationsResyncedFor4_2_12To4_4_9: false,
+
+  // 3.5.22 and older saved caches to the session as values of tabs, so
+  // they are removed once. See background/background-cache.js.
+  legacyCacheRemovedFromTabs: false,
 }, {
   localKeys,
   logger:  (...args) => configsInitialized && log('common/common', ...args),
