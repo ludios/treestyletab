@@ -41,6 +41,13 @@ class RDP {
       if (i >= 0) {
         const w = this.waiters.splice(i, 1)[0];
         w.resolve(packet);
+        // Handle the rest once the waiter's code has run, so that the
+        // packet it expects next (chromeEval's evaluationResult) isn't
+        // dropped for arriving in the same chunk.
+        if (this.buf.length) {
+          setImmediate(() => this._onData(Buffer.alloc(0)));
+          return;
+        }
       }
     }
   }
