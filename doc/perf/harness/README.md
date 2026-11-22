@@ -39,7 +39,7 @@ Requires only Node.js, Python 3, Xvfb, Firefox and (from util-linux)
 ## Typical session
 
 ```sh
-node harness.js &                      # wait for "READY" in its output
+node harness.js &                      # what follows waits until it's READY
 node send.js drive cmds/populate.js '{"count":4000}' 600000
 node send.js install /path/to/treestyletab/webextensions
 node send.js chrome cmds/open-sidebar.js

@@ -205,6 +205,10 @@ function readBody(req, limit = 2 * 1024 * 1024 * 1024) {
   });
 }
 
+// The operator's commands wait for this, which resolves at READY.
+let setReady;
+const ready = new Promise(resolve => setReady = resolve);
+
 async function handle(req, res) {
   const url = new URL(req.url, 'http://x');
   try {
@@ -236,6 +240,8 @@ async function handle(req, res) {
       log(`upload ${name}: ${buf.length} bytes`);
       res.writeHead(200); res.end('ok'); return;
     }
+    if (['/drive', '/chrome', '/install'].includes(url.pathname))
+      await ready;
     if (req.method === 'POST' && url.pathname === '/drive') {
       const body = JSON.parse((await readBody(req)).toString());
       const out = await driveEval(body.code, body.params, body.timeoutMs || 600000);
@@ -302,6 +308,7 @@ async function main() {
   log(`driver server on ${info.driverPort}`);
   await startBrowser();
   log(`READY: RDP port ${info.rdpPort}, DISPLAY=${info.display}`);
+  setReady();
 }
 
 main().catch(e => {
