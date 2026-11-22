@@ -148,7 +148,8 @@ function startXvfb() {
 
 // Exits once the log is written; Firefox and Xvfb go with the harness.
 function quit(status) {
-  logStream.end(() => process.exit(status));
+  if (!logStream.writableEnded)
+    logStream.end(() => process.exit(status));
 }
 
 process.on('unhandledRejection', e => log('unhandledRejection:', (e && e.stack) || e));
@@ -171,7 +172,11 @@ async function startBrowser() {
       fs.openSync(path.join(OUT, 'firefox.stderr.log'), 'a')],
   });
   log('firefox started, pid', firefox.pid);
-  firefox.on('exit', code => log('firefox exited', code));
+  // without it, the harness has nothing to drive
+  firefox.on('exit', (code, signal) => {
+    log('firefox exited', code, signal);
+    quit(1);
+  });
 
   // wait for RDP
   let greeted = null;
