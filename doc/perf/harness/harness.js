@@ -188,9 +188,9 @@ async function startBrowser() {
 
 // Makes sure that the debugger server is our Firefox's, not another one's.
 async function checkFirefox() {
-  const pid = await rdp.chromeEval('Services.appinfo.processID');
-  if (pid !== firefox.pid)
-    throw new Error(`RDP port ${info.rdpPort} is Firefox pid ${pid}'s, not ${firefox.pid}'s`);
+  const profile = await rdp.chromeEval("Services.dirsvc.get('ProfD', Ci.nsIFile).path");
+  if (profile !== PROFILE)
+    throw new Error(`RDP port ${info.rdpPort} is the debugger server of a Firefox with profile ${profile}`);
 }
 
 /* ---------------- HTTP server ---------------- */
