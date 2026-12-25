@@ -227,7 +227,6 @@ export function updateTab(tab, newState = {}, options = {}) {
     // "about:treestyletab-group" can set error icon for the favicon and
     // reloading doesn't clear that, so we need to clear favIconUrl manually.
     tab.favIconUrl = null;
-    update.attributes.removed.add(Constants.kCURRENT_URI);
     update.favIconUrl = null;
   }
 
