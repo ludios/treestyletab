@@ -24,22 +24,34 @@ but "active" rows that match the "inactive" ones fit tabs that never
 switched: with switching working (Firefox 160, 4001 tabs, this fork),
 removing the active tab took 75ms of apiMs and an inactive one 7ms.
 
-Note added 2026-12-25: the figures from before the fixes are of the
-upstream of 2026-08, and don't describe today's. In Firefox 162 with
-4001 tabs without favicons (`measure.js`, medians of 10 reps, two runs
-each), upstream's 9515c639c643 and this fork's 00a7440eb6dc differ in
-closing a tab, but not clearly in opening one:
+Note added 2026-12-25: the figures from before the fixes are of this
+fork in 2026-08, which already had the earlier query optimizations, not
+of upstream. This compares today's upstream (`9515c639c643`) with this
+fork (`00a7440eb6dc`) in Firefox 162, with 4001 tabs without favicons
+and the sidebar open (`measure.js`, medians of 10 reps, two runs each):
 
 | settleMs | upstream | fork |
 |---|---|---|
 | create at end, inactive | 76, 83 | 82, 85 |
+| create at end, active | 93, 97 | 101, 96 |
+| create child of active | 102, 289 | 90, 125 |
 | remove active | 248, 269 | 109, 112 |
 | remove inactive | 174, 175 | 17, 13 |
 
-Hiding the native tab strip has the same effect as below: creating an
-inactive tab took 80-106ms of apiMs with the strip visible, 81-88ms with
-`visibility: collapse` and 11-20ms with `display: none` (medians of 12
-reps, three runs each).
+Opening a tab is mostly the round trip of `tabs.create()` in both.
+settleMs ends where the first 200ms of quiet begin, so it can leave out
+work that starts later, such as writing the tree cache.
+
+Single costs, upstream -> fork, in local builds of Firefox 164:
+
+- saving the tree structure of 4000 tabs: 22-29ms -> 3-4ms
+- a frame of smooth scrolling with 4000 tabs: 2-3.4ms -> 0.04-0.5ms
+- size of the tree cache of 7000 tabs with 5 KB favicons: 37 MB -> 0.6 MB
+
+Hiding the native tab strip has the same effect as below: with this
+fork, creating an inactive tab took 80-106ms of apiMs with the strip
+visible, 81-88ms with `visibility: collapse` and 11-20ms with
+`display: none` (medians of 12 reps, three runs each).
 
 ## Baseline
 
