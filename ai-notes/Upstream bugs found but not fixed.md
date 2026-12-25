@@ -1,0 +1,6 @@
+Found by reviewers of the 2026-12-25 commits about the selection in the sidebar, and confirmed only by reading the code. Upstream's `trunk` (9515c639c643) has them too.
+
+- `setupPendingUpdate()` in `sidebar/sidebar-items.js`: an attribute that is removed and then added again before the sidebar tracks its tab ends up removed. The loop meant to cancel the removal goes over `Object.keys(update.removedAttributes)`, which is always empty for a `Set`; it should go over `update.addedAttributes`.
+- The same function keeps `soundStateChanged` for a tab not tracked yet, but not `sharingStateChanged`.
+- `IGNORE_CLASSES_MATCHER` in `sidebar/components/TreeItemElement.js`: `\s` in a template literal is just `s`, so the classes `tab`, `split-view` etc. aren't removed from what is copied to `tab-item-substance`. Fixing it changes which style rules (also users' own) match.
+- `kCOMMAND_NOTIFY_HIGHLIGHTED_TABS_CHANGED` in `sidebar/sidebar-items.js`: when two of these messages both wait for new tabs to be tracked and the older one resumes first, it takes the newer message out of the buffer and gives up because the ids differ; the newer one then finds nothing and gives up too, so the last selection isn't applied (the broadcast of tab states usually makes up for it).
