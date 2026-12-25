@@ -24,6 +24,23 @@ but "active" rows that match the "inactive" ones fit tabs that never
 switched: with switching working (Firefox 160, 4001 tabs, this fork),
 removing the active tab took 75ms of apiMs and an inactive one 7ms.
 
+Note added 2026-12-25: the figures from before the fixes are of the
+upstream of 2026-08, and don't describe today's. In Firefox 162 with
+4001 tabs without favicons (`measure.js`, medians of 10 reps, two runs
+each), upstream's 9515c639c643 and this fork's 00a7440eb6dc differ in
+closing a tab, but not clearly in opening one:
+
+| settleMs | upstream | fork |
+|---|---|---|
+| create at end, inactive | 76, 83 | 82, 85 |
+| remove active | 248, 269 | 109, 112 |
+| remove inactive | 174, 175 | 17, 13 |
+
+Hiding the native tab strip has the same effect as below: creating an
+inactive tab took 80-106ms of apiMs with the strip visible, 81-88ms with
+`visibility: collapse` and 11-20ms with `display: none` (medians of 12
+reps, three runs each).
+
 ## Baseline
 
 | scenario | apiMs (avg) | settleMs (avg) |
