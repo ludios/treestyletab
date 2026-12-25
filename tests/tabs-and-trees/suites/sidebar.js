@@ -25,6 +25,35 @@ export async function setup(t) {
   assert(pong, 'failed to initialize sidebar within 5 sec');
 }
 
+// reloads the sidebar page, and waits until it is initialized again
+async function reloadSidebarPage(t) {
+  // a marker which only the old page has, to wait for the new page
+  const url = `/sidebar/sidebar.html?windowId=${t.windowId}`;
+  await t.device.runInPage(url, view => { (view.wrappedJSObject ?? view).benchOldPage = true; });
+  await t.command('reloadSidebarPage', { windowId: t.windowId });
+  await t.waitFor(
+    () => t.device.runInPage(url, view => !!(view.wrappedJSObject ?? view).benchOldPage).catch(() => true),
+    isOldPage => !isOldPage,
+    5000
+  );
+  await t.waitFor(
+    () => t.send({ type: t.k.kCOMMAND_PING_TO_SIDEBAR, windowId: t.windowId }).catch(() => null),
+    pong => !!pong,
+    5000
+  );
+  await t.settle();
+}
+
+// The first tab becomes active.
+async function selectTabs(t, ...names) {
+  const tabs = await t.tabs();
+  await t.api('tabs.highlight', {
+    windowId: t.windowId,
+    tabs:     names.map(name => tabs.find(tab => tab.id == t.id(name)).index),
+  });
+  await t.settle();
+}
+
 const getRect = (t, params) => t.send({ type: t.k.kCOMMAND_GET_RECT, windowId: t.windowId, ...params });
 
 export async function testMaxFaviconizedPinnedTabsInOneRow(t) {
@@ -243,21 +272,7 @@ export async function testTabsImportedFromBackgroundAfterReload(t) {
   }));
   const readBefore = JSON.parse(await readSidebarTabs());
 
-  // a marker which only the old page has, to wait for the new page
-  const url = `/sidebar/sidebar.html?windowId=${t.windowId}`;
-  await t.device.runInPage(url, view => { (view.wrappedJSObject ?? view).benchOldPage = true; });
-  await t.command('reloadSidebarPage', { windowId: t.windowId });
-  await t.waitFor(
-    () => t.device.runInPage(url, view => !!(view.wrappedJSObject ?? view).benchOldPage).catch(() => true),
-    isOldPage => !isOldPage,
-    5000
-  );
-  await t.waitFor(
-    () => t.send({ type: t.k.kCOMMAND_PING_TO_SIDEBAR, windowId: t.windowId }).catch(() => null),
-    pong => !!pong,
-    5000
-  );
-  await t.settle();
+  await reloadSidebarPage(t);
 
   const after = JSON.parse(await readSidebarTabs());
   assert.deepStrictEqual(
@@ -271,6 +286,86 @@ export async function testTabsImportedFromBackgroundAfterReload(t) {
     readBefore.map(tab => tab.uniqueId),
     'unique ids must be same to ones before reloading'
   );
+}
+
+// Parent tabs must be marked when their descendants are selected, even if the
+// descendants are collapsed and not rendered in the sidebar.
+export async function testDescendantsHighlighted(t) {
+  await t.openTabs(`
+    A
+      B
+        C
+      D
+    E active
+  `);
+
+  const getMarks = async () => {
+    const marks = {};
+    for (const name of 'ABCDE') {
+      const row = await t.command('sidebarDom', { windowId: t.windowId, selector: `#tab-${t.id(name)} tab-item-substance` });
+      const mark = row?.classes.filter(name => name.endsWith('-descendants-highlighted')).sort().join(' ');
+      if (mark)
+        marks[name] = mark.replace(/-descendants-highlighted/g, '');
+    }
+    return marks;
+  };
+  const assertMarks = async (expected, message) => assert.deepStrictEqual(
+    await t.waitFor(getMarks, marks => JSON.stringify(marks) == JSON.stringify(expected)),
+    expected,
+    message
+  );
+
+  await assertMarks({}, 'initially no tab must be marked');
+  await selectTabs(t, 'E', 'C');
+  await assertMarks({ A: 'some', B: 'all some' }, 'all ancestors of the selected tab must be marked');
+  await selectTabs(t, 'E', 'B', 'C', 'D');
+  await assertMarks({ A: 'all some', B: 'all some' }, 'all descendants are selected');
+  await selectTabs(t, 'E');
+  await assertMarks({}, 'marks must be cleared with the selection');
+
+  await t.collapse('A');
+  await selectTabs(t, 'E', 'C');
+  await assertMarks({ A: 'some' }, 'the collapsed tree must be marked');
+  await reloadSidebarPage(t);
+  await assertMarks({ A: 'some' }, 'the mark must be restored after the sidebar is reloaded');
+  await selectTabs(t, 'E', 'B', 'C', 'D');
+  await assertMarks({ A: 'all some' }, 'all collapsed descendants are selected');
+  await selectTabs(t, 'E', 'C');
+  await t.send({ type: 'treestyletab:api:detach', tab: t.id('C') });
+  await t.settle();
+  await assertMarks({}, 'the mark must be cleared after the selected tab is detached');
+}
+
+// Tooltips of buttons say whether they are for the tab or all selected tabs.
+export async function testButtonTooltipsForMultiselectedTabs(t) {
+  await t.openTabs(`
+    A
+    B active
+  `);
+
+  const getTooltips = async () => {
+    const tooltips = {};
+    for (const name of 'AB') {
+      for (const button of ['tab-closebox', 'tab-sound-button']) {
+        const { title } = await t.command('sidebarDom', {
+          windowId: t.windowId,
+          selector: `#tab-${t.id(name)} ${button}`,
+          events:   [{ type: 'mouseover' }],
+        });
+        tooltips[`${name} ${button}`] = title;
+      }
+    }
+    return tooltips;
+  };
+
+  const single = await getTooltips();
+  await selectTabs(t, 'B', 'A');
+  const multiselected = await getTooltips();
+  for (const [button, tooltip] of Object.entries(multiselected)) {
+    assert.notStrictEqual(tooltip, single[button], `${button} must be for all selected tabs`);
+  }
+  await selectTabs(t, 'B');
+  assert.deepStrictEqual(await getTooltips(), single, 'all buttons must be for each tab again');
 }
 
 // A tab TST doesn't know can be moved from another window. It cannot happen with

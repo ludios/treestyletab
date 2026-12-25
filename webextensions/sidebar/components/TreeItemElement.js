@@ -401,39 +401,13 @@ export class TreeItemElement extends HTMLElement {
     if (!this.$TST) // called before binding on restoration from cache
       return;
 
-    const children = this.$TST.children;
-    if (!this.$TST.hasChild) {
-      this.$TST.removeState(Constants.kTAB_STATE_SOME_DESCENDANTS_HIGHLIGHTED);
-      this.$TST.removeState(Constants.kTAB_STATE_ALL_DESCENDANTS_HIGHLIGHTED);
-      return;
-    }
-    let someHighlighted = false;
-    let allHighlighted  = true;
-    for (const child of children) {
-      if (child.$TST.states.has(Constants.kTAB_STATE_HIGHLIGHTED)) {
-        someHighlighted = true;
-        allHighlighted = (
-          allHighlighted &&
-          (!child.$TST.hasChild ||
-           child.$TST.states.has(Constants.kTAB_STATE_ALL_DESCENDANTS_HIGHLIGHTED))
-        );
-      }
-      else {
-        if (!someHighlighted &&
-            child.$TST.states.has(Constants.kTAB_STATE_SOME_DESCENDANTS_HIGHLIGHTED)) {
-          someHighlighted = true;
-        }
-        allHighlighted = false;
-      }
-    }
-    if (someHighlighted) {
-      this.$TST.addState(Constants.kTAB_STATE_SOME_DESCENDANTS_HIGHLIGHTED);
-      this.$TST.toggleState(Constants.kTAB_STATE_ALL_DESCENDANTS_HIGHLIGHTED, allHighlighted);
-    }
-    else {
-      this.$TST.removeState(Constants.kTAB_STATE_SOME_DESCENDANTS_HIGHLIGHTED);
-      this.$TST.removeState(Constants.kTAB_STATE_ALL_DESCENDANTS_HIGHLIGHTED);
-    }
+    // Descendants may have no element (they are collapsed or out of the viewport),
+    // so we need to check all of them instead of the result of each child.
+    const descendants = this.$TST.descendants;
+    const isHighlighted = tab => tab.$TST.states.has(Constants.kTAB_STATE_HIGHLIGHTED);
+    const someHighlighted = descendants.some(isHighlighted);
+    this.$TST.toggleState(Constants.kTAB_STATE_SOME_DESCENDANTS_HIGHLIGHTED, someHighlighted);
+    this.$TST.toggleState(Constants.kTAB_STATE_ALL_DESCENDANTS_HIGHLIGHTED, someHighlighted && descendants.every(isHighlighted));
   }
 
   _updateCollapseExpandState() {

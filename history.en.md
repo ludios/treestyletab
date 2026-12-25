@@ -1,6 +1,8 @@
 # History
 
  - trunk/HEAD
+   * Fix that tooltips of the close button and the sound button still said that they were for a single tab after multiple tabs were selected, and vice versa. (regression at 4.0)
+   * Fix that the bar on a selected and collapsed tree with the Photon and Sidebar styles didn't show whether its descendants are also selected. (regression at 4.0)
  - 4.5.3 (2026.12.26)
    * Handle drag and drop around pinned tabs and tab groups like Firefox, for example: only tabs of the same kind as the grabbed one are moved when both pinned and unpinned tabs are dragged.
    * Restore tree structure of closed tabs more correctly. ([#4014](https://github.com/piroor/treestyletab/issues/4014) and [#4015](https://github.com/piroor/treestyletab/issues/4015))

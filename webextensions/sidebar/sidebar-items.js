@@ -128,11 +128,9 @@ async function synchronizeThrobberAnimation() {
 export function updateAll() {
   updateLoadingState();
   synchronizeThrobberAnimation();
-  // We need to update from bottom to top, because
-  // TabUpdateTarget.DescendantsHighlighted refers results of descendants.
-  for (const tab of Tab.getAllTabs(TabsStore.getCurrentWindowId(), { iterator: true, reverse: true })) {
+  for (const tab of Tab.getAllTabs(TabsStore.getCurrentWindowId(), { iterator: true })) {
     tab.$TST.invalidateElement(TabInvalidationTarget.Twisty | TabInvalidationTarget.CloseBox | TabInvalidationTarget.Tooltip);
-    tab.$TST.updateElement(TabUpdateTarget.Counter | TabUpdateTarget.DescendantsHighlighted);
+    tab.$TST.updateElement(TabUpdateTarget.Counter);
     if (!tab.$TST.collapsed)
       tab.$TST.element?.updateOverflow();
   }
@@ -309,7 +307,7 @@ export function renderItem(item, { containerElement, insertBefore } = {}) {
     }
 
     item.$TST.invalidateElement(TabInvalidationTarget.Twisty | TabInvalidationTarget.CloseBox | TabInvalidationTarget.Tooltip | TabInvalidationTarget.Overflow);
-    item.$TST.updateElement(TabUpdateTarget.Counter | TabUpdateTarget.Overflow | TabUpdateTarget.TabProperties);
+    item.$TST.updateElement(TabUpdateTarget.Counter | TabUpdateTarget.Overflow | TabUpdateTarget.DescendantsHighlighted | TabUpdateTarget.TabProperties);
     item.$TST.applyStatesToElement();
 
     // To apply animation effect, we need to set and remove
@@ -551,8 +549,6 @@ Window.onTracked.addListener(win => {
 });
 
 
-let mReservedUpdateActiveTab;
-
 configs.$addObserver(async changedKey => {
   switch (changedKey) {
     case 'labelOverflowStyle':
@@ -681,8 +677,6 @@ function tryApplyUpdate(update) {
   if (!tab)
     return;
 
-  const highlightedChanged = update.updatedProperties && 'highlighted' in update.updatedProperties;
-
   if (update.updatedProperties) {
     const oldGroupId = tab.groupId;
     const oldSplitViewId = tab.splitViewId;
@@ -729,19 +723,19 @@ function tryApplyUpdate(update) {
   }
 
   tab.$TST.invalidateElement(TabInvalidationTarget.SoundButton | TabInvalidationTarget.Tooltip);
+}
 
-  if (highlightedChanged) {
-    tab.$TST.invalidateElement(TabInvalidationTarget.CloseBox);
-    for (const ancestor of tab.$TST.ancestors) {
-      ancestor.$TST.updateElement(TabUpdateTarget.DescendantsHighlighted);
-    }
-    if (mReservedUpdateActiveTab)
-      clearTimeout(mReservedUpdateActiveTab);
-    mReservedUpdateActiveTab = setTimeout(() => {
-      mReservedUpdateActiveTab = null;
-      const activeTab = Tab.getActiveTab(tab.windowId);
-      activeTab.$TST.invalidateElement(TabInvalidationTarget.SoundButton | TabInvalidationTarget.CloseBox);
-    }, 50);
+// The selection is notified separately from other updates of tabs.
+function onHighlightedTabsChanged(changedTabs, highlightedTabIds) {
+  // Tooltips of these buttons depend on whether the tab is multiselected. Changes of
+  // other tabs also affect it, so we need to update tabs which are still highlighted.
+  for (const tab of [...changedTabs, ...highlightedTabIds.map(id => Tab.get(id))]) {
+    tab?.$TST.invalidateElement(TabInvalidationTarget.SoundButton | TabInvalidationTarget.CloseBox);
+  }
+
+  const ancestors = new Set(changedTabs.flatMap(tab => tab.$TST.ancestors));
+  for (const ancestor of ancestors) {
+    ancestor.$TST.updateElement(TabUpdateTarget.DescendantsHighlighted);
   }
 }
 
@@ -1385,7 +1379,7 @@ BackgroundConnection.onMessage.addListener(async message => {
       if (!lastMessage ||
           lastMessage.tabIds.join(',') != message.tabIds.join(','))
         return;
-      TabsUpdate.updateTabsHighlighted(message);
+      onHighlightedTabsChanged(await TabsUpdate.updateTabsHighlighted(message), message.tabIds);
       const win = TabsStore.windows.get(message.windowId);
       if (!win || !win.containerElement)
         return;

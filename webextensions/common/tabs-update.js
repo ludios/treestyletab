@@ -394,12 +394,13 @@ export function updateTab(tab, newState = {}, options = {}) {
   tab.$TST.invalidateCache();
 }
 
+// Returns tabs which are newly highlighted or unhighlighted.
 export async function updateTabsHighlighted(highlightInfo) {
   if (Tab.needToWaitTracked(highlightInfo.windowId))
     await Tab.waitUntilTrackedAll(highlightInfo.windowId);
   const win = TabsStore.windows.get(highlightInfo.windowId);
   if (!win)
-    return;
+    return [];
 
   //const startAt = Date.now();
 
@@ -426,6 +427,7 @@ export async function updateTabsHighlighted(highlightInfo) {
     TabsStore.addHighlightedTab(tab);
     updateTabHighlighted(tab, true, { inheritToCollapsedDescendants });
   }
+  return [...toBeUnhighlightedTabs, ...toBeHighlightedTabs];
 }
 async function updateTabHighlighted(tab, highlighted, { inheritToCollapsedDescendants } = {}) {
   log(`highlighted status of ${dumpTab(tab)}: `, { old: tab.highlighted, new: highlighted });
