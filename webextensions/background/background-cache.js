@@ -471,6 +471,30 @@ function cancelReservedCacheTree(windowId) {
   }
 }
 
+// Exports only what restoring from the cache reads. Favicons are data: URLs, so
+// with thousands of tabs complete tabs would take tens of megabytes on each save.
+function exportTabForCache(tab) {
+  const { id, cookieStoreId, incognito, pinned, url } = tab;
+  const { states, parentId, childIds } = tab.$TST;
+  const attributes = { ...tab.$TST.attributes };
+  // These are set again by TabsUpdate.updateTab().
+  delete attributes[Constants.kCURRENT_URI];
+  delete attributes[Constants.kCURRENT_FAVICON_URI];
+  return {
+    id,
+    cookieStoreId,
+    incognito,
+    pinned,
+    url,
+    $TST: {
+      states: Array.from(states),
+      attributes,
+      parentId,
+      childIds,
+    },
+  };
+}
+
 async function cacheTree(windowId, triggers) {
   if (Tab.needToWaitTracked(windowId))
     await Tab.waitUntilTrackedAll(windowId);
@@ -493,7 +517,7 @@ async function cacheTree(windowId, triggers) {
   log('cacheTree for window ', windowId, triggers, { stack: stack() });
   updateWindowCache(win.lastWindowCacheOwner, Constants.kWINDOW_STATE_CACHED_TABS, {
     version:         kCONTENTS_VERSION,
-    tabs:            TabsStore.windows.get(windowId).export(true).tabs,
+    tabs:            Array.from(win.getOrderedTabs(), exportTabForCache),
     pinnedTabsCount: Tab.getPinnedTabs(windowId).length,
     signature
   });
