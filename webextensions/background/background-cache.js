@@ -475,7 +475,9 @@ function cancelReservedCacheTree(windowId) {
 // with thousands of tabs complete tabs would take tens of megabytes on each save.
 function exportTabForCache(tab) {
   const { id, cookieStoreId, incognito, pinned, url } = tab;
-  const { states, attributes, parentId, childIds } = tab.$TST;
+  const { states, parentId, childIds } = tab.$TST;
+  const attributes = { ...tab.$TST.attributes };
+  delete attributes[Constants.kCURRENT_URI]; // TabsUpdate.updateTab() sets it again
   return {
     id,
     cookieStoreId,
