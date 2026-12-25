@@ -288,6 +288,24 @@ export async function testTabsImportedFromBackgroundAfterReload(t) {
   );
 }
 
+async function assertDescendantsHighlighted(t, expected, message) {
+  const getMarks = async () => {
+    const marks = {};
+    for (const [name, id] of t.ids) {
+      const row = await t.command('sidebarDom', { windowId: t.windowId, selector: `#tab-${id} tab-item-substance` });
+      const mark = row?.classes.filter(name => name.endsWith('-descendants-highlighted')).sort().join(' ');
+      if (mark)
+        marks[name] = mark.replace(/-descendants-highlighted/g, '');
+    }
+    return marks;
+  };
+  assert.deepStrictEqual(
+    await t.waitFor(getMarks, marks => JSON.stringify(marks) == JSON.stringify(expected)),
+    expected,
+    message
+  );
+}
+
 // Parent tabs must be marked when their descendants are selected, even if the
 // descendants are collapsed and not rendered in the sidebar.
 export async function testDescendantsHighlighted(t) {
@@ -299,41 +317,54 @@ export async function testDescendantsHighlighted(t) {
     E active
   `);
 
-  const getMarks = async () => {
-    const marks = {};
-    for (const name of 'ABCDE') {
-      const row = await t.command('sidebarDom', { windowId: t.windowId, selector: `#tab-${t.id(name)} tab-item-substance` });
-      const mark = row?.classes.filter(name => name.endsWith('-descendants-highlighted')).sort().join(' ');
-      if (mark)
-        marks[name] = mark.replace(/-descendants-highlighted/g, '');
-    }
-    return marks;
-  };
-  const assertMarks = async (expected, message) => assert.deepStrictEqual(
-    await t.waitFor(getMarks, marks => JSON.stringify(marks) == JSON.stringify(expected)),
-    expected,
-    message
-  );
-
-  await assertMarks({}, 'initially no tab must be marked');
+  await assertDescendantsHighlighted(t, {}, 'initially no tab must be marked');
   await selectTabs(t, 'E', 'C');
-  await assertMarks({ A: 'some', B: 'all some' }, 'all ancestors of the selected tab must be marked');
+  await assertDescendantsHighlighted(t, { A: 'some', B: 'all some' }, 'all ancestors of the selected tab must be marked');
   await selectTabs(t, 'E', 'B', 'C', 'D');
-  await assertMarks({ A: 'all some', B: 'all some' }, 'all descendants are selected');
+  await assertDescendantsHighlighted(t, { A: 'all some', B: 'all some' }, 'all descendants are selected');
   await selectTabs(t, 'E');
-  await assertMarks({}, 'marks must be cleared with the selection');
+  await assertDescendantsHighlighted(t, {}, 'marks must be cleared with the selection');
+
+  await t.activate('C');
+  await assertDescendantsHighlighted(t, { A: 'some', B: 'all some' }, 'the active tab is also selected');
+  await t.open('F', { active: true });
+  await t.settle();
+  await assertDescendantsHighlighted(t, {}, 'marks must be cleared after a new tab is opened in foreground');
 
   await t.collapse('A');
   await selectTabs(t, 'E', 'C');
-  await assertMarks({ A: 'some' }, 'the collapsed tree must be marked');
+  await assertDescendantsHighlighted(t, { A: 'some' }, 'the collapsed tree must be marked');
   await reloadSidebarPage(t);
-  await assertMarks({ A: 'some' }, 'the mark must be restored after the sidebar is reloaded');
+  await assertDescendantsHighlighted(t, { A: 'some' }, 'the mark must be restored after the sidebar is reloaded');
   await selectTabs(t, 'E', 'B', 'C', 'D');
-  await assertMarks({ A: 'all some' }, 'all collapsed descendants are selected');
+  await assertDescendantsHighlighted(t, { A: 'all some' }, 'all collapsed descendants are selected');
   await selectTabs(t, 'E', 'C');
   await t.send({ type: 'treestyletab:api:detach', tab: t.id('C') });
   await t.settle();
-  await assertMarks({}, 'the mark must be cleared after the selected tab is detached');
+  await assertDescendantsHighlighted(t, {}, 'the mark must be cleared after the selected tab is detached');
+}
+
+// The sub tab of a split view is not in the tree, but it is treated as a descendant
+// of ancestors of the main tab.
+export async function testDescendantsHighlightedWithSplitView(t) {
+  await t.openTabs(`
+    A
+      B
+      C
+    D
+    E active
+  `);
+  await t.split('B', 'D');
+  await selectTabs(t, 'E');
+  await assertDescendantsHighlighted(t, {}, 'initially no tab must be marked');
+  await selectTabs(t, 'E', 'D');
+  await assertDescendantsHighlighted(t, { A: 'some' }, 'the sub tab is selected');
+  await selectTabs(t, 'E');
+  await assertDescendantsHighlighted(t, {}, 'the sub tab is unselected');
+  await selectTabs(t, 'E', 'B', 'C');
+  await assertDescendantsHighlighted(t, { A: 'some' }, 'tabs other than the sub tab are selected');
+  await t.unsplit('B');
+  await assertDescendantsHighlighted(t, { A: 'all some' }, 'the unselected sub tab is not a descendant anymore');
 }
 
 // Tooltips of buttons say whether they are for the tab or all selected tabs.
@@ -385,6 +416,19 @@ export async function testButtonTooltipsForMultiselectedTabs(t) {
   await assertTooltips({ A: '', B: '_multiselected' }, 'other tabs are selected');
   await t.close('C');
   await assertTooltips({ A: '', B: '' }, 'buttons are for each tab after the other selected tab is closed');
+}
+
+// Styles for multiselected tabs must not be applied to the only one selected tab.
+export async function testMultiselectedStyleAfterSelectedTabIsClosed(t) {
+  await t.openTabs(`
+    A
+    B active
+  `);
+  const isMultiselected = async () => !!await t.command('sidebarDom', { windowId: t.windowId, selector: ':root.mutiple-highlighted' });
+  await selectTabs(t, 'B', 'A');
+  assert(await t.waitFor(isMultiselected, multiselected => multiselected), 'two tabs are selected');
+  await t.close('A');
+  assert(!await t.waitFor(isMultiselected, multiselected => !multiselected), 'only one tab is selected');
 }
 
 // A tab TST doesn't know can be moved from another window. It cannot happen with

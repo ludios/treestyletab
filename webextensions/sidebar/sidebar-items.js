@@ -97,6 +97,21 @@ export async function reserveToUpdateLoadingState() {
   }, 0);
 }
 
+// Changes of the selection and the tree can affect any rendered row, so we update
+// all of them at once after a series of changes, instead of tracking affected ones.
+export function reserveToUpdateSelection() {
+  if (reserveToUpdateSelection.waiting)
+    return;
+  reserveToUpdateSelection.waiting = window.requestAnimationFrame(() => {
+    delete reserveToUpdateSelection.waiting;
+    const highlightedTabs = TabsStore.highlightedTabsInWindow.get(TabsStore.getCurrentWindowId());
+    document.documentElement.classList.toggle(Constants.kTABBAR_STATE_MULTIPLE_HIGHLIGHTED, highlightedTabs?.size > 1);
+    for (const itemElement of document.querySelectorAll(kTREE_ITEM_ELEMENT_NAME)) {
+      itemElement.update(TabUpdateTarget.DescendantsHighlighted);
+    }
+  });
+}
+
 function updateLoadingState() {
   const classList = document.documentElement.classList;
   const windowId  = TabsStore.getCurrentWindowId();
@@ -725,14 +740,6 @@ function tryApplyUpdate(update) {
   tab.$TST.invalidateElement(TabInvalidationTarget.Tooltip);
 }
 
-// The selection is notified separately from other updates of tabs.
-function onHighlightedTabsChanged(changedTabs) {
-  const ancestors = new Set(changedTabs.flatMap(tab => tab.$TST.ancestors));
-  for (const ancestor of ancestors) {
-    ancestor.$TST.updateElement(TabUpdateTarget.DescendantsHighlighted);
-  }
-}
-
 async function activateRealActiveTab(windowId) {
   const tabs = await browser.tabs.query({ active: true, windowId });
   if (tabs.length <= 0)
@@ -809,6 +816,8 @@ Tab.onNativeGroupModified.addListener(async tab => {
 });
 
 Tab.onSplitViewModified.addListener(tab => {
+  reserveToUpdateSelection();
+
   if (!tab.$TST.element) {
     return;
   }
@@ -839,6 +848,7 @@ function cleanupForRemovedTab(tab) {
   TabsStore.rememberRemovedTabId(tab.id); // reserved
   TabsStore.updateVirtualScrollRenderabilityIndexForTab(tab);
   reserveToUpdateLoadingState();
+  reserveToUpdateSelection();
 }
 
 
@@ -878,6 +888,8 @@ BackgroundConnection.onMessage.addListener(async message => {
         if (modified.has(Constants.kTAB_STATE_STICKY))
           stickyStateChanged = true;
       }
+      if (modified.has(Constants.kTAB_STATE_HIGHLIGHTED))
+        reserveToUpdateSelection();
       if (stickyStateChanged ||
           [...TreeItem.autoStickyStates.values()].some(states => states.intersection(modified).size > 0))
         onNormalTabsChanged.dispatch();
@@ -1366,11 +1378,8 @@ BackgroundConnection.onMessage.addListener(async message => {
       if (!lastMessage ||
           lastMessage.tabIds.join(',') != message.tabIds.join(','))
         return;
-      onHighlightedTabsChanged(await TabsUpdate.updateTabsHighlighted(message));
-      const win = TabsStore.windows.get(message.windowId);
-      if (!win || !win.containerElement)
-        return;
-      document.documentElement.classList.toggle(Constants.kTABBAR_STATE_MULTIPLE_HIGHLIGHTED, message.tabIds.length > 1);
+      await TabsUpdate.updateTabsHighlighted(message);
+      reserveToUpdateSelection();
     }; break;
 
     case Constants.kCOMMAND_NOTIFY_TAB_PINNED:
@@ -1581,11 +1590,10 @@ BackgroundConnection.onMessage.addListener(async message => {
           TabInvalidationTarget.Twisty | TabInvalidationTarget.Tooltip
         );
         for (const ancestor of [parent].concat(parent.$TST.ancestors)) {
-          ancestor.$TST.updateElement(
-            TabUpdateTarget.Counter | TabUpdateTarget.DescendantsHighlighted
-          );
+          ancestor.$TST.updateElement(TabUpdateTarget.Counter);
         }
       }
+      reserveToUpdateSelection();
 
       // Handle detached tabs
       for (const tabId of (message.detached || [])) {

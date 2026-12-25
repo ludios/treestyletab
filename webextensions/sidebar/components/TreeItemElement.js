@@ -5,6 +5,7 @@
 */
 
 import * as Constants from '/common/constants.js';
+import * as TabsStore from '/common/tabs-store.js';
 import { TreeItem } from '/common/TreeItem.js';
 
 import {
@@ -401,13 +402,26 @@ export class TreeItemElement extends HTMLElement {
     if (!this.$TST) // called before binding on restoration from cache
       return;
 
-    // Descendants may have no element (they are collapsed or out of the viewport),
-    // so we need to check all of them instead of the result of each child.
-    const descendants = this.$TST.descendants;
-    const isHighlighted = tab => tab.$TST.states.has(Constants.kTAB_STATE_HIGHLIGHTED);
-    const someHighlighted = descendants.some(isHighlighted);
-    this.$TST.toggleState(Constants.kTAB_STATE_SOME_DESCENDANTS_HIGHLIGHTED, someHighlighted);
-    this.$TST.toggleState(Constants.kTAB_STATE_ALL_DESCENDANTS_HIGHLIGHTED, someHighlighted && descendants.every(isHighlighted));
+    // Descendants may have no element (they are collapsed or out of the viewport), so we
+    // cannot refer to the result of each child. And there may be thousands of descendants,
+    // so we start from highlighted tabs, which are usually only a few.
+    const { id, windowId } = this.$TST.raw;
+    const highlightedTabs = TabsStore.highlightedTabsInWindow.get(windowId);
+    const someHighlighted = (
+      this.$TST.hasChild &&
+      // The sub tab of a split view is not in the tree, but it is a descendant of ancestors of the main tab.
+      [...highlightedTabs.values()].some(tab => (tab.$TST.mainSplitViewTab || tab).$TST.ancestorIds.includes(id))
+    );
+    const allHighlighted = (
+      someHighlighted &&
+      highlightedTabs.size >= this.$TST.childIds.length &&
+      this.$TST.descendants.every(tab => highlightedTabs.has(tab.id))
+    );
+    // This is called for all rendered rows, but most of them are not changed.
+    if (someHighlighted != this.$TST.states.has(Constants.kTAB_STATE_SOME_DESCENDANTS_HIGHLIGHTED))
+      this.$TST.toggleState(Constants.kTAB_STATE_SOME_DESCENDANTS_HIGHLIGHTED, someHighlighted);
+    if (allHighlighted != this.$TST.states.has(Constants.kTAB_STATE_ALL_DESCENDANTS_HIGHLIGHTED))
+      this.$TST.toggleState(Constants.kTAB_STATE_ALL_DESCENDANTS_HIGHLIGHTED, allHighlighted);
   }
 
   _updateCollapseExpandState() {

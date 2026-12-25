@@ -641,7 +641,7 @@ async function rebuildAll(importedWindow) {
   }
   MetricsData.add('rebuildAll: end (from scratch)');
 
-  document.documentElement.classList.toggle(Constants.kTABBAR_STATE_MULTIPLE_HIGHLIGHTED, Tab.getHighlightedTabs(mTargetWindow).length > 1);
+  SidebarItems.reserveToUpdateSelection();
   SidebarItems.reserveToUpdateLoadingState();
 
   importedWindow = null; // wipe it out from the RAM.
