@@ -95,6 +95,15 @@ testQueriesRespectRange.parameters = Object.fromEntries(
   ])
 );
 
+// tab.index can be outdated while tabs are being moved.
+export function testOutdatedIndex() {
+  w.tabs.B.index = 3;
+  assert.strictEqual(w.namesOf(win.getOrderedTabs(ids.B, ids.D)), 'B C D');
+  assert.strictEqual(w.namesOf(win.getReversedOrderedTabs(ids.D, ids.B)), 'D C B');
+  win.detachTab(ids.B);
+  assert.strictEqual(w.namesOf(win.getOrderedTabs()), 'A C D E');
+}
+
 export function testIteratorIsLazy() {
   const found = TabsStore.queryAll({ windowId: w.windowId, ordered: true, iterator: true, reversed: true });
   const first = found.next();

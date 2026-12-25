@@ -178,13 +178,14 @@ export default class Window {
   // O(1) when the invariant `this.order[tab.index] == tab.id` holds (it is
   // actively maintained by trackTab/detachTab/syncTabsOrder), with an O(N)
   // indexOf fallback for transient states while the invariant is being
-  // restored. Returns -1 for unknown tabs, like Array.prototype.indexOf.
+  // restored. Returns -1 for tabs not tracked in this window.
   positionInOrder(tabId) {
     const tab = this.tabs.get(tabId);
-    if (tab &&
-        this.order[tab.index] === tabId)
-      return tab.index;
-    return this.order.indexOf(tabId);
+    if (!tab)
+      return -1;
+    return this.order[tab.index] === tabId ?
+      tab.index :
+      this.order.indexOf(tabId);
   }
 
   getOrderedTabs(startId, endId, tabs) {
@@ -213,6 +214,11 @@ export default class Window {
 
   // Returns ids of tabs from startId to endId, in the order of iteration.
   sliceOrder(startId, endId, reversed = false) {
+    // Don't copy the order, because many queries need only the first few ids.
+    if (!startId &&
+        !endId &&
+        !reversed)
+      return this.order;
     const [firstId, lastId] = reversed ? [endId, startId] : [startId, endId];
     const first = firstId ? this.positionInOrder(firstId) : 0;
     const last  = lastId ? this.positionInOrder(lastId) : this.order.length - 1;
@@ -280,14 +286,9 @@ export default class Window {
     TabsStore.removeTabFromIndexes(tab);
 
     tab.$TST.detach();
-    this.tabs.delete(tabId);
     const order = this.order;
-    // O(1) via the invariant `order[tab.index] == tab.id`, with an O(N)
-    // indexOf fallback for transient states. We cannot use positionInOrder()
-    // here because the tab is already deleted from this.tabs.
-    const index = order[tab.index] === tab.id ?
-      tab.index :
-      order.indexOf(tab.id);
+    const index = this.positionInOrder(tabId); // before the tab is deleted from this.tabs
+    this.tabs.delete(tabId);
     if (index < 0) // the tab is not tracked yet!
       return;
     order.splice(index, 1);
