@@ -1,3 +1,28 @@
+A personal fork of [Tree Style Tab](https://github.com/piroor/treestyletab), for windows with thousands of tabs.
+
+Performance improvements:
+
+- Saving the tree structure, which TST does after every tab opened, closed or moved, blocks it for 3 ms instead of 27 with 4000 tabs.
+- Smooth scrolling no longer goes through all tabs again on every frame, which took 2 to 3 ms per frame with 4000 tabs.
+- The cache that restores trees quickly at startup no longer includes favicons, which nothing read: 0.6 MB instead of 37 MB with 7000 tabs that have 5 KB favicons. TST also writes it after every tab opened, closed or moved.
+- Opening and closing tabs no longer makes Firefox remove session data that only TST 3.5.22 and older saved. It is removed once instead.
+
+Bug fixes:
+
+- The last tab left selected no longer looks multiselected after the other selected tabs are closed.
+- The tooltips of the close and sound buttons follow the selection, e.g. "Close tabs" when a click would close all selected tabs.
+- With the Photon and Sidebar styles, the bar on a selected and collapsed tree shows whether its descendants are selected too.
+- Dropping a tab onto a pinned tab that has a group tab adds it to that group, even if the pinned tab had no favicon. Previously, the dropped tab was pinned instead.
+
+Builds:
+
+- There are none to download, so build it yourself. It has the same add-on ID as upstream's, so it replaces an installed TST.
+- `make` doesn't run npm or lint. Before the first build, install the packages: `cd webextensions && pnpm import && pnpm install --frozen-lockfile --config.node-linker=hoisted`
+
+With thousands of tabs, most of the time to open one is now Firefox laying out its own tab strip. If you hide the strip in `userChrome.css`, use `#TabsToolbar { display: none !important; }`, because `visibility: collapse` doesn't make it any faster. See [the measurements](doc/perf/2026-08-tab-open-close-latency-at-4000-tabs.md) and [the harness](doc/perf/harness/) that made them.
+
+The rest of this README is upstream's; the builds that it links to don't have these changes.
+
 # Tree Style Tab (aka TST)
 
 ![Build Status](https://github.com/piroor/treestyletab/actions/workflows/main.yml/badge.svg?branch=trunk)
