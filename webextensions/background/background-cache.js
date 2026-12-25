@@ -477,9 +477,7 @@ function exportTabForCache(tab) {
   const { id, cookieStoreId, incognito, pinned, url } = tab;
   const { states, parentId, childIds } = tab.$TST;
   const attributes = { ...tab.$TST.attributes };
-  // These are set again by TabsUpdate.updateTab().
-  delete attributes[Constants.kCURRENT_URI];
-  delete attributes[Constants.kCURRENT_FAVICON_URI];
+  delete attributes[Constants.kCURRENT_URI]; // TabsUpdate.updateTab() sets it again
   return {
     id,
     cookieStoreId,
