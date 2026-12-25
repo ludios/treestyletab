@@ -17,17 +17,12 @@ export class TabSoundButtonElement extends HTMLElement {
   constructor() {
     super();
 
-    // We should initialize private properties with blank value for better performance with a fixed shape.
-    this._reservedUpdate = null;
-
     this.initialized = false;
   }
 
   connectedCallback() {
-    if (this.initialized) {
-      this.invalidate();
+    if (this.initialized)
       return;
-    }
 
     // I ensure to call these operations only once conservatively because:
     //  * If we do these operations in a constructor of this class, Gecko throws `NotSupportedError: Operation is not supported`.
@@ -43,32 +38,19 @@ export class TabSoundButtonElement extends HTMLElement {
     this.setAttribute('role', 'button');
     //this.setAttribute('tabindex', '0');
 
-    this.invalidate();
+    // The tooltip depends on states of other tabs also (multiselected or not), so we
+    // decide it whenever it is going to be shown, instead of tracking all changes.
+    this.addEventListener('mouseover', () => this.updateTooltip());
 
     this.initialized = true;
   }
 
   disconnectedCallback() {
-    if (this._reservedUpdate) {
-      this.removeEventListener('mouseover', this._reservedUpdate);
-      this._reservedUpdate = null;
-    }
     this.$owner = null;
   }
 
   get owner() {
     return this.$owner ||= this.closest(`[${Constants.kAPI_TAB_ID}]`)?.raw;
-  }
-
-  invalidate() {
-    if (this._reservedUpdate)
-      return;
-
-    this._reservedUpdate = () => {
-      this._reservedUpdate = null;
-      this.updateTooltip();
-    };
-    this.addEventListener('mouseover', this._reservedUpdate, { once: true });
   }
 
   updateTooltip() {

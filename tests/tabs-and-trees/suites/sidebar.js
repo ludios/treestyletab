@@ -341,31 +341,50 @@ export async function testButtonTooltipsForMultiselectedTabs(t) {
   await t.openTabs(`
     A
     B active
+    C
   `);
 
   const getTooltips = async () => {
     const tooltips = {};
     for (const name of 'AB') {
       for (const button of ['tab-closebox', 'tab-sound-button']) {
-        const { title } = await t.command('sidebarDom', {
+        const element = await t.command('sidebarDom', {
           windowId: t.windowId,
           selector: `#tab-${t.id(name)} ${button}`,
           events:   [{ type: 'mouseover' }],
         });
-        tooltips[`${name} ${button}`] = title;
+        tooltips[`${name} ${button}`] = element?.title;
       }
     }
     return tooltips;
   };
+  const getMessage = key => t.device.runInPage(
+    `/sidebar/sidebar.html?windowId=${t.windowId}`,
+    (view, [key]) => (view.wrappedJSObject ?? view).browser.i18n.getMessage(key),
+    [key]
+  );
+  const assertTooltips = async (suffixes, message) => {
+    const expected = {};
+    for (const [name, suffix] of Object.entries(suffixes)) {
+      expected[`${name} tab-closebox`]     = await getMessage(`tab_closebox_tab_tooltip${suffix}`);
+      expected[`${name} tab-sound-button`] = await getMessage(`tab_soundButton_playing_tooltip${suffix}`);
+    }
+    assert.deepStrictEqual(
+      await t.waitFor(getTooltips, tooltips => JSON.stringify(tooltips) == JSON.stringify(expected)),
+      expected,
+      message
+    );
+  };
 
-  const single = await getTooltips();
+  await assertTooltips({ A: '', B: '' }, 'initially buttons are for each tab');
   await selectTabs(t, 'B', 'A');
-  const multiselected = await getTooltips();
-  for (const [button, tooltip] of Object.entries(multiselected)) {
-    assert.notStrictEqual(tooltip, single[button], `${button} must be for all selected tabs`);
-  }
+  await assertTooltips({ A: '_multiselected', B: '_multiselected' }, 'buttons are for all selected tabs');
   await selectTabs(t, 'B');
-  assert.deepStrictEqual(await getTooltips(), single, 'all buttons must be for each tab again');
+  await assertTooltips({ A: '', B: '' }, 'buttons are for each tab again');
+  await selectTabs(t, 'B', 'C');
+  await assertTooltips({ A: '', B: '_multiselected' }, 'other tabs are selected');
+  await t.close('C');
+  await assertTooltips({ A: '', B: '' }, 'buttons are for each tab after the other selected tab is closed');
 }
 
 // A tab TST doesn't know can be moved from another window. It cannot happen with

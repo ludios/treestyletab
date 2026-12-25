@@ -129,7 +129,7 @@ export function updateAll() {
   updateLoadingState();
   synchronizeThrobberAnimation();
   for (const tab of Tab.getAllTabs(TabsStore.getCurrentWindowId(), { iterator: true })) {
-    tab.$TST.invalidateElement(TabInvalidationTarget.Twisty | TabInvalidationTarget.CloseBox | TabInvalidationTarget.Tooltip);
+    tab.$TST.invalidateElement(TabInvalidationTarget.Twisty | TabInvalidationTarget.Tooltip);
     tab.$TST.updateElement(TabUpdateTarget.Counter);
     if (!tab.$TST.collapsed)
       tab.$TST.element?.updateOverflow();
@@ -306,7 +306,7 @@ export function renderItem(item, { containerElement, insertBefore } = {}) {
       item.$TST.removeState(Constants.kTAB_STATE_ACTIVE);
     }
 
-    item.$TST.invalidateElement(TabInvalidationTarget.Twisty | TabInvalidationTarget.CloseBox | TabInvalidationTarget.Tooltip | TabInvalidationTarget.Overflow);
+    item.$TST.invalidateElement(TabInvalidationTarget.Twisty | TabInvalidationTarget.Tooltip | TabInvalidationTarget.Overflow);
     item.$TST.updateElement(TabUpdateTarget.Counter | TabUpdateTarget.Overflow | TabUpdateTarget.DescendantsHighlighted | TabUpdateTarget.TabProperties);
     item.$TST.applyStatesToElement();
 
@@ -382,7 +382,7 @@ function updateSplitView(item) {
         subTab.$TST.removeState(Constants.kTAB_STATE_ACTIVE);
       }
       initalizeItemElement(subTab, mainElement.subSplitViewSubstanceElement);
-      subTab.$TST.invalidateElement(TabInvalidationTarget.CloseBox | TabInvalidationTarget.Tooltip | TabInvalidationTarget.Overflow);
+      subTab.$TST.invalidateElement(TabInvalidationTarget.Tooltip | TabInvalidationTarget.Overflow);
       subTab.$TST.updateElement(TabUpdateTarget.Overflow | TabUpdateTarget.Counter | TabUpdateTarget.TabProperties);
       subTab.$TST.applyStatesToElement();
 
@@ -722,17 +722,11 @@ function tryApplyUpdate(update) {
       parent.$TST.inheritSharingStateFromChildren();
   }
 
-  tab.$TST.invalidateElement(TabInvalidationTarget.SoundButton | TabInvalidationTarget.Tooltip);
+  tab.$TST.invalidateElement(TabInvalidationTarget.Tooltip);
 }
 
 // The selection is notified separately from other updates of tabs.
-function onHighlightedTabsChanged(changedTabs, highlightedTabIds) {
-  // Tooltips of these buttons depend on whether the tab is multiselected. Changes of
-  // other tabs also affect it, so we need to update tabs which are still highlighted.
-  for (const tab of [...changedTabs, ...highlightedTabIds.map(id => Tab.get(id))]) {
-    tab?.$TST.invalidateElement(TabInvalidationTarget.SoundButton | TabInvalidationTarget.CloseBox);
-  }
-
+function onHighlightedTabsChanged(changedTabs) {
   const ancestors = new Set(changedTabs.flatMap(tab => tab.$TST.ancestors));
   for (const ancestor of ancestors) {
     ancestor.$TST.updateElement(TabUpdateTarget.DescendantsHighlighted);
@@ -880,12 +874,6 @@ BackgroundConnection.onMessage.addListener(async message => {
         }
         for (const state of remove) {
           tab.$TST.removeState(state, { toTab: true });
-        }
-        if (modified.has(Constants.kTAB_STATE_AUDIBLE) ||
-            modified.has(Constants.kTAB_STATE_SOUND_PLAYING) ||
-            modified.has(Constants.kTAB_STATE_MUTED) ||
-            modified.has(Constants.kTAB_STATE_AUTOPLAY_BLOCKED)) {
-          tab.$TST.invalidateElement(TabInvalidationTarget.SoundButton);
         }
         if (modified.has(Constants.kTAB_STATE_STICKY))
           stickyStateChanged = true;
@@ -1367,7 +1355,6 @@ BackgroundConnection.onMessage.addListener(async message => {
       tab.$TST.toggleState(Constants.kTAB_STATE_HAS_SOUND_PLAYING_MEMBER, lastMessage.hasSoundPlayingMember);
       tab.$TST.toggleState(Constants.kTAB_STATE_HAS_MUTED_MEMBER, lastMessage.hasMutedMember);
       tab.$TST.toggleState(Constants.kTAB_STATE_HAS_AUTOPLAY_BLOCKED_MEMBER, lastMessage.hasAutoplayBlockedMember);
-      tab.$TST.invalidateElement(TabInvalidationTarget.SoundButton);
     }; break;
 
     case Constants.kCOMMAND_NOTIFY_HIGHLIGHTED_TABS_CHANGED: {
@@ -1379,7 +1366,7 @@ BackgroundConnection.onMessage.addListener(async message => {
       if (!lastMessage ||
           lastMessage.tabIds.join(',') != message.tabIds.join(','))
         return;
-      onHighlightedTabsChanged(await TabsUpdate.updateTabsHighlighted(message), message.tabIds);
+      onHighlightedTabsChanged(await TabsUpdate.updateTabsHighlighted(message));
       const win = TabsStore.windows.get(message.windowId);
       if (!win || !win.containerElement)
         return;
@@ -1486,7 +1473,6 @@ BackgroundConnection.onMessage.addListener(async message => {
           !lastMessage)
         return;
       tab.$TST.invalidateCache();
-      tab.$TST.invalidateElement(TabInvalidationTarget.CloseBox);
     }; break;
 
     case Constants.kCOMMAND_NOTIFY_TAB_COLLAPSED_STATE_CHANGED: {
@@ -1509,7 +1495,7 @@ BackgroundConnection.onMessage.addListener(async message => {
       TabsStore.addExpandedTab(tab);
       reserveToUpdateLoadingState();
       tab.$TST.invalidateCache();
-      tab.$TST.invalidateElement(TabInvalidationTarget.Twisty | TabInvalidationTarget.CloseBox | TabInvalidationTarget.Tooltip);
+      tab.$TST.invalidateElement(TabInvalidationTarget.Twisty | TabInvalidationTarget.Tooltip);
       tab.$TST.element?.updateOverflow();
     }; break;
 
@@ -1592,9 +1578,7 @@ BackgroundConnection.onMessage.addListener(async message => {
           mParentChangedOrders.set(child, order);
         }
         parent.$TST.invalidateElement(
-          TabInvalidationTarget.Twisty |
-          TabInvalidationTarget.CloseBox |
-          TabInvalidationTarget.Tooltip
+          TabInvalidationTarget.Twisty | TabInvalidationTarget.Tooltip
         );
         for (const ancestor of [parent].concat(parent.$TST.ancestors)) {
           ancestor.$TST.updateElement(

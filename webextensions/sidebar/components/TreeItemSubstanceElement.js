@@ -28,12 +28,10 @@ export const kEVENT_TREE_ITEM_SUBSTANCE_ENTER = 'tab-item-substance-enter';
 export const kEVENT_TREE_ITEM_SUBSTANCE_LEAVE = 'tab-item-substance-leave';
 
 export const TabInvalidationTarget = Object.freeze({
-  Twisty:      1 << 0,
-  SoundButton: 1 << 1,
-  CloseBox:    1 << 2,
-  Tooltip:     1 << 3,
-  Overflow:    1 << 4,
-  All:         1 << 0 | 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4,
+  Twisty:   1 << 0,
+  Tooltip:  1 << 1,
+  Overflow: 1 << 2,
+  All:      1 << 0 | 1 << 1 | 1 << 2,
 });
 
 export const TabUpdateTarget = Object.freeze({
@@ -556,12 +554,6 @@ index = ${raw.index}
   invalidate(targets) {
     if (targets & TabInvalidationTarget.Twisty)
       this.twisty?.invalidate();
-
-    if (targets & TabInvalidationTarget.SoundButton)
-      this.soundButtonElement?.invalidate();
-
-    if (targets & TabInvalidationTarget.CloseBox)
-      this.closeBox?.invalidate();
 
     if (targets & TabInvalidationTarget.Overflow) {
       this.labelElement?.invalidateOverflow();
