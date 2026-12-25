@@ -16,12 +16,21 @@ Bug fixes:
 
 Builds:
 
-- There are none to download, so build it yourself. It has the same add-on ID as upstream's, so it replaces an installed TST.
-- `make` doesn't run npm or lint. Before the first build, install the packages: `cd webextensions && pnpm import && pnpm install --frozen-lockfile --config.node-linker=hoisted`
+- There are none to download. To build `treestyletab-we.xpi`, with pnpm, jq and zip installed:
 
-With thousands of tabs, most of the time to open one is now Firefox laying out its own tab strip. If you hide the strip in `userChrome.css`, use `#TabsToolbar { display: none !important; }`, because `visibility: collapse` doesn't make it any faster. See [the measurements](doc/perf/2026-08-tab-open-close-latency-at-4000-tabs.md) and [the harness](doc/perf/harness/) that made them.
+  ```bash
+  git clone https://github.com/ludios/treestyletab.git && cd treestyletab
+  (cd webextensions && pnpm import && pnpm install --frozen-lockfile --config.node-linker=hoisted)
+  make
+  ```
 
-The rest of this README is upstream's; the builds that it links to don't have these changes.
+- `make` doesn't run npm or lint.
+- The XPI is unsigned, so the release version of Firefox can load it only [until it is restarted](#development-builds).
+- It has the same add-on ID as upstream's TST, so it replaces an installed one. If you install it permanently (e.g. in Nightly), turn off automatic updates for it, or upstream's next release can replace it.
+
+With thousands of tabs, most of the time to open one is Firefox laying out its own tab strip, so this fork opens tabs about as fast as upstream. If you hide the horizontal strip in `userChrome.css`, use `#TabsToolbar { display: none !important; }`, because `visibility: collapse` doesn't make it noticeably faster. See [the measurements](doc/perf/2026-08-tab-open-close-latency-at-4000-tabs.md) and [the harness](doc/perf/harness/) that made them.
+
+The rest of this README is upstream's; its builds and build steps are of upstream's TST, without these changes.
 
 # Tree Style Tab (aka TST)
 
