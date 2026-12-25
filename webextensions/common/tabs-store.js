@@ -135,10 +135,10 @@ function sourceTabsForQuery(query, win) {
   }
   if (typeof fromId != 'number') {
     fromId = query.fromId;
-    offset = query.fromId ? win.order.indexOf(query.fromId) : 0;
+    offset = query.fromId ? win.positionInOrder(query.fromId) : 0;
   }
   if (query.last || query.reversed)
-    return [win.sliceOrder(fromId, toId, win.order.slice(0).reverse()), offset, query.tabs || win.tabs];
+    return [win.sliceOrder(fromId, toId, true), offset, query.tabs || win.tabs];
   return [win.sliceOrder(fromId, toId), offset, query.tabs || win.tabs];
 }
 
