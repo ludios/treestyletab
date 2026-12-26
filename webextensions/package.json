@@ -11,7 +11,7 @@
     "@prantlf/jsonlint": "^16.1.0",
     "@stylistic/eslint-plugin": "^6.1.1",
     "dompurify": "^3.4.1",
-    "knip": "^5.84.1",
+    "knip": "^6.58.0",
     "morphdom": "^2.5.12",
     "oxlint": "^1.99.0"
   },
