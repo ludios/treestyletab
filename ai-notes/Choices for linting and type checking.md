@@ -7,7 +7,7 @@ Decided on 2026-12-26 with the user: oxlint replaces all of ESLint; `tsc` checks
 
 # tsc
 
-- Of the 105 files, 50 have `// @ts-check`. What keeps errors in the others, most frequent first: `{ foo } = {}` parameters (annotate the function with `@param {{ foo?: string }} [options]`), properties set on functions, `new Promise(resolve => resolve())` without a type, functions reassigned by `EventUtils.wrapWithErrorHandler()`, setters that return a value.
+- Of the 107 files, 50 have `// @ts-check`. What keeps errors in the others, most frequent first: `{ foo } = {}` parameters (annotate the function with `@param {{ foo?: string }} [options]`), properties set on functions, `new Promise(resolve => resolve())` without a type, functions reassigned by `EventUtils.wrapWithErrorHandler()`, setters that return a value.
 - `strict` is off: it would report every value that can be null.
 - The defaults of obsolete configs are cast to `{}` in `common/common.js`: without that, `Object.fromEntries()` gives all configs an index signature, and no unknown name is reported.
 - knip must be 6 or later: knip 5 crashes with TypeScript 7.
