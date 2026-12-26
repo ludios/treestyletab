@@ -59,6 +59,39 @@ body > header {
   gap: 0.6em 1.5em;
   margin-block-end: 1em;
 }
+#searchField {
+  flex: 1 0 16em;
+}
+#searchResult {
+  color: var(--note-color);
+  flex-basis: 100%;
+  margin: 0;
+}
+#searchResult:empty {
+  display: none;
+}
+
+#contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25em;
+  margin-block-end: 1em;
+}
+#contents a {
+  color: inherit;
+  display: block;
+  padding-block: 0.15em;
+  text-decoration: none;
+}
+#contents a:hover {
+  text-decoration: underline;
+}
+#contents a[aria-current="true"] {
+  color: var(--accent-color);
+}
+:root.single-section > body > section:not(.shown) {
+  display: none;
+}
 
 
 /* rows */
@@ -198,7 +231,8 @@ fieldset > legend + * {
 }
 /* the first shown one of the section */
 body > section > fieldset:not(h1 ~ * ~ fieldset),
-:root:not(.show-expert-options) > body > section > fieldset:not(h1 ~ :not(.expert) ~ fieldset) {
+:root:not(.show-expert-options) > body > section > fieldset:not(h1 ~ :not(.expert) ~ fieldset),
+:root.searching > body > section > fieldset:not(h1 ~ :is(.matched, :has(.matched)) ~ fieldset) {
   border-block-start: 0;
   margin-block-start: 0;
   padding-block-start: 0;
@@ -544,6 +578,28 @@ body > section.collapsed > h1 ~ * {
 }
 
 
+/* search */
+
+:root.searching {
+  body > section.collapsed,
+  fieldset.collapsible.collapsed > * {
+    display: revert !important;
+    max-height: none !important;
+  }
+  body > section.collapsed > h1 ~ * {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  body > section,
+  body > section :is(fieldset, table, tbody > tr, details, p, ul, .sub, .tree-pictures, #syncDeviceInfoIcon, #userStyleRulesField, #userStyleRules-footer-bar) {
+    &:not(.matched, .matched *, :has(.matched)) {
+      display: none !important;
+    }
+  }
+}
+
+
 input[type="checkbox"].missing-permission {
   opacity: 0.5;
 }
@@ -570,5 +626,26 @@ input[type="checkbox"].missing-permission ~ * {
 
   #link-optionsPage-top {
     display: none;
+  }
+}
+@media (min-width: 66em) {
+  body {
+    align-items: start;
+    column-gap: 3em;
+    display: grid;
+    grid-template-columns: 12em minmax(0, 1fr);
+    max-width: 61em;
+  }
+  body > * {
+    grid-column: 2;
+  }
+  body > nav {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+    position: sticky;
+    top: 1.5em;
+  }
+  #contents {
+    display: block;
   }
 }

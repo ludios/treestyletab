@@ -14,12 +14,18 @@
   </head>
   <body>
     <header>
+      <input id="searchField"
+             type="search"
+             placeholder="__MSG_config_search_placeholder__"
+             aria-label="__MSG_config_search_placeholder__">
       <label class="has-checkbox"
             ><input id="showExpertOptions"
                     type="checkbox">
              __MSG_config_showExpertOptions_label__</label>
       <a id="link-optionsPage-top" target="_blank">__MSG_config_openOptionsInTab_label__</a>
+      <p id="searchResult" role="status"></p>
     </header>
+    <nav><ul id="contents"></ul></nav>
 
     <section id="section-appearance">
       <h1 role="button" tabindex="0">__MSG_config_appearance_caption__</h1>

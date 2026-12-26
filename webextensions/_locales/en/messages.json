@@ -454,6 +454,13 @@
   "config_firefoxCompatible_choice": { "message": "(simulates the browser's default behavior)" },
 
   "config_showExpertOptions_label": { "message": "Unlock Expert Options" },
+  "config_contents_all": { "message": "All" },
+  "config_search_placeholder": { "message": "Search options" },
+  "config_search_expertMatches": { "message": "Hidden expert options that match: $COUNT$",
+    "placeholders": {
+      "count": { "content": "$1", "example": "1" }
+    }},
+  "config_search_noMatch": { "message": "No options match." },
   "config_openOptionsInTab_label": { "message": "Open this options page in more wide space" },
 
   "config_appearance_caption": { "message": "Appearance" },

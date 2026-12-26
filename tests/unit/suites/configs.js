@@ -18,7 +18,7 @@ const read = path => fs.readFileSync(new URL(`../../../webextensions/${path}`, i
 const isAvailable = key => (configs.$default[key] ?? null) !== null;
 
 // inputs handled by options/init.js, not by Options.js
-const isSpecialInput = input => /^(logFor-|syncDeviceInfo|userStyleRules-)|PermissionGranted/.test(input.id || input.name);
+const isSpecialInput = input => /^(logFor-|syncDeviceInfo|userStyleRules-|searchField$)|PermissionGranted/.test(input.id || input.name);
 
 const inputs = Array.from(
   read('options/options.html').replace(/<!--.*?-->/gs, '').matchAll(/<(?:input|select|textarea)\b[^>]*>/g),

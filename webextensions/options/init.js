@@ -182,6 +182,9 @@ function onConfigChanged(key) {
         document.querySelector('#showExpertOptions').checked = true;
       const show = mShowExpertOptionsTemporarily || configs.showExpertOptions;
       document.documentElement.classList.toggle('show-expert-options', show);
+      if (!show && document.querySelector('.shown.expert'))
+        showSection(null);
+      search();
       if (mShowExpertOptionsTemporarily && !configs.showExpertOptions)
         mShowExpertOptionsTemporarily = false;
     }; break;
@@ -631,6 +634,8 @@ window.addEventListener('DOMContentLoaded', async () => {
   try {
     focusedItem = initFocusedItem();
     initCollapsibleSections({ focusedItem });
+    initContents();
+    initSearch();
     initPermissionOptions();
     initLogCheckboxes();
     initDragBehavior('tabDragBehavior');
@@ -828,6 +833,98 @@ function saveExpandedState(section) {
   configs.optionsExpandedSections = section.classList.contains('collapsed') ?
     otherExpandedSections :
     otherExpandedSections.concat([section.id]);
+}
+
+function initContents() {
+  const contents = document.getElementById('contents');
+  const addLink = (label, section) => {
+    const item = contents.appendChild(document.createElement('li'));
+    item.classList.toggle('expert', !!section?.classList.contains('expert'));
+    const link = item.appendChild(document.createElement('a'));
+    link.href = `#${section?.id || ''}`;
+    link.textContent = label;
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      document.getElementById('searchField').value = '';
+      search();
+      showSection(section);
+    });
+  };
+  addLink(browser.i18n.getMessage('config_contents_all'), null);
+  for (const section of document.querySelectorAll('body > section')) {
+    addLink(section.firstElementChild.textContent, section);
+  }
+  showSection(null);
+}
+
+// Shows only the given section, or all sections. This doesn't scroll to the
+// section instead, because pages embedded in about:addons can't scroll it.
+function showSection(shownSection) {
+  document.documentElement.classList.toggle('single-section', !!shownSection);
+  for (const section of document.querySelectorAll('body > section')) {
+    section.classList.toggle('shown', section == shownSection);
+  }
+  for (const link of document.querySelectorAll('#contents a')) {
+    link.ariaCurrent = link.hash == (shownSection ? `#${shownSection.id}` : '');
+  }
+  if (!shownSection)
+    return;
+  toggleSection(shownSection, true);
+  window.scrollTo(0, 0);
+}
+
+function initSearch() {
+  const field = document.getElementById('searchField');
+  field.addEventListener('input', () => {
+    showSection(null);
+    search();
+  });
+  field.addEventListener('keydown', event => {
+    if (event.key != 'Escape')
+      return;
+    field.value = '';
+    search();
+  });
+}
+
+// Shows only sections, groups and options with all the searched words in their
+// text, or in the name or the label of one of their fields.
+function search() {
+  const words = document.getElementById('searchField').value.toLowerCase().split(/\s+/).filter(word => word);
+  document.documentElement.classList.toggle('searching', words.length > 0);
+  for (const item of document.querySelectorAll('.matched')) {
+    item.classList.remove('matched');
+  }
+
+  const isMatched = text => words.every(word => text.includes(word));
+  const showExpertOptions = document.documentElement.classList.contains('show-expert-options');
+  let hiddenCount = 0;
+  let found = false;
+  const items = words.length == 0 ? [] : document.querySelectorAll('body > section, body > section fieldset, body > section :is(p, tbody > tr, details, ul:not(.tree ul))');
+  for (const item of items) {
+    const title = item.querySelector(':scope > h1, :scope > legend');
+    if (!isMatched((title || item).textContent.toLowerCase()) &&
+        (title ||
+         !Array.from(item.querySelectorAll('input, select, textarea'), field => [field.id, field.name, field.ariaLabel, field.dataset.dragBehaviorKey].join(' ')).some(names => isMatched(names.toLowerCase()))))
+      continue;
+    if (!showExpertOptions && item.closest('.expert')) {
+      if (!title)
+        hiddenCount++;
+      continue;
+    }
+    item.classList.add('matched');
+    found = true;
+    // Show also the option which has this one as its sub option.
+    for (let sub = item.closest('.sub'); sub; sub = sub.parentNode.closest('.sub')) {
+      sub.previousElementSibling.classList.add('matched');
+    }
+  }
+
+  document.getElementById('searchResult').textContent = hiddenCount > 0 ?
+    browser.i18n.getMessage('config_search_expertMatches', [hiddenCount]) :
+    words.length > 0 && !found ?
+      browser.i18n.getMessage('config_search_noMatch') :
+      '';
 }
 
 function initPermissionOptions() {
