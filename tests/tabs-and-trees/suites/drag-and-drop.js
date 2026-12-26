@@ -146,9 +146,22 @@ export async function testDropLink(t, { at, expectedParent }) {
     assert.strictEqual(dropped.index, (await t.api('tabs.get', t.id('B'))).index - 1);
 }
 testDropLink.params = {
-  // a link dropped on a tab is loaded in the tab by default
   'above a tab': { at: 0.1, expectedParent: null },
 };
+
+export async function testDropLinkOnTabWithConfirmation(t) {
+  await t.configure({ dropLinksOnTabBehavior: t.k.kDROPLINK_ASK });
+  const url = 'about:blank?dropped';
+  await drop(t, { to: substance(t, 'B'), data: { 'text/uri-list': url }, dropEffect: 'link' });
+  const clickButton = events => t.command('sidebarDom', { windowId: t.windowId, selector: '.rich-confirm-buttons button:nth-of-type(2)', events });
+  assert(await t.waitFor(() => clickButton([]), button => !!button), 'the dialog must be shown');
+  await clickButton([{ type: 'click' }]);
+  const dropped = await t.waitFor(
+    async () => (await t.tabs()).find(tab => tab.url == url),
+    tab => !!tab
+  );
+  assert.strictEqual(dropped?.parentId, t.id('B'));
+}
 
 export async function testDropTabOutside(t) {
   // a drop which nobody accepts, on outside of the sidebar
