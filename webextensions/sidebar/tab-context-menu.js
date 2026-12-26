@@ -3,6 +3,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 */
+// @ts-check
 'use strict';
 
 import MenuUI from '/extlib/MenuUI.js';
@@ -112,6 +113,7 @@ async function rebuild() {
     if (!TSTAPI.isSafeAtIncognito(id, incognitoParams) ||
         !addon)
       continue;
+    /** @type {any} */
     let addonItem = document.createElement('li');
     const name = getAddonName(id);
     addonItem.appendChild(document.createTextNode(name));

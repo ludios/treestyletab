@@ -3,6 +3,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 */
+// @ts-check
 'use strict';
 
 import {
@@ -101,6 +102,7 @@ export function registerSelectionClipboardProvider(provider) {
   mSelectionClipboardProvider = provider;
 }
 
+/** @param {{ selection?: boolean }} [options] */
 export async function fromClipboard({ selection } = {}) {
   const urls = [];
 

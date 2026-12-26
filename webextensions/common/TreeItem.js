@@ -1107,6 +1107,7 @@ export class TabGroup extends TreeItem {
   // class methods
   //===================================================================
 
+  /** @returns {browser.tabGroups.TabGroup} */
   static get(groupId) {
     return TabsStore.tabGroups.get(groupId);
   }
@@ -3167,6 +3168,7 @@ export class Tab extends TreeItem {
     return TabsStore.tabs.has(tabId);
   }
 
+  /** @returns {browser.tabs.Tab} */
   static get(tabId) {
     if (!tabId) {
       return null;

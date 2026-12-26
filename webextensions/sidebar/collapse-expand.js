@@ -25,6 +25,7 @@
  *                 tkng (https://github.com/tkng)
  *
  * ***** END LICENSE BLOCK ******/
+// @ts-check
 'use strict';
 
 import EventListenerManager from '/extlib/EventListenerManager.js';

@@ -4,16 +4,22 @@ NPM_BIN_DIR := $(NPM_MOD_DIR)/.bin
 EXTERNAL_LIB_DIR := $(CURDIR)/extlib
 TOOLS_DIR := $(CURDIR)/tools
 
-.PHONY: xpi install_dependency lint format knip init_extlib update_extlib install_extlib fix_locale_errors
+.PHONY: xpi install_dependency lint typecheck format knip init_extlib update_extlib install_extlib fix_locale_errors
 
 all: xpi
 
 install_dependency:
 	true
 
-lint: install_dependency
+lint: install_dependency typecheck
 	"$(NPM_BIN_DIR)/oxlint" .
 	find . -type d -name node_modules -prune -o -type f -name '*.json' -print | xargs "$(NPM_BIN_DIR)/jsonlint" --quiet
+
+# Files with "// @ts-check" are checked entirely. In the other files, only names of
+# configs are: they must be in DEFAULT_CONFIGS of common/common.js.
+typecheck: install_dependency
+	"$(NPM_BIN_DIR)/tsc"
+	! "$(NPM_BIN_DIR)/tsc" --checkJs --pretty false | grep "does not exist on type 'Configs "
 
 format: install_dependency
 	"$(NPM_BIN_DIR)/oxlint" . --fix

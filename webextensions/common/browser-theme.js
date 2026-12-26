@@ -3,6 +3,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 */
+// @ts-check
 'use strict';
 
 import {
@@ -182,6 +183,10 @@ const BG_POSITION_RIGHT_OFFSET = 'calc(var(--browser-sidebar-width) - var(--brow
 
 // "isAutoPositionInverted" is whether the sidebar is actually at the inverted
 // side, which only the sidebar knows with the "auto" position.
+/**
+ * @param {any} theme
+ * @param {{ isAutoPositionInverted?: boolean }} [options]
+ */
 export async function generateThemeDeclarations(theme, { isAutoPositionInverted } = {}) {
   theme = getApplicableTheme(theme);
   if (!theme ||

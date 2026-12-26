@@ -159,7 +159,7 @@ export function isRightside() {
 
 
 let configsInitialized = false;
-export const configs = new Configs({
+const DEFAULT_CONFIGS = {
   optionsExpandedSections: [
     'section-appearance',
     'section-addons',
@@ -646,7 +646,7 @@ export const configs = new Configs({
   forceOpenDialogInTab:      false,
 
 
-  ...(Object.fromEntries(Array.from(obsoleteConfigs, key => [key, null]))),
+  .../** @type {{}} */ (Object.fromEntries(Array.from(obsoleteConfigs, key => [key, null]))),
 
   configsVersion: 0,
 
@@ -660,7 +660,10 @@ export const configs = new Configs({
   // 3.5.22 and older saved caches to the session as values of tabs, so
   // they are removed once. See background/background-cache.js.
   legacyCacheRemovedFromTabs: false,
-}, {
+};
+
+/** @type {Configs & typeof DEFAULT_CONFIGS} */
+export const configs = new Configs(DEFAULT_CONFIGS, {
   localKeys,
   logger:  (...args) => configsInitialized && log('common/common', ...args),
   logging: true,
@@ -1023,6 +1026,7 @@ export function mapAndFilter(values, mapper) {
   return mappedValues;
 }
 
+/** @returns {any} an array, or a Set if options.set is true */
 export function mapAndFilterUniq(values, mapper, options = {}) {
   const mappedValues = new Set();
   let value, // this must be defined outside of the loop, to avoid needless re-allocation
@@ -1086,6 +1090,16 @@ export async function doProgressively(tabs, task, interval) {
 
 let useLegacyOverflowEvents = false;
 
+/**
+ * @param {{
+ *   target: Element,
+ *   moreResizeTargets?: Element[],
+ *   onOverflow?: () => void,
+ *   onUnderflow?: () => void,
+ *   horizontal?: boolean,
+ *   vertical?: boolean,
+ * }} params
+ */
 export function watchOverflowStateChange({ target, moreResizeTargets, onOverflow, onUnderflow, horizontal, vertical }) {
   if (!horizontal && !vertical)
     return;

@@ -459,11 +459,13 @@ Tree.onSubtreeCollapsedStateChanging.addListener((tab, _info = {}) => {
 });
 
 SidebarConnection.onConnected.addListener((windowId, _openCount) => {
+  // @ts-expect-error FIXME: this config is obsolete and always null. Which one should be used instead?
   if (configs.treatTreeAsExpandedOnClosedWithNoSidebar)
     updateActiveTab(windowId);
 });
 
 SidebarConnection.onDisconnected.addListener((windowId, _openCount) => {
+  // @ts-expect-error FIXME: this config is obsolete and always null. Which one should be used instead?
   if (configs.treatTreeAsExpandedOnClosedWithNoSidebar)
     updateActiveTab(windowId);
 });

@@ -33,8 +33,11 @@ export function getCurrentWindowId() {
 // Tab Tracking
 //===================================================================
 
+/** @type {Map<number, import('./Window.js').default>} */
 export const windows        = new Map();
+/** @type {Map<number, browser.tabs.Tab>} */
 export const tabs           = new Map();
+/** @type {Map<number, browser.tabGroups.TabGroup>} */
 export const tabGroups      = new Map();
 export const tabsByUniqueId = new Map();
 
@@ -74,6 +77,7 @@ url
 `.trim().split(/\s+/);
 const MATCHING_ATTRIBUTES_SET = new Set(MATCHING_ATTRIBUTES);
 
+/** @returns {browser.tabs.Tab[]} */
 export function queryAll(query) {
   if (configs.loggingQueries) {
     queryLogs.push(query);
@@ -293,6 +297,7 @@ function matched(value, pattern) {
   return true;
 }
 
+/** @returns {browser.tabs.Tab} */
 export function query(query) {
   if (configs.loggingQueries) {
     queryLogs.push(query);
@@ -448,6 +453,7 @@ export function unprepareIndexesForWindow(windowId) {
   canBecomeStickyTabsInWindow.delete(windowId);
 }
 
+/** @returns {Map<number, browser.tabs.Tab>} */
 export function getTabsMap(tabsStore, windowId = null) {
   return windowId ?
     tabsStore.get(windowId) :
@@ -804,6 +810,11 @@ export function assertValidTab(tab) {
   throw error;
 }
 
+/**
+ * @template T
+ * @param {T} tab
+ * @returns {T}
+ */
 export function ensureLivingItem(tab) {
   const isNativeTabGroup = tab?.type == 'group';
   if (!tab ||

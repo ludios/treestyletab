@@ -1,6 +1,6 @@
 PACKAGE_NAME = treestyletab
 
-.PHONY: all xpi install_hook update_extlib lint format knip fix_locale_errors test prepare-test prepare-unit-test test-unit test-tabs-and-trees test-sync test-api test-integration test-dom-updater
+.PHONY: all xpi install_hook update_extlib lint typecheck format knip fix_locale_errors test prepare-test prepare-unit-test test-unit test-tabs-and-trees test-sync test-api test-integration test-dom-updater
 
 all: xpi
 
@@ -18,6 +18,9 @@ lint:
 	cd webextensions && $(MAKE) $@
 	cd tests && ../webextensions/node_modules/.bin/oxlint .
 	./webextensions/node_modules/.bin/jsonlint --quiet tests/package.json
+
+typecheck:
+	cd webextensions && $(MAKE) $@
 
 format:
 	cd webextensions && $(MAKE) $@

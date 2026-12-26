@@ -3,6 +3,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 */
+// @ts-check
 import * as Constants from '/common/constants.js';
 
 const NORMAL_TOOLTIP        = 'tab_closebox_tab_tooltip';

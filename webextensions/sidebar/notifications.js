@@ -3,6 +3,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 */
+// @ts-check
 'use strict';
 
 import {
@@ -11,6 +12,10 @@ import {
 
 const mNotificationsContainer = document.querySelector('#notifications');
 
+/**
+ * @param {string} id
+ * @param {{ message?: string, contents?: Node, onCreated?: (notification: HTMLElement) => void }} [options]
+ */
 export function add(id, { message, contents, onCreated } = {}) {
   const elementId = `notification_${id}`;
   let notification = document.getElementById(elementId);

@@ -3,6 +3,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 */
+// @ts-check
 'use strict';
 
 import {
@@ -45,6 +46,7 @@ export async function swap(tab) {
 
 // The main tab represents the split view in the tree, so the new main tab must
 // take over the position of the old one: its parent and children.
+/** @param {{ to: browser.tabs.Tab, from: browser.tabs.Tab, parent?: browser.tabs.Tab }} params */
 export async function takeOverTreePosition({ to, from, parent }) {
   from = Tab.get(from.id);
   to   = Tab.get(to.id);

@@ -72,6 +72,20 @@ import InContentPanel from './InContentPanel.js';
 const KEY_CLOSED_CONTAINER_TYPE = 'closed-container-type';
 
 export default class InContentPanelController {
+  /**
+   * @param {{
+   *   type: string,
+   *   UIClass: any,
+   *   inSidebarUI: any,
+   *   initializerCode: string,
+   *   canRenderInSidebar: () => boolean,
+   *   canRenderInContent: () => boolean,
+   *   shouldFallbackToSidebar: () => boolean,
+   *   logger?: (...args: any[]) => void,
+   *   shouldLog?: () => boolean,
+   *   canSendPossibleExpiredMessage?: (message: any) => boolean,
+   * }} params
+   */
   constructor({
     // required
     type,
@@ -535,6 +549,17 @@ export default class InContentPanelController {
     return true;
   }
 
+  /**
+   * @param {{
+   *   anchorItem: any,
+   *   targetItem: any,
+   *   messageParams?: any,
+   *   promisedMessageParams?: Promise<any>,
+   *   canRenderInSidebar?: () => boolean,
+   *   shouldFallbackToSidebar?: () => boolean,
+   *   timestamp?: number,
+   * }} params
+   */
   async show({
     // required
     anchorItem,

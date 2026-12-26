@@ -24,6 +24,7 @@
  *                 lv7777 (https://github.com/lv7777)
  *
  * ***** END LICENSE BLOCK ******/
+// @ts-check
 'use strict';
 
 import {
@@ -385,6 +386,10 @@ export async function waitUntilSynchronized(windowId) {
   });
 }
 
+/**
+ * @param {{ windowId: number }[]} tabs
+ * @param {{ retry?: boolean }} [options]
+ */
 function syncToNativeTabs(tabs, { retry } = {}) {
   const windowId = tabs[0].windowId;
   if (!retry) // a new move has been requested

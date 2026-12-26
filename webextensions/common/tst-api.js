@@ -1285,6 +1285,10 @@ async function directSendMessage(id, message) {
   }
 }
 
+/**
+ * @param {string} addonId
+ * @param {{ tab?: browser.tabs.Tab, windowId?: number }} target
+ */
 export function isSafeAtIncognito(addonId, { tab, windowId }) {
   if (addonId == browser.runtime.id)
     return true;

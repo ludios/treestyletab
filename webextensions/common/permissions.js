@@ -3,6 +3,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 */
+// @ts-check
 'use strict';
 
 import {
@@ -269,6 +270,11 @@ export function bindToCheckbox(permissions, checkbox, options = {}) {
   };
 }
 
+/**
+ * @param {browser.permissions.Permissions} permissions
+ * @param {Element} node
+ * @param {{ onChanged?: (granted: boolean) => void }} [options]
+ */
 export function bindToClickable(permissions, node, { onChanged } = {}) {
   node.addEventListener('click', _event => {
     node.requestPermissions()

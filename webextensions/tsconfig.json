@@ -2,6 +2,11 @@
   "compilerOptions": {
     "allowJs": true,
     "noEmit": true,
+    "strict": false,
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": ["firefox-webext-browser"],
     "paths": {
       "/common/*": ["./common/*"],
       "/background/*": ["./background/*"],
@@ -10,5 +15,6 @@
       "/extlib/*": ["./extlib/*"],
       "/resources/*": ["./resources/*"]
     }
-  }
+  },
+  "include": ["background", "common", "options", "resources", "sidebar", "types.d.ts"]
 }

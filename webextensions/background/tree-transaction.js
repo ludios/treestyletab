@@ -12,6 +12,7 @@
  * Contributor(s): YUKI "Piro" Hiroshi <piro.outsider.reflex@gmail.com>
  *                 tkng (https://github.com/tkng)
  */
+// @ts-check
 
 // TreeTransaction: Manages tree structure changes and batches sidebar messages.
 //

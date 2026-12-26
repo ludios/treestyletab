@@ -136,11 +136,13 @@ In the top directory, run:
 	make
 	make lint
 
-`make` regenerates `extlib/` (without which lint can't resolve the `/extlib/` imports) and builds `treestyletab-we.xpi`, copying it to the top directory. `make lint` runs oxlint and jsonlint, and must report no errors and no warnings.
+`make` regenerates `extlib/` (without which lint can't resolve the `/extlib/` imports) and builds `treestyletab-we.xpi`, copying it to the top directory. `make lint` runs `make typecheck`, oxlint and jsonlint, and must report no errors and no warnings.
 
 In a fresh clone (such as a `git clone --shared` copy), install `node_modules/` first, with the versions recorded in `package-lock.json`:
 
 	(cd webextensions && pnpm import && pnpm install --frozen-lockfile)
+
+`make typecheck` runs TypeScript's `tsc` on the JavaScript as it is, taking types from JSDoc comments and from `webextensions/types.d.ts`. It checks files with `// @ts-check` after the license comment (about half of them) entirely. In the others, it only checks that each `configs.NAME` has a default in `common/common.js`. Start new files with `// @ts-check`, and add it to an old file once the file has no errors: `cd webextensions && node_modules/.bin/tsc --checkJs | rg ^sidebar/scroll.js`. Prefer annotating a function that many files call (such as an options object, whose properties `tsc` takes as required, or as unknown after `= {}`) to casting at each call, and don't change working code only to please `tsc`.
 
 The rules are in `.oxlintrc.json` in the top directory. oxlint's own rules are native; the rules for the format of code come from `@stylistic/eslint-plugin`, and our own are in `webextensions/tools/oxlint/`. Such JS plugins need the `oxlint` of `webextensions/node_modules/`: the one on `PATH` is a native build that can't load them. `make knip` isn't a check: it exits with status 1, listing unused files, dependencies and exports, as it does on upstream's `trunk`.
 

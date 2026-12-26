@@ -2,6 +2,7 @@
   Original: https://github.com/joakimbeng/split-css-selector
   MIT License © Joakim Carlstein
 */
+// @ts-check
 
 'use strict';
 
@@ -31,6 +32,10 @@ export function splitSelectorParts(selector) {
   }).filter(part => part !== '');
 }
 
+/**
+ * @param {string} input
+ * @param {{ splitter?: string, splitters?: string[], appendSplitter: boolean }} options
+ */
 function split(input, { splitter, splitters, appendSplitter }) {
   const splittersSet = splitters && new Set(splitters);
 
