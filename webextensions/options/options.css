@@ -193,8 +193,11 @@ input:not([type="checkbox"], [type="radio"], [type="file"]) {
   padding-block: 0.15em;
   padding-inline: 0.4em;
 }
-button {
+button:not(.showAllFolders) {
   padding-inline: 0.9em;
+}
+.showAllFolders { /* It has only an icon. */
+  padding-inline: 0;
 }
 input[type="number"] {
   width: 5.5em;
@@ -233,7 +236,7 @@ fieldset > legend + * {
 /* the first shown one of the section */
 body > section > fieldset:not(h1 ~ * ~ fieldset),
 :root:not(.show-expert-options) > body > section > fieldset:not(h1 ~ :not(.expert) ~ fieldset),
-:root.searching > body > section > fieldset:not(h1 ~ :is(.matched, :has(.matched)) ~ fieldset) {
+:root.searching > body > section:not(.matched) > fieldset:not(h1 ~ :is(.matched, :has(.matched)) ~ fieldset) {
   border-block-start: 0;
   margin-block-start: 0;
   padding-block-start: 0;
@@ -565,6 +568,9 @@ body > section > h1 {
   margin: 0;
   padding-block: 0.6em;
 }
+body > section > h1:focus-visible {
+  outline-offset: -2px; /* The section clips anything outside. */
+}
 
 body > section > h1 ~ * {
   transition: opacity 0.2s ease-out;
@@ -624,6 +630,7 @@ input[type="checkbox"].missing-permission ~ * {
     max-width: 46em;
     padding-block: 1.5em 50vh;
     padding-inline: 1.5em;
+    width: 100%; /* Otherwise its width follows its contents. */
   }
 
   #link-optionsPage-top {
