@@ -61,7 +61,7 @@ const localKeys = DEVICE_SPECIFIC_CONFIG_KEYS.concat(mapAndFilter(`
   optionsExpandedGroups
   optionsExpandedSections
   outOfScreenTabsRenderingPages
-  rtl,
+  rtl
   sidebarPosition
   sidebarVirtuallyClosedWindows
   sidebarVirtuallyOpenedWindows
