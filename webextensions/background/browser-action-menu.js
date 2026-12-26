@@ -272,7 +272,11 @@ const mItems = [
       },
       { type: 'separator' },
       {
-        title:       browser.i18n.getMessage('config_requestPermissions_allUrls_ctrlTabTracking'),
+        title:   browser.i18n.getMessage('config_tabSwitching_caption'),
+        enabled: false,
+      },
+      {
+        title:       indent() + browser.i18n.getMessage('config_requestPermissions_allUrls_ctrlTabTracking'),
         key:         'skipCollapsedTabsForTabSwitchingShortcuts',
         type:        'checkbox',
         permissions: Permissions.ALL_URLS,
@@ -283,46 +287,46 @@ const mItems = [
       {
         dynamicTitle: true,
         get title() {
-          return indent() + browser.i18n.getMessage('config_autoExpandOnTabSwitchingShortcutsDelay_before') + delimiter + configs.autoExpandOnTabSwitchingShortcutsDelay + delimiter + browser.i18n.getMessage('config_autoExpandOnTabSwitchingShortcutsDelay_after');
+          return indent(2) + browser.i18n.getMessage('config_autoExpandOnTabSwitchingShortcutsDelay_before') + delimiter + configs.autoExpandOnTabSwitchingShortcutsDelay + delimiter + browser.i18n.getMessage('config_autoExpandOnTabSwitchingShortcutsDelay_after');
         },
         key:    'autoExpandOnTabSwitchingShortcuts',
         type:   'checkbox',
         expert: true
       },
       {
-        title:  indent() + browser.i18n.getMessage('config_autoDiscardTabForUnexpectedFocus_label'),
+        title:  indent(2) + browser.i18n.getMessage('config_autoDiscardTabForUnexpectedFocus_label'),
         key:    'autoDiscardTabForUnexpectedFocus',
         type:   'checkbox',
         expert: true
       },
       {
-        title:   indent() + browser.i18n.getMessage('config_accelKey_label'),
+        title:   indent(2) + browser.i18n.getMessage('config_accelKey_label'),
         enabled: false,
         expert:  true
       },
       {
-        title:  indent(2) + browser.i18n.getMessage('config_accelKey_auto'),
+        title:  indent(3) + browser.i18n.getMessage('config_accelKey_auto'),
         key:    'accelKey',
         value:  '',
         type:   'radio',
         expert: true,
       },
       {
-        title:  indent(2) + browser.i18n.getMessage('config_accelKey_alt'),
+        title:  indent(3) + browser.i18n.getMessage('config_accelKey_alt'),
         key:    'accelKey',
         value:  'alt',
         type:   'radio',
         expert: true,
       },
       {
-        title:  indent(2) + browser.i18n.getMessage('config_accelKey_control'),
+        title:  indent(3) + browser.i18n.getMessage('config_accelKey_control'),
         key:    'accelKey',
         value:  'control',
         type:   'radio',
         expert: true,
       },
       {
-        title:  indent(2) + browser.i18n.getMessage('config_accelKey_meta'),
+        title:  indent(3) + browser.i18n.getMessage('config_accelKey_meta'),
         key:    'accelKey',
         value:  'meta',
         type:   'radio',
@@ -527,7 +531,7 @@ const mItems = [
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachOnNewTabButtonMiddleClick_childEnd') + delimiter + browser.i18n.getMessage('config_autoAttachOnNewTabButtonMiddleClick_after'),
+            title: browser.i18n.getMessage('config_autoAttachOnNewTabButtonMiddleClick_childEnd') + delimiter + browser.i18n.getMessage('config_autoAttachOnNewTabButtonMiddleClick_after') + ' ' + browser.i18n.getMessage('config_recommended_choice'),
             key:   'autoAttachOnNewTabButtonMiddleClick',
             value: Constants.kNEWTAB_OPEN_AS_CHILD_END,
             type:  'radio'
@@ -701,7 +705,7 @@ const mItems = [
             type:  'radio',
           },
           {
-            title: browser.i18n.getMessage('config_insertNewTabFromPinnedTabAt_nextToLastRelatedTab') + ' ' + browser.i18n.getMessage('config_firefoxCompatible_choice'),
+            title: browser.i18n.getMessage('config_insertNewTabFromPinnedTabAt_nextToLastRelatedTab') + ' ' + browser.i18n.getMessage('config_recommended_choice'),
             key:   'insertNewTabFromPinnedTabAt',
             value: Constants.kINSERT_NEXT_TO_LAST_RELATED_TAB,
             type:  'radio',
@@ -731,7 +735,7 @@ const mItems = [
             type:  'radio',
           },
           {
-            title: browser.i18n.getMessage('config_insertNewTabFromFirefoxViewAt_nextToLastRelatedTab') + ' ' + browser.i18n.getMessage('config_firefoxCompatible_choice'),
+            title: browser.i18n.getMessage('config_insertNewTabFromFirefoxViewAt_nextToLastRelatedTab') + ' ' + browser.i18n.getMessage('config_recommended_choice'),
             key:   'insertNewTabFromFirefoxViewAt',
             value: Constants.kINSERT_NEXT_TO_LAST_RELATED_TAB,
             type:  'radio',
@@ -974,7 +978,7 @@ const mItems = [
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_insertNewChildAt_end'),
+            title: browser.i18n.getMessage('config_insertNewChildAt_end') + ' ' + browser.i18n.getMessage('config_recommended_choice'),
             key:   'insertNewChildAt',
             value: Constants.kINSERT_END,
             type:  'radio'
@@ -1102,8 +1106,7 @@ const mItems = [
               }
             ]
           },
-          { type:   'separator',
-            expert: true, },
+          { type: 'separator' },
           {
             title: browser.i18n.getMessage('config_parentTabOperationBehaviorMode_consistent'),
             key:   'parentTabOperationBehaviorMode',
@@ -1615,7 +1618,7 @@ const mItems = [
         type:  'checkbox',
       },
       {
-        title: indent() + browser.i18n.getMessage('config_autoGroupNewTabsFromBookmarks_label'),
+        title: indent() + browser.i18n.getMessage('config_autoGroupNewTabsFromBookmarks_caption'),
         key:   'autoGroupNewTabsFromBookmarks',
         type:  'checkbox',
       },
