@@ -33,6 +33,7 @@ body {
   /* the color of the card in about:addons, which embeds this page */
   background: light-dark(#fff, #242329);
   color: var(--text-color);
+  font-size: 15px; /* the same as in about:addons */
   line-height: 1.4;
   padding-inline: 0.25em;
 }
@@ -449,6 +450,7 @@ table.groups th:first-child {
   width: 35%;
 }
 table.form td > select {
+  text-overflow: ellipsis;
   width: 100%;
 }
 
