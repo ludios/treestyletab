@@ -928,7 +928,8 @@ const mItems = [
           },
           { type: 'separator' },
           {
-            title: browser.i18n.getMessage('config_inheritContextualIdentityToTabsFromAnyOtherTriggerMode_label'),
+            title:          browser.i18n.getMessage('config_inheritContextualIdentityToTabsFromAnyOtherTriggerMode_label'),
+            dynamicEnabled: true,
             get enabled() {
               return configs.autoAttachOnAnyOtherTrigger != Constants.kNEWTAB_DO_NOTHING;
             },
@@ -2344,9 +2345,6 @@ const MENU_CONTEXT = browser.browserAction ?
   'action'; // Manifest V3
 
 function createItem(id, item, parent) {
-  if (item.visible === false)
-    return;
-
   const parentId = parent ? parent.id : null ;
   item.id = id;
   mItemsById.set(id, item);
@@ -2355,7 +2353,7 @@ function createItem(id, item, parent) {
     item.lastTitle = item.title;
     mUpdatableItemsById.set(id, item);
   }
-  if (item.type == 'checkbox' || item.type == 'radio') {
+  if (item.dynamicEnabled || item.type == 'checkbox' || item.type == 'radio') {
     mUpdatableItemsById.set(id, item);
   }
 
@@ -2368,6 +2366,8 @@ function createItem(id, item, parent) {
   };
   if ('enabled' in item)
     params.enabled = item.enabled;
+  if ('visible' in item)
+    params.visible = item.visible;
   log('create: ', params);
   id = browser.menus.create(params);
   if (item.expert)
@@ -2416,9 +2416,11 @@ if (browser.action/* Manifest V2 */ || browser.browserAction/* Manifest V3 */) {
           delete params.checked;
         }
       }
+      if (item.dynamicEnabled)
+        params.enabled = item.enabled;
       if ('visible' in item)
         params.visible = item.visible;
-      if ('checked' in params || 'title' in params) {
+      if ('checked' in params || 'title' in params || 'enabled' in params) {
         browser.menus.update(item.id, params).catch(ApiTabs.createErrorSuppressor());
         updated = true;
       }
