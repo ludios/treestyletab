@@ -744,7 +744,7 @@ function collapseAutoExpandedItemsWhileDragging() {
           BackgroundConnection.sendMessage({
             type:      Constants.kCOMMAND_SET_SUBTREE_COLLAPSED_STATE,
             tabId:     id,
-            collapsed: false,
+            collapsed: true,
             justNow:   true,
             stack:     stack(),
           });
