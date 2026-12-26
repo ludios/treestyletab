@@ -1163,6 +1163,7 @@ import('/extlib/codemirror.js').then(async () => {
   initFileDragAndDropHandlers();
   mUserStyleRulesField.style.height = configs.userStyleRulesFieldHeight;
   (new ResizeObserver(_entries => {
-    configs.userStyleRulesFieldHeight = `${mUserStyleRulesField.offsetHeight}px`;
+    if (mUserStyleRulesField.offsetHeight > 0) // 0 while its section is hidden
+      configs.userStyleRulesFieldHeight = `${mUserStyleRulesField.offsetHeight}px`;
   })).observe(mUserStyleRulesField);
 });
