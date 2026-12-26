@@ -34,7 +34,8 @@ declare global {
   }
 
   // We set and read many properties of our own on elements, so unknown
-  // properties of elements, documents and windows aren't reported.
+  // properties (and so misspelled ones too) of elements, documents, windows and
+  // events aren't reported.
   interface EventTarget {
     [key: string]: any;
   }
