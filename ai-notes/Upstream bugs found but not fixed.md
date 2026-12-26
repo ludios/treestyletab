@@ -22,3 +22,9 @@ Found by reviewers of those commits, and confirmed only by reading the code:
 - A link dragged from a web page over a collapsed tab group, and then out of the sidebar, leaves the group expanded until the next drag in the sidebar ends.
 - The config for collapsing trees after a drag was saved under its old name from July 2026 (4.4) until 76ac627e8099, after the migration of the name had run. Who turned it off then has to do it again.
 - `$setHover()` in `submodules/webextensions-lib-menu-ui/MenuUI.js`: the variable of the loop has the name of the parameter, so `item != item` is never true, and `hover` isn't removed from other items.
+
+Found while the options page was reorganized on 2026-12-26, by reading the code:
+
+- `%GROUP%` in the name of a bookmark folder is always blank: `common/bookmark.js` reads `tabs[0].isGroupTab` instead of `tabs[0].$TST.isGroupTab`. Fixing only that isn't enough: `bookmarkTree()` in `background/commands.js` takes a group tab at the root out of `tabs`, and gives its title to the dialog itself.
+- `autoExpandOnLongHoverRestoreInitialState` works for trees only if `autoExpandIntelligently` is off, because `sidebar/drag-and-drop.js` remembers only tab groups to collapse them again otherwise.
+- `tryDetectMostTabsContainedBookmarkFolder()` in `background/handle-tab-bunches.js` compares the number of matching bookmarks, not of tabs, with `tabsFromSameFolderMinThresholdPercentage`, so a tab whose URL is twice in a folder counts twice.

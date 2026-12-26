@@ -7,6 +7,13 @@ Performance improvements:
 - The cache that restores trees quickly at startup no longer includes favicons, which nothing read: 0.6 MB instead of 37 MB with 7000 tabs that have 5 KB favicons. TST also writes it after every tab opened, closed or moved.
 - Opening and closing tabs no longer makes Firefox remove session data that only TST 3.5.22 and older saved. It is removed once instead.
 
+Options page:
+
+- Related options are next to each other, tables of drop-down lists replace most of the radio buttons, and small trees show what the choices do.
+- The English texts are rewritten to say in plain words what each option does. Notes are below the options instead of in their labels.
+- It has a search field, and a list of sections.
+- Two options that do nothing are removed.
+
 Bug fixes:
 
 - The last tab left selected no longer looks multiselected after the other selected tabs are closed.
@@ -14,10 +21,12 @@ Bug fixes:
 - With the Photon and Sidebar styles, the bar on a selected and collapsed tree shows whether its descendants are selected too.
 - Dropping a tab onto a pinned tab that has a group tab adds it to that group, even if the pinned tab had no favicon. Previously, the dropped tab was pinned instead.
 - Dropping a link onto a tab asks whether to load it there or in a new tab, which is the default. In upstream's TST since April 2026, nothing happens.
-- Tab groups expanded by staying on them while dragging are collapsed again after the drop, except the one that gets the tabs. So are trees, if "Collapse other trees when collapsed tree is auto-expanded" is off.
-- In the options for parent tabs closed or moved via the browser's own tab bar, "Promote the First Child" no longer stays selected after choosing another one.
+- Tab groups expanded by staying on them while dragging are collapsed again after the drop, except the one that gets the tabs. So are trees, if "When selecting or dragging a tab expands a tree, collapse other trees" is off.
 - The menu of a tab group shown in a web page also closes on clicks that the page handles itself.
 - Items with a check mark that other add-ons put in the context menu keep it when the sidebar is reopened.
+- "Stick/Unstick Tab to Edges" can be hidden from the context menu, and also works in the submenu.
+- Pinned tabs shown as icons no longer change when one of their limits is set, e.g. to 0 icons per row.
+- `%MILLISECONDS%` in the names of bookmark folders is no longer the seconds.
 
 For development:
 
