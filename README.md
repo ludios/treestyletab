@@ -12,7 +12,7 @@ Options page:
 - Related options are next to each other, tables of drop-down lists replace most of the radio buttons, and small trees show what the choices do.
 - The English texts are rewritten to say in plain words what each option does. Notes are below the options instead of in their labels.
 - It has a search field, and a list of sections.
-- The context menu of the toolbar button has the same sections, in the same order.
+- The context menu of the toolbar button has the same sections in the same order, except "Sending tabs to other devices".
 - Two options that do nothing are removed.
 
 Bug fixes:
@@ -26,6 +26,7 @@ Bug fixes:
 - The menu of a tab group shown in a web page also closes on clicks that the page handles itself.
 - Items with a check mark that other add-ons put in the context menu keep it when the sidebar is reopened.
 - "Stick/Unstick Tab to Edges" can be hidden from the context menu, and also works in the submenu.
+- "Send this Tree to Device" also works in the submenu if a single device is chosen, and "Send to All Devices" no longer sends the tree twice from the menu itself.
 - Pinned tabs shown as icons no longer change when one of their limits is set, e.g. to 0 icons per row.
 - `%MILLISECONDS%` in the names of bookmark folders is no longer the seconds.
 
@@ -449,7 +450,7 @@ Please remind that some existing features or options may violate this policy due
   * Shift-dragging tabs to out of the tab bar: create links to the desktop from dropped tabs. You can drop tabs to the bookmark toolbar to create bookmarks.
   
   You can switch these behaviors.
-  Please go to the "Drag and Drop" section of TST's options page.
+  Please go to the "Drag and drop" section of TST's options page.
   (By the way, [TST Bookmarks Subpanel](https://addons.mozilla.org/firefox/addon/tst-bookmarks-subpanel/)'s small Bookmarks panel always accept drag and drop of TST's tree without such modifier keys.)
   
   For more preference, you can use a [small drag handles](https://addons.mozilla.org/firefox/addon/tst-tab-drag-handle/) with a helper addon: they will appear when the cursor is hovering on left edge (or right edge for inverted appearance) of a tab for a while.

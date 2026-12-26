@@ -28,3 +28,5 @@ Found while the options page was reorganized on 2026-12-26, by reading the code:
 - `%GROUP%` in the name of a bookmark folder is always blank: `common/bookmark.js` reads `tabs[0].isGroupTab` instead of `tabs[0].$TST.isGroupTab`. Fixing only that isn't enough: `bookmarkTree()` in `background/commands.js` takes a group tab at the root out of `tabs`, and gives its title to the dialog itself.
 - `autoExpandOnLongHoverRestoreInitialState` works for trees only if `autoExpandIntelligently` is off, because `sidebar/drag-and-drop.js` remembers only tab groups to collapse them again otherwise.
 - `tryDetectMostTabsContainedBookmarkFolder()` in `background/handle-tab-bunches.js` compares the number of matching bookmarks, not of tabs, with `tabsFromSameFolderMinThresholdPercentage`, so a tab whose URL is twice in a folder counts twice.
+
+The reviews of the commits about the options page (`~/.ai-code-reviews/gpt-6.2-sol+general/`, `e2a27ba13284…` and `a96b42b6f6c6…`) list about 40 more old bugs, in bookmarks, permissions, grouping, focus and "Send this Tree to Device". Nobody has checked those yet.
