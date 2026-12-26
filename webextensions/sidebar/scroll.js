@@ -563,8 +563,6 @@ function getRenderableItemById(id) {
     default:
       return Tab.get(parseInt(rawId));
   }
-
-  return null;
 }
 
 let mLastStickyItemIdsAbove = new Set();

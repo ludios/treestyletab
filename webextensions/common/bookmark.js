@@ -128,7 +128,7 @@ export async function bookmarkTabs(tabs, { parentId, index, showDialog, title } 
       switch (name.toLowerCase()) {
         case 'any':
           for (const arg of args) {
-            if (!!arg)
+            if (arg)
               return arg;
           }
           return '';

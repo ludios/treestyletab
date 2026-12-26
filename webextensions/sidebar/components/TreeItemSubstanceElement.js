@@ -187,10 +187,6 @@ export class TreeItemSubstanceElement extends HTMLElement {
     }
   }
 
-  get initialized() {
-    this.querySelector('.ui');
-  }
-
   get type() {
     return this.getAttribute('type');
   }

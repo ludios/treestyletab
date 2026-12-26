@@ -873,7 +873,7 @@ export class TreeItem {
         return -1;
 
       default:
-        if (!!a.color)
+        if (a.color)
           return -1;
 
         return 1;

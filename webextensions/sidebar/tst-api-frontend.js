@@ -143,7 +143,6 @@ TSTAPI.onMessageExternal.addListener((message, sender) => {
           });
           return;
       }
-      return;
 
     case TSTAPI.kCLEAR_EXTRA_CONTENTS:
       log('clearing contents: ', message, sender.id);
@@ -171,7 +170,6 @@ TSTAPI.onMessageExternal.addListener((message, sender) => {
           });
           return;
       }
-      return;
 
     case TSTAPI.kCLEAR_ALL_EXTRA_CONTENTS:
       log('clearing all contents: ', sender.id);
@@ -392,7 +390,7 @@ function listenNonComposedEvents(container) {
 function setExtraContentsToContainer(container, id, params = {}) {
   if (id == '*') {
     for (const id of container.itemById.keys()) {
-      setExtraContentsToContainer(container, id, params = {});
+      setExtraContentsToContainer(container, id, {});
     }
     return;
   }

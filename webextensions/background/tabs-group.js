@@ -612,7 +612,7 @@ CrossContextMessaging.onMessage((message, _sender) => {
         response[key] = browser.i18n.getMessage(key);
       }
       return response;
-    }; break;
+    }
 
     default:
       break;

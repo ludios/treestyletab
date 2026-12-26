@@ -469,10 +469,11 @@ async function onShown(contextTab) {
     windowId: TabsStore.getCurrentWindowId()
   };
   const cache = {};
+  const exportedTab = message.tab && await TSTAPI.exportTab(message.tab, { addonId: browser.runtime.id });
   const result = Promise.all([
     browser.runtime.sendMessage({
       ...message,
-      tab: message.tab && await TSTAPI.exportTab(message.tab, browser.runtime.id, { cache })
+      tab: exportedTab,
     }).catch(ApiTabs.createErrorSuppressor()),
     TSTAPI.broadcastMessage(
       message,

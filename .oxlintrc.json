@@ -1,9 +1,8 @@
 {
   "$schema": "./webextensions/node_modules/oxlint/configuration_schema.json",
   "options": { "denyWarnings": true, "reportUnusedDisableDirectives": "warn" },
-  // Only the rules listed here, in "rules" and "overrides"
-  "categories": { "correctness": "off" },
-  "plugins": ["import"],
+  "categories": { "correctness": "error" },
+  "plugins": ["import", "oxc", "unicorn"],
   "jsPlugins": [
     // for the format of codes, which oxlint has no native rules for
     "./webextensions/node_modules/@stylistic/eslint-plugin/dist/index.js",
@@ -12,6 +11,24 @@
   "ignorePatterns": ["**/node_modules/", "**/submodules/", "**/extlib/", "**/for-module.mjs", "webextensions/tools/oxlint/indent-in-parens.mjs"],
   "env": { "browser": true, "webextensions": true, "es2024": true },
   "rules": {
+    // Rules of the category "correctness" which are against what we do on purpose
+    "no-async-promise-executor": "off",
+    "no-func-assign": "off", // onDrop = EventUtils.wrapWithErrorHandler(onDrop);
+    "no-setter-return": "off",
+    "unicorn/no-new-array": "off",
+    "unicorn/no-useless-fallback-in-spread": "off",
+    "unicorn/no-useless-length-check": "off",
+    "unicorn/no-useless-spread": "off",
+    "unicorn/prefer-string-starts-ends-with": "off",
+
+    // Rules of other categories which find bugs
+    "no-self-compare": "error",
+    "no-template-curly-in-string": "error",
+    "no-unreachable-loop": "error",
+    "unicorn/no-negation-in-equality-check": "error",
+
+    "no-useless-escape": ["error", { "allowRegexCharacters": ["/", ".", "?", ")", "+"] }],
+
     // Names of global variables which are easily confused with undeclared local
     // variables. This is the list of confusing-browser-globals.
     "no-restricted-globals": ["error",
@@ -60,7 +77,7 @@
       "env": { "browser": true, "webextensions": true, "node": false }
     },
     {
-      "files": ["webextensions/background/*.js", "webextensions/common/*.js", "webextensions/options/*.js", "webextensions/resources/module/*.js", "webextensions/sidebar/*.js", "webextensions/sidebar/components/*.js"],
+      "files": ["webextensions/background/*.js", "webextensions/common/*.js", "webextensions/options/*.js", "webextensions/resources/dialog/*.js", "webextensions/resources/module/*.js", "webextensions/sidebar/*.js", "webextensions/sidebar/components/*.js"],
       "rules": {
         "import/default": "error",
         "import/namespace": "error",

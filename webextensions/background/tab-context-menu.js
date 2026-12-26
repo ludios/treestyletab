@@ -1894,7 +1894,7 @@ export function onMessageExternal(message, sender) {
         onTopLevelItemAdded.dispatch();
       }
       return reserveNotifyUpdated();
-    }; break;
+    }
 
     case TSTAPI.kCONTEXT_MENU_UPDATE:
     case TSTAPI.kFAKE_CONTEXT_MENU_UPDATE: {
@@ -1935,7 +1935,7 @@ export function onMessageExternal(message, sender) {
       }
       mExtraItems.set(sender.id, items);
       return reserveNotifyUpdated();
-    }; break;
+    }
 
     case TSTAPI.kCONTEXT_MENU_REMOVE:
     case TSTAPI.kFAKE_CONTEXT_MENU_REMOVE: {
@@ -1963,13 +1963,13 @@ export function onMessageExternal(message, sender) {
         reserveRefresh();
       }
       return reserveNotifyUpdated();
-    }; break;
+    }
 
     case TSTAPI.kCONTEXT_MENU_REMOVE_ALL:
     case TSTAPI.kFAKE_CONTEXT_MENU_REMOVE_ALL: {
       mExtraItems.delete(sender.id);
       return reserveNotifyUpdated();
-    }; break;
+    }
 
     case TSTAPI.kUNREGISTER_SELF: {
       mExtraItems.delete(sender.id);

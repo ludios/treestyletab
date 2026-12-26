@@ -864,7 +864,7 @@ export function dumpTab(tab) {
     return '';
   if (!tab)
     return '<NULL>';
-  return `#${tab.id}(${!!tab.$TST ? 'tracked' : '!tracked'})`;
+  return `#${tab.id}(${tab.$TST ? 'tracked' : '!tracked'})`;
 }
 
 export async function wait(task = 0, timeout = 0) {

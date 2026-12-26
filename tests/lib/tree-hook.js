@@ -375,19 +375,6 @@ export const commands = {
       await wait(delay);
     await Promise.all([byTST, browser.tabs.create({ windowId, url: 'about:blank?other', openerTabId, active: false })]);
   },
-  // counts of tabs expected to be opened or moved by TST
-  async pendingTabs({ windowId }) {
-    const TabsStore = await import('/common/tabs-store.js');
-    const win = TabsStore.windows.get(windowId);
-    return {
-      positioned:     win.toBeOpenedTabsWithPositions,
-      orphan:         win.toBeOpenedOrphanTabs,
-      duplicating:    win.duplicatingTabsCount,
-      duplicatingIds: win.duplicatingSourceTabIds.length,
-      attached:       win.toBeAttachedTabs.size,
-      detached:       win.toBeDetachedTabs.size,
-    };
-  },
   async environment() {
     await configs.$loaded;
     await openRelay(); // in the initial window, which is never closed by tests

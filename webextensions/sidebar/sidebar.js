@@ -654,7 +654,7 @@ const mImportedWindow = new Promise((resolve, _reject) => {
   // This must be synchronous, to avoid blocking other listeners.
   const onBackgroundIsReady = message => {
     if (mGiveUpImportWindow) {
-      log('mImportedWindow (${windowId}): give up to import, unregister onBackgroundIsReady listener');
+      log('mImportedWindow: give up to import, unregister onBackgroundIsReady listener');
       browser.runtime.onMessage.removeListener(onBackgroundIsReady);
       resolve({ tabs: [], tabGroups: [] });
       return;
@@ -664,7 +664,7 @@ const mImportedWindow = new Promise((resolve, _reject) => {
     // See also: https://github.com/piroor/treestyletab/issues/2200
     mPromisedTargetWindow.then(windowId => {
       if (mGiveUpImportWindow) {
-        log('mImportedWindow (${windowId}): give up to import, unregister onBackgroundIsReady listener (with promised target window)');
+        log(`mImportedWindow (${windowId}): give up to import, unregister onBackgroundIsReady listener (with promised target window)`);
         browser.runtime.onMessage.removeListener(onBackgroundIsReady);
         resolve({ tabs: [], tabGroups: [] });
         return;
@@ -1275,7 +1275,7 @@ function onMessage(message, _sender, _respond) {
         x:      left,
         y:      top,
       });
-    }; break;
+    }
   }
 }
 

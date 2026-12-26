@@ -272,7 +272,7 @@ function onMessage(message, _sender, _respond) {
           null
         );
       }
-    }; break;
+    }
 
     case Constants.kCOMMAND_GET_BELOW_TAB: {
       const { col, row } = getTabPosition(Tab.get(message.tabId));
@@ -283,7 +283,7 @@ function onMessage(message, _sender, _respond) {
         mTabsMatrix.get(`${mMaxColLastRow}:${nextRow}`) ||
         null
       );
-    }; break;
+    }
 
     case Constants.kCOMMAND_GET_LEFT_TAB:
       return isRTL() ? getTabInlineNextTab(message) : getTabInlinePreviousTab(message);

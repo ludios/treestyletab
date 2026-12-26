@@ -105,7 +105,6 @@ export function migrateConfigs() {
           case 0: // auto
           case 1: // left
             break;
-            break;
           case 2: // right
             migratedUserStyleRules += `
 

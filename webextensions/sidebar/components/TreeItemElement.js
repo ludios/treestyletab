@@ -75,6 +75,9 @@ export class TreeItemElement extends HTMLElement {
   }
 
   get IGNORE_CLASSES_MATCHER() {
+    // FIXME: "\s" in a template literal is just "s", so these classes are not
+    // ignored in fact. If they are, different style rules will be applied.
+    // eslint-disable-next-line no-useless-escape
     return this._IGNORE_CLASSES_MATCHER ||= new RegExp(`(^|\s)(tab|${Constants.kTAB_STATE_HAS_ACTIVE_SUBSTANCE}|${Constants.kTAB_STATE_SPLIT_VIEW})($|\s)`, 'g');
   }
 
