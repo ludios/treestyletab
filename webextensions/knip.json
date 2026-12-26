@@ -28,6 +28,8 @@
     "codemirror-colorpicker",
     "dompurify",
     "morphdom",
-    "@prantlf/jsonlint"
+    "@prantlf/jsonlint",
+    "@stylistic/eslint-plugin",
+    "oxlint"
   ]
 }

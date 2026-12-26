@@ -333,10 +333,10 @@ export const configs = new Configs({
   ignoreTabDropNearSidebarArea:        true,
   moveSoloTabOnDropParentToDescendant: true,
   enlargeDropAreaToCreateNewGroupWithShiftKey:
-     true,
+    true,
   pinInteractionCueDelayMS:
-     500 /* `browser.tabs.dragDrop.pinInteractionCue.delayMS` */
-     + 240 /* `browser.tabs.dragDrop.createGroup.delayMS` */,
+    500 /* `browser.tabs.dragDrop.pinInteractionCue.delayMS` */
+    + 240 /* `browser.tabs.dragDrop.createGroup.delayMS` */,
   fixupTreeOnTabVisibilityChanged: false,
   fixupOrderOfTabsFromOtherDevice: true,
 

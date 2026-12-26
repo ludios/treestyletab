@@ -113,7 +113,7 @@ AskUserQuestion: if not requesting permission or what the user saw or did, try t
 
 # This fork
 
-This repository is a fork of upstream Tree Style Tab (github.com/piroor/treestyletab, branch `trunk`; the remote `origin` in the user's checkout); the fork's work is on `prime`, pushed to github.com/ludios/treestyletab (the remote `gh`). The local `trunk` branch has commits of the user's own, so compare with `origin/trunk`, not `trunk`. Changes should stay upstreamable: follow the surrounding upstream code's style (2-space indentation, single quotes, `else` and `catch` on the line after the `}`, `function(` and `catch(` without a space, object values aligned with spaces, the rules in `webextensions/eslint.config.mjs`). Add new strings to `webextensions/_locales/en/messages.json`, and to `ja` as upstream usually does.
+This repository is a fork of upstream Tree Style Tab (github.com/piroor/treestyletab, branch `trunk`; the remote `origin` in the user's checkout); the fork's work is on `prime`, pushed to github.com/ludios/treestyletab (the remote `gh`). The local `trunk` branch has commits of the user's own, so compare with `origin/trunk`, not `trunk`. Changes should stay upstreamable: follow the surrounding upstream code's style (2-space indentation, single quotes, `else` and `catch` on the line after the `}`, `function(` and `catch(` without a space, object values aligned with spaces, the rules in `.oxlintrc.json`). Add new strings to `webextensions/_locales/en/messages.json`, and to `ja` as upstream usually does.
 
 The user keeps 4000+ tabs in one window, so work that grows with the number of tabs on every tab event is this fork's main concern. Measure performance changes in a real Firefox with `doc/perf/harness/` (see its README), and put the before/after numbers in the commit message. `doc/perf/2026-08-tab-open-close-latency-at-4000-tabs.md` says where the time went in 2026-08; most of what remains is Firefox laying out its own tab strip, not TST.
 
@@ -136,13 +136,13 @@ In the top directory, run:
 	make
 	make lint
 
-`make` regenerates `extlib/` (without which lint can't resolve the `/extlib/` imports) and builds `treestyletab-we.xpi`, copying it to the top directory. `make lint` runs eslint and jsonlint, and must report no errors and no warnings.
+`make` regenerates `extlib/` (without which lint can't resolve the `/extlib/` imports) and builds `treestyletab-we.xpi`, copying it to the top directory. `make lint` runs oxlint and jsonlint, and must report no errors and no warnings.
 
-In a fresh clone (such as a `git clone --shared` copy), install `node_modules/` first, flat and with upstream's recorded versions:
+In a fresh clone (such as a `git clone --shared` copy), install `node_modules/` first, with the versions recorded in `package-lock.json`:
 
-	(cd webextensions && pnpm import && pnpm install --frozen-lockfile --config.node-linker=hoisted)
+	(cd webextensions && pnpm import && pnpm install --frozen-lockfile)
 
-The `no-dead-event-listener` lint rule finds the project three directories up from its own file, so with pnpm's default symlinked layout it scans the wrong directory and warns about some 200 listeners and dispatches that are fine; a symlink to another checkout's `node_modules/` makes it scan that checkout. `make knip` isn't a check: it exits with status 1, listing unused files, dependencies and exports, as it does on upstream's `trunk`.
+The rules are in `.oxlintrc.json` in the top directory. oxlint's own rules are native; the rules for the format of code come from `@stylistic/eslint-plugin`, and our own are in `webextensions/tools/oxlint/`. Such JS plugins need the `oxlint` of `webextensions/node_modules/`: the one on `PATH` is a native build that can't load them. `make knip` isn't a check: it exits with status 1, listing unused files, dependencies and exports, as it does on upstream's `trunk`.
 
 `treestyletab-we.xpi` and `webextensions/pnpm-lock.yaml` (made by `pnpm import`; upstream's lockfile is `package-lock.json`) are always untracked here: don't commit them, and don't count them as changes that another session made.
 

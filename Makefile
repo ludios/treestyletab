@@ -16,12 +16,12 @@ update_extlib:
 
 lint:
 	cd webextensions && $(MAKE) $@
-	cd tests && ../webextensions/node_modules/.bin/eslint . --report-unused-disable-directives
+	cd tests && ../webextensions/node_modules/.bin/oxlint .
 	./webextensions/node_modules/.bin/jsonlint --quiet tests/package.json
 
 format:
 	cd webextensions && $(MAKE) $@
-	cd tests && ../webextensions/node_modules/.bin/eslint . --report-unused-disable-directives --fix
+	cd tests && ../webextensions/node_modules/.bin/oxlint . --fix
 
 knip:
 	cd webextensions && $(MAKE) $@

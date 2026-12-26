@@ -1,0 +1,80 @@
+{
+  "$schema": "./webextensions/node_modules/oxlint/configuration_schema.json",
+  "options": { "denyWarnings": true, "reportUnusedDisableDirectives": "warn" },
+  // Only the rules listed here, in "rules" and "overrides"
+  "categories": { "correctness": "off" },
+  "plugins": ["import"],
+  "jsPlugins": [
+    // for the format of codes, which oxlint has no native rules for
+    "./webextensions/node_modules/@stylistic/eslint-plugin/dist/index.js",
+    { "name": "tst", "specifier": "./webextensions/tools/oxlint/index.mjs" }
+  ],
+  "ignorePatterns": ["**/node_modules/", "**/submodules/", "**/extlib/", "**/for-module.mjs", "webextensions/tools/oxlint/indent-in-parens.mjs"],
+  "env": { "browser": true, "webextensions": true, "es2024": true },
+  "rules": {
+    // Names of global variables which are easily confused with undeclared local
+    // variables. This is the list of confusing-browser-globals.
+    "no-restricted-globals": ["error",
+      "addEventListener", "blur", "close", "closed", "confirm",
+      "defaultStatus", "defaultstatus", "event", "external", "find", "focus",
+      "frameElement", "frames", "history", "innerHeight", "innerWidth",
+      "length", "location", "locationbar", "menubar", "moveBy", "moveTo",
+      "name", "onblur", "onerror", "onfocus", "onload", "onresize",
+      "onunload", "open", "opener", "opera", "outerHeight", "outerWidth",
+      "pageXOffset", "pageYOffset", "parent", "print", "removeEventListener",
+      "resizeBy", "resizeTo", "screen", "screenLeft", "screenTop", "screenX",
+      "screenY", "scroll", "scrollbars", "scrollBy", "scrollTo", "scrollX",
+      "scrollY", "self", "status", "statusbar", "stop", "toolbar", "top"
+    ],
+    "no-const-assign": "error",
+    "prefer-const": ["warn", { "destructuring": "any", "ignoreReadBeforeAssign": false }],
+    "no-var": "error",
+    "no-unused-vars": ["warn", { "vars": "all", "args": "after-used", "argsIgnorePattern": "^_", "caughtErrors": "all", "caughtErrorsIgnorePattern": "^_" }],
+    "no-use-before-define": ["error", { "functions": false, "classes": true }],
+    "no-unused-expressions": "error",
+    "no-unused-labels": "error",
+    "no-undef": ["error", { "typeof": true }],
+    "no-underscore-dangle": ["warn", { "allowAfterThis": true }],
+
+    "@stylistic/indent": ["warn", 2, { "SwitchCase": 1, "MemberExpression": 1, "assignmentOperator": "off", "CallExpression": { "arguments": "first" }, "VariableDeclarator": { "var": 2, "let": 2, "const": 3 } }],
+    "@stylistic/quotes": ["warn", "single", { "avoidEscape": true, "allowTemplateLiterals": "always" }],
+    "@stylistic/brace-style": ["warn", "stroustrup", { "allowSingleLine": true }],
+    "@stylistic/keyword-spacing": ["warn", { "overrides": { "catch": { "after": false } } }],
+    "@stylistic/space-before-function-paren": ["warn", { "anonymous": "never", "named": "never", "asyncArrow": "always", "catch": "never" }],
+    "@stylistic/space-before-blocks": ["warn", "always"],
+    "@stylistic/function-call-spacing": ["warn", "never"],
+    "@stylistic/space-in-parens": ["warn", "never"],
+    "@stylistic/comma-spacing": ["warn", { "before": false, "after": true }],
+    "@stylistic/key-spacing": ["warn", { "beforeColon": false, "afterColon": true, "align": "value" }],
+    "@stylistic/space-infix-ops": "warn",
+    "tst/indent-in-parens": ["warn", 2],
+    "tst/no-dead-event-listener": "warn"
+  },
+  "overrides": [
+    {
+      "files": ["tests/**"],
+      "env": { "browser": false, "webextensions": false, "node": true }
+    },
+    {
+      "files": ["tests/api/helper/*.js", "tests/dom-updater/benchmark.js", "tests/integration/helper/*.js", "tests/lib/delay-initialization.js", "tests/lib/relay.js", "tests/lib/test-hook.js", "tests/lib/track-timers.js", "tests/lib/tree-hook.js"],
+      "env": { "browser": true, "webextensions": true, "node": false }
+    },
+    {
+      "files": ["webextensions/background/*.js", "webextensions/common/*.js", "webextensions/options/*.js", "webextensions/resources/module/*.js", "webextensions/sidebar/*.js", "webextensions/sidebar/components/*.js"],
+      "rules": {
+        "import/default": "error",
+        "import/namespace": "error",
+        "import/no-duplicates": "error",
+        "import/export": "error",
+        "import/extensions": ["error", "always"],
+        "import/first": "error",
+        "import/named": "error",
+        "import/no-named-as-default": "error",
+        "import/no-named-as-default-member": "error",
+        "import/no-cycle": "warn",
+        "import/no-self-import": "error",
+        "tst/no-unresolved": "error"
+      }
+    }
+  ]
+}

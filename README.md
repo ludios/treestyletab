@@ -20,7 +20,7 @@ Builds:
 
   ```bash
   git clone https://github.com/ludios/treestyletab.git && cd treestyletab
-  (cd webextensions && pnpm import && pnpm install --frozen-lockfile --config.node-linker=hoisted)
+  (cd webextensions && pnpm import && pnpm install --frozen-lockfile)
   make
   ```
 

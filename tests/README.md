@@ -40,7 +40,7 @@ suite ([unit tests](#unit-tests) without Firefox are described at the end):
 * Tests except the benchmark are run by the common runner (`lib/runner.js`).
 
 `make lint` at the root of the project also checks files in this directory
-(`eslint.config.mjs`).
+(`.oxlintrc.json` there).
 
 ## Running tests
 
