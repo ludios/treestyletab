@@ -323,6 +323,45 @@ testContextMenuRemove.params = {
   'contextMenu-remove-all': { type: 'contextMenu-remove-all' },
 };
 
+// The background page keeps which item is checked, for sidebars opened later.
+export async function testContextMenuRadioItems(t) {
+  const NAMES = ['first', 'second', 'third'];
+  const item = name => `[data-item-id="${name}"]`;
+  const getChecked = async () => {
+    await openMenu(t);
+    await t.waitDom(item('third'), item => !!item);
+    const checked = [];
+    for (const name of NAMES) {
+      if ((await t.dom(item(name))).classes.includes('checked'))
+        checked.push(name);
+    }
+    return checked;
+  };
+
+  const sidebar = await t.openSidebar();
+  await t.register();
+  for (const name of NAMES) {
+    await t.request('contextMenu-create', {
+      params: { id: name, type: 'radio', title: name, contexts: ['tab'], checked: name == 'second' },
+    });
+  }
+  await t.sleep(300);
+  assert.deepStrictEqual(await getChecked(), ['second']);
+
+  for (const name of ['third', 'third', 'first']) {
+    await openMenu(t);
+    // items are in a submenu, and clicks are ignored while it is being opened
+    await t.mouse(`.has-submenu:has(${item(name)})`, 'mouseover');
+    await t.sleep(1000);
+    await t.click(item(name), { button: 0 });
+    assert.deepStrictEqual(await getChecked(), [name]);
+  }
+
+  await t.api('windows.remove', sidebar);
+  await t.openSidebar();
+  assert.deepStrictEqual(await getChecked(), ['first']);
+}
+
 // ===== Extra Tab Contents API =====
 
 // extra contents are inserted into shadow trees of containers

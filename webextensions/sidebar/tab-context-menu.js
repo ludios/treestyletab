@@ -440,7 +440,7 @@ async function onCommand(item, event) {
           radioItem.classList.toggle('checked', itemData.checked);
         browser.runtime.sendMessage({
           type:    Constants.kCOMMAND_NOTIFY_CONTEXT_ITEM_CHECKED_STATUS_CHANGED,
-          id:      item.dataset.itemId,
+          id:      itemData.id,
           ownerId: item.dataset.itemOwnerId,
           checked: itemData.checked
         }).catch(ApiTabs.createErrorSuppressor());
