@@ -1075,7 +1075,7 @@ async function onConfigChange(changedKey) {
     case 'faviconizePinnedTabs':
     case 'maxFaviconizedPinnedTabsInOneRow':
     case 'maxPinnedTabsRowsAreaPercentage':
-      rootClasses.toggle(Constants.kTABBAR_STATE_FAVICONIZE_PINNED_TABS, configs[changedKey]);
+      rootClasses.toggle(Constants.kTABBAR_STATE_FAVICONIZE_PINNED_TABS, configs.faviconizePinnedTabs);
       PinnedTabs.reserveToReposition();
       break;
 
