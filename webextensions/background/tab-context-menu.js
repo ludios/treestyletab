@@ -971,7 +971,7 @@ async function onShown(info, contextTab) {
       multiselected
     }) && modifiedItemsCount++;
     updateItem('context_topLevel_toggleSticky', {
-      visible: emulate && !!contextTab,
+      visible: emulate && !!contextTab && configs.context_topLevel_toggleSticky,
       enabled: contextTab && !contextTab.pinned,
       multiselected,
       title:   contextTab && Commands.getMenuItemTitle(mItemsById.context_topLevel_toggleSticky, {
