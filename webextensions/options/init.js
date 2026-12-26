@@ -893,33 +893,46 @@ function search() {
     item.classList.remove('matched');
   }
 
-  const isMatched = text => words.every(word => text.includes(word));
+  const isMatched = text => words.every(word => text.toLowerCase().includes(word));
+  const getFields = item => Array.from(item.querySelectorAll('input, select, textarea'));
   const showExpertOptions = document.documentElement.classList.contains('show-expert-options');
-  let hiddenCount = 0;
-  let found = false;
   const items = words.length == 0 ? [] : document.querySelectorAll('body > section, body > section fieldset, body > section :is(p, tbody > tr, details, ul:not(.tree ul))');
-  for (const item of items) {
+  const matchedItems = Array.from(items).filter(item => {
+    // "All configs" has the names of the other options again.
+    if (!showExpertOptions && item.closest('#group-allConfigs tr'))
+      return false;
     const title = item.querySelector(':scope > h1, :scope > legend');
-    if (!isMatched((title || item).textContent.toLowerCase()) &&
-        (title ||
-         !Array.from(item.querySelectorAll('input, select, textarea'), field => [field.id, field.name, field.ariaLabel, field.dataset.dragBehaviorKey].join(' ')).some(names => isMatched(names.toLowerCase()))))
-      continue;
-    if (!showExpertOptions && item.closest('.expert')) {
-      if (!title)
-        hiddenCount++;
+    return title ?
+      isMatched(title.textContent) :
+      isMatched(item.textContent) ||
+        getFields(item).some(field => isMatched([field.id, field.name, field.ariaLabel, field.dataset.dragBehaviorKey].join(' ')));
+  });
+  for (const item of matchedItems) {
+    item.classList.add('matched');
+  }
+
+  // Some are still hidden: options for experts, and those of another mode.
+  const visibleItems = new Set(matchedItems.filter(item => item.checkVisibility()));
+  const hiddenOptions = new Set();
+  for (const item of matchedItems) {
+    if (!visibleItems.has(item)) {
+      item.classList.remove('matched');
+      if (!showExpertOptions && item.closest('.expert')) {
+        for (const field of getFields(item)) {
+          hiddenOptions.add(field.name || field.id || field);
+        }
+      }
       continue;
     }
-    item.classList.add('matched');
-    found = true;
     // Show also the option which has this one as its sub option.
     for (let sub = item.closest('.sub'); sub; sub = sub.parentNode.closest('.sub')) {
       sub.previousElementSibling.classList.add('matched');
     }
   }
 
-  document.getElementById('searchResult').textContent = hiddenCount > 0 ?
-    browser.i18n.getMessage('config_search_expertMatches', [hiddenCount]) :
-    words.length > 0 && !found ?
+  document.getElementById('searchResult').textContent = hiddenOptions.size > 0 ?
+    browser.i18n.getMessage('config_search_expertMatches', [hiddenOptions.size]) :
+    words.length > 0 && visibleItems.size == 0 ?
       browser.i18n.getMessage('config_search_noMatch') :
       '';
 }
