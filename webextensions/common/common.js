@@ -57,8 +57,8 @@ const localKeys = DEVICE_SPECIFIC_CONFIG_KEYS.concat(mapAndFilter(`
   minimumIntervalToProcessDragoverEvent
   minIndent
   notifiedFeaturesVersion
+  optionsCollapsedSections
   optionsExpandedGroups
-  optionsExpandedSections
   outOfScreenTabsRenderingPages
   rtl
   sidebarPosition
@@ -159,20 +159,8 @@ export function isRightside() {
 
 let configsInitialized = false;
 const DEFAULT_CONFIGS = {
-  optionsExpandedSections: [
-    'section-appearance',
-    'section-treeBehavior',
-    'section-newTab',
-    'section-closing',
-    'section-groups',
-    'section-drag',
-    'section-contextMenu',
-    'section-bookmarks',
-    'section-devices',
-    'section-addons',
-    'section-advanced',
-  ],
-  optionsExpandedGroups: [],
+  optionsCollapsedSections: ['section-debug'],
+  optionsExpandedGroups:    [],
 
   // appearance
   sidebarPosition:                          Constants.kTABBAR_POSITION_AUTO,

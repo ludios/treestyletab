@@ -808,11 +808,13 @@ function initCollapsibleSections({ focusedItem }) {
     const section = heading.parentNode;
     section.style.maxHeight = `${heading.offsetHeight}px`;
     toggleSection(section,
-                  configs.optionsExpandedSections.includes(section.id) ||
+                  !configs.optionsCollapsedSections.includes(section.id) ||
                     !!focusedItem && section.contains(focusedItem));
     heading.addEventListener('click', () => {
+      if (document.documentElement.matches('.searching, .single-section')) // always expanded
+        return;
       toggleSection(section, section.classList.contains('collapsed'));
-      saveExpandedState(section);
+      saveCollapsedState(section);
     });
     heading.addEventListener('keydown', event => {
       if (event.key != 'Enter' && event.key != ' ')
@@ -828,11 +830,11 @@ function toggleSection(section, expanded) {
   section.firstElementChild.setAttribute('aria-expanded', expanded);
 }
 
-function saveExpandedState(section) {
-  const otherExpandedSections = configs.optionsExpandedSections.filter(id => id != section.id);
-  configs.optionsExpandedSections = section.classList.contains('collapsed') ?
-    otherExpandedSections :
-    otherExpandedSections.concat([section.id]);
+function saveCollapsedState(section) {
+  const otherCollapsedSections = configs.optionsCollapsedSections.filter(id => id != section.id);
+  configs.optionsCollapsedSections = section.classList.contains('collapsed') ?
+    otherCollapsedSections.concat([section.id]) :
+    otherCollapsedSections;
 }
 
 function initContents() {

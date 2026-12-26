@@ -568,6 +568,13 @@ body > section > h1 {
   margin: 0;
   padding-block: 0.6em;
 }
+:root:is(.searching, .single-section) > body > section > h1 {
+  cursor: default;
+
+  &::before {
+    display: none;
+  }
+}
 body > section > h1:focus-visible {
   outline-offset: -2px; /* The section clips anything outside. */
 }
