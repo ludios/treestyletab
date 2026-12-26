@@ -42,22 +42,6 @@ Opening a tab is mostly the round trip of `tabs.create()` in both.
 settleMs ends where the first 200ms of quiet begin, so it can leave out
 work that starts later, such as writing the tree cache.
 
-Note added 2026-12-26: the same comparison with upstream's 4.5.3
-(`68c05f8f01f3`) and this fork rebased onto it (`267cf011d09d`), two runs
-each:
-
-| settleMs | upstream | fork |
-|---|---|---|
-| create at end, inactive | 97, 100 | 91, 104 |
-| create at end, active | 308, 109 | 121, 152 |
-| create child of active | 311, 290 | 112, 126 |
-| remove active | 271, 254 | 124, 127 |
-| remove inactive | 176, 173 | 12, 22 |
-
-The fork before the rebase (`88b331629cca`) seemed up to 40ms faster in
-these runs, but that was noise: with both measured at the same time, in
-four rounds, no median differed by more than 1ms on average.
-
 Single costs, upstream -> fork, in local builds of Firefox 164:
 
 - saving the tree structure of 4000 tabs: 22-29ms -> 3-4ms
@@ -68,6 +52,30 @@ Hiding the native tab strip has the same effect as below: with this
 fork, creating an inactive tab took 80-106ms of apiMs with the strip
 visible, 81-88ms with `visibility: collapse` and 11-20ms with
 `display: none` (medians of 12 reps, three runs each).
+
+Note added 2026-12-26: upstream's 4.5.3 (`68c05f8f01f3`) and this fork
+rebased onto it (`267cf011d09d`), measured at the same time in two
+Firefoxes, in 4 rounds of 10 reps, and 4 more of 20 reps for two of the
+operations. The machine was busy in about half of the rounds.
+
+| | apiMs, fork minus upstream (medians of each round) | reps that noticed a save: upstream, fork |
+|---|---|---|
+| create at end, inactive | -42, +4, -44, +1 | 29, 1 of 40 |
+| create at end, active | +42, +6, -12, +6 | 36, 14 of 40 |
+| create child of active | -8, -20, +6, +18; -2, +11, +23, -20 | 29, 15 of 40 |
+| remove active | +14, -2, +36, +8; +2, +2, +37, -12 | 38, 4 of 40 |
+| remove inactive | -2, +1, -4, 0 | 36, 5 of 40 |
+
+So the API calls take about as long in both. The large differences of
+settleMs in the table of 2026-12-25 are mostly one block: TST saves the
+tree structure 150ms after the last change, which blocks it for some 25ms
+in upstream and 3-4ms in this fork. settleMs is close to apiMs in a rep
+that doesn't notice the save, and 160-200ms more in one that does (on a
+busy machine, something else can have the same effect).
+
+The rebase itself changed nothing that this can measure: in 4 rounds with
+the fork before it (`88b331629cca`), apiMs differed by up to 8ms both
+ways, and by 1ms or less on average over the rounds, for each operation.
 
 ## Baseline
 
