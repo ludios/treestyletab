@@ -14,15 +14,18 @@ import path from 'node:path';
 // absolute paths in the addon start from here
 const ROOT = path.resolve(import.meta.dirname, '../..');
 
-const mFilesInDirectory = new Map();
+const REAL_ROOT = fs.realpathSync.native(ROOT);
 
-// Names are looked up in the list of files, because a path with wrong
-// upper/lower cases is found on Windows and macOS but not in the XPI.
+// Compared with the real path, because a path with wrong upper/lower cases is
+// found on Windows and macOS but not in the XPI.
 function isExistingFile(filePath) {
-  const directory = path.dirname(filePath);
-  if (!mFilesInDirectory.has(directory))
-    mFilesInDirectory.set(directory, new Set(fs.existsSync(directory) ? fs.readdirSync(directory) : []));
-  return mFilesInDirectory.get(directory).has(path.basename(filePath));
+  try {
+    return fs.statSync(filePath).isFile() &&
+      path.relative(REAL_ROOT, fs.realpathSync.native(filePath)) == path.relative(ROOT, filePath);
+  }
+  catch(_error) {
+    return false;
+  }
 }
 
 function getShortestPath(source) {
@@ -40,9 +43,13 @@ export default {
   },
   create(context) {
     function check({ source }) {
-      if (typeof source?.value != 'string' ||
-          !/^[./]/.test(source.value))
+      if (typeof source?.value != 'string')
         return;
+
+      if (!/^[./]/.test(source.value)) {
+        context.report({ node: source, message: `'${source.value}' must start with '/' or '.', or browsers can't find it.` });
+        return;
+      }
 
       const filePath = source.value.startsWith('/') ?
         path.join(ROOT, source.value) :

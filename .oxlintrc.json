@@ -64,8 +64,7 @@
     "@stylistic/comma-spacing": ["warn", { "before": false, "after": true }],
     "@stylistic/key-spacing": ["warn", { "beforeColon": false, "afterColon": true, "align": "value" }],
     "@stylistic/space-infix-ops": "warn",
-    "tst/indent-in-parens": ["warn", 2],
-    "tst/no-dead-event-listener": "warn"
+    "tst/indent-in-parens": ["warn", 2]
   },
   "overrides": [
     {
@@ -77,7 +76,7 @@
       "env": { "browser": true, "webextensions": true, "node": false }
     },
     {
-      "files": ["webextensions/background/*.js", "webextensions/common/*.js", "webextensions/options/*.js", "webextensions/resources/dialog/*.js", "webextensions/resources/module/*.js", "webextensions/sidebar/*.js", "webextensions/sidebar/components/*.js"],
+      "files": ["webextensions/background/*.js", "webextensions/common/*.js", "webextensions/options/*.js", "webextensions/resources/*.js", "webextensions/resources/dialog/*.js", "webextensions/resources/module/*.js", "webextensions/sidebar/*.js", "webextensions/sidebar/components/*.js"],
       "rules": {
         "import/default": "error",
         "import/namespace": "error",
@@ -90,6 +89,7 @@
         "import/no-named-as-default-member": "error",
         "import/no-cycle": "warn",
         "import/no-self-import": "error",
+        "tst/no-dead-event-listener": "warn",
         "tst/no-unresolved": "error"
       }
     }
