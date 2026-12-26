@@ -33,7 +33,7 @@ body {
   /* the color of the card in about:addons, which embeds this page */
   background: light-dark(#fff, #242329);
   color: var(--text-color);
-  font-size: 15px; /* the same as in about:addons */
+  font-size: max(15px, 1em); /* at least as large as in about:addons */
   line-height: 1.4;
   padding-inline: 0.25em;
 }
