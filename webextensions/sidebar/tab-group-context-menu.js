@@ -96,10 +96,10 @@ const mController = new InContentPanelController({
       });
       destroyClosedContents(destroy);
     };
-    document.documentElement.addEventListener('mousedown', onMouseDown, { captuer: true });
+    document.documentElement.addEventListener('mousedown', onMouseDown, { capture: true });
 
     destroy = createClosedContentsDestructor(tabGroupMenuPanel, () => {
-      document.documentElement.removeEventListener('mousedown', onMouseDown, { captuer: true });
+      document.documentElement.removeEventListener('mousedown', onMouseDown, { capture: true });
     });
 
     return tabGroupMenuPanel;
