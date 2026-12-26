@@ -392,32 +392,6 @@ export async function testWheelOnGroupTab(t) {
 }
 testWheelOnGroupTab.params = inBothDirections({ 'down': {} });
 
-// The preview image is shown above the dropdown list, aligned with its start
-// edge.
-export async function testPreviewImageOnOptions(t, { rtl }) {
-  const run = await openPage(t, '/options/options.html');
-  const { select, image } = await run(view => {
-    for (const collapsed of view.document.querySelectorAll('.collapsed')) {
-      collapsed.classList.remove('collapsed');
-    }
-    const preview = view.document.querySelector('#autoAttachOnOpenedWithOwner ~ .preview-image');
-    const container = preview.parentNode;
-    const select = container.querySelector('select');
-    select.scrollIntoView({ block: 'center' });
-    container.dispatchEvent(new view.MouseEvent('mouseover', { bubbles: true }));
-    const rectOf = element => {
-      const { left, right } = element.getBoundingClientRect();
-      return { left, right };
-    };
-    return { select: rectOf(select), image: rectOf(preview) };
-  });
-  assert(select.right > select.left, 'the dropdown list must be shown');
-  const side = rtl ? 'right' : 'left';
-  // there are some pixels of paddings around them
-  assert(Math.abs(image[side] - select[side]) <= 10, `the ${side} edge: ${JSON.stringify({ select, image })}`);
-}
-testPreviewImageOnOptions.params = inBothDirections({ 'the first one': {} });
-
 // Images of a theme for the side of the window where the sidebar is must be used.
 const THEME = {
   colors:     { frame: '#000000', tab_background_text: '#ffffff' },

@@ -53,11 +53,6 @@ const options = new Options(configs, {
 });
 
 document.title = browser.i18n.getMessage('config_title');
-if ((window.location.hash &&
-     /^#!?$/.test(window.location.hash)) ||
-    /independent=true/.test(window.location.search))
-  document.body.classList.add('independent');
-
 document.documentElement.classList.toggle('rtl', isRTL());
 
 const CODEMIRROR_THEMES = `
@@ -173,39 +168,20 @@ function onConfigChanged(key) {
       }
     }; break;
 
-    case 'parentTabOperationBehaviorMode': {
-      const nodes = document.querySelectorAll('#parentTabOperationBehaviorModeGroup > ul > li > :not(label)');
-      for (const node of nodes) {
-        node.style.display = node.parentNode.querySelector('input[type="radio"]').checked ? '' : 'none';
-      }
-    }; break;
+    case 'autoAttachOnAnyOtherTrigger':
+      document.getElementById('inheritContextualIdentityToTabsFromAnyOtherTriggerMode').disabled = value == Constants.kNEWTAB_DO_NOTHING;
+      break;
 
-    case 'autoAttachOnAnyOtherTrigger': {
-      const nodes = document.querySelectorAll('.sub.autoAttachOnAnyOtherTrigger label, .sub.autoAttachOnAnyOtherTrigger select');
-      const disabled = configs.autoAttachOnAnyOtherTrigger == Constants.kNEWTAB_DO_NOTHING;
-      for (const node of nodes) {
-        if ('disabled' in node)
-          node.disabled = disabled;
-        else
-          node.setAttribute('disabled', disabled);
-      }
-    }; break;
+    case 'tabDragBehavior':
+    case 'tabDragBehaviorShift':
+      updateDragBehavior(key);
+      break;
 
     case 'showExpertOptions': {
       if (mShowExpertOptionsTemporarily && !configs.showExpertOptions)
         document.querySelector('#showExpertOptions').checked = true;
       const show = mShowExpertOptionsTemporarily || configs.showExpertOptions;
       document.documentElement.classList.toggle('show-expert-options', show);
-      for (const item of document.querySelectorAll('#parentTabOperationBehaviorModeGroup li li')) {
-        const radio = item.querySelector('input[type="radio"]');
-        if (show || radio.checked) {
-          item.style.display =  '';
-          radio.style.display = show || radio.checked ? '' : 'none';
-        }
-        else {
-          item.style.display = radio.style.display = 'none';
-        }
-      }
       if (mShowExpertOptionsTemporarily && !configs.showExpertOptions)
         mShowExpertOptionsTemporarily = false;
     }; break;
@@ -291,6 +267,42 @@ async function onChangeBookmarkPermissionRequiredCheckboxState(event) {
   }, 100);
 }
 
+// "tabDragBehavior" and "tabDragBehaviorShift" are bit fields: each of them is
+// shown as a pair of <select>s, for dragged tabs and for drops outside the sidebar.
+function getDragBehaviorFields(key) {
+  return {
+    what:    document.querySelector(`select[data-drag-behavior="what"][data-drag-behavior-key="${key}"]`),
+    outside: document.querySelector(`select[data-drag-behavior="outside"][data-drag-behavior-key="${key}"]`),
+  };
+}
+
+function updateDragBehavior(key) {
+  const { what, outside } = getDragBehaviorFields(key);
+  const value = configs[key];
+  const locked = configs.$isLocked(key);
+  what.value = value == Constants.kDRAG_BEHAVIOR_NONE ? 'none' :
+    value & Constants.kDRAG_BEHAVIOR_ENTIRE_TREE ? 'tree' :
+      'tab';
+  // Creation of links has priority over detaching, if both are set.
+  outside.value = value & Constants.kDRAG_BEHAVIOR_ALLOW_BOOKMARK || value & Constants.kDRAG_BEHAVIOR_TEAR_OFF;
+  what.disabled = locked;
+  outside.disabled = locked || value == Constants.kDRAG_BEHAVIOR_NONE;
+}
+
+function initDragBehavior(key) {
+  const { what, outside } = getDragBehaviorFields(key);
+  const onChange = () => {
+    configs[key] = what.value == 'none' ?
+      Constants.kDRAG_BEHAVIOR_NONE :
+      Constants.kDRAG_BEHAVIOR_MOVE |
+        (what.value == 'tree' ? Constants.kDRAG_BEHAVIOR_ENTIRE_TREE : 0) |
+        parseInt(outside.value);
+  };
+  what.addEventListener('change', onChange);
+  outside.addEventListener('change', onChange);
+  updateDragBehavior(key);
+}
+
 function updateCtrlTabSubItems(enabled) {
   const elements = document.querySelectorAll('#ctrlTabSubItemsContainer label, #ctrlTabSubItemsContainer input, #ctrlTabSubItemsContainer select');
   if (enabled) {
@@ -370,7 +382,8 @@ function isAllChildrenChecked(aMaster) {
 }
 
 async function updateBookmarksUI(enabled) {
-  const elements = document.querySelectorAll('.with-bookmarks-permission, .with-bookmarks-permission label, .with-bookmarks-permission input, .with-bookmarks-permission button');
+  const elements = document.querySelectorAll('.with-bookmarks-permission, .with-bookmarks-permission label, .with-bookmarks-permission input, .with-bookmarks-permission select, .with-bookmarks-permission button');
+  document.querySelector('#defaultBookmarkParentChooserStyle').textContent = Bookmark.FOLDER_CHOOSER_STYLE;
   if (enabled) {
     for (const element of elements) {
       element.removeAttribute('disabled');
@@ -379,7 +392,6 @@ async function updateBookmarksUI(enabled) {
       (await Bookmark.getItemById(configs.defaultBookmarkParentId)) ||
       (await Bookmark.getItemById(configs.$default.defaultBookmarkParentId))
     );
-    document.querySelector('#defaultBookmarkParentChooserStyle').textContent = Bookmark.FOLDER_CHOOSER_STYLE;
     Bookmark.initFolderChooser({
       defaultValue: defaultParentFolder.id,
       rootItems:    (await browser.bookmarks.getTree().catch(ApiTabs.createErrorHandler()))[0].children,
@@ -420,7 +432,7 @@ async function initOtherDevices() {
   range.deleteContents();
   range.detach();
   for (const device of devices) {
-    const icon = device.icon ? `<img src="/resources/icons/${sanitizeForHTMLText(device.icon)}.svg">` : '';
+    const icon = device.icon ? `<span class="device-icon" style="--icon: url(/resources/icons/${sanitizeForHTMLText(device.icon)}.svg)"></span>` : '';
     container.insertAdjacentHTML('beforeend', `
       <li id="otherDevice:${sanitizeForHTMLText(String(device.id))}"
          ><label>${icon}${sanitizeForHTMLText(String(device.name))}
@@ -581,7 +593,7 @@ function updateThemeInformation(theme) {
   range.deleteContents();
   range.detach();
   container.insertAdjacentHTML('beforeend', rules);
-  document.getElementById('browserThemeCustomRulesBlock').style.display = rules ? 'block' : 'none';
+  document.getElementById('browserThemeCustomRulesBlock').hidden = !rules;
 }
 
 function autoDetectDuplicatedTabDetectionDelay() {
@@ -621,7 +633,8 @@ window.addEventListener('DOMContentLoaded', async () => {
     initCollapsibleSections({ focusedItem });
     initPermissionOptions();
     initLogCheckboxes();
-    initPreviews();
+    initDragBehavior('tabDragBehavior');
+    initDragBehavior('tabDragBehaviorShift');
     initExternalAddons();
     initSync();
   }
@@ -639,8 +652,6 @@ window.addEventListener('DOMContentLoaded', async () => {
     options.buildUIForAllConfigs(document.querySelector('#group-allConfigs'));
     onConfigChanged('successorTabControlLevel');
     onConfigChanged('showExpertOptions');
-    await wait(0);
-    onConfigChanged('parentTabOperationBehaviorMode');
     onConfigChanged('autoAttachOnAnyOtherTrigger');
     onConfigChanged('syncDeviceInfo');
 
@@ -791,18 +802,32 @@ function initCollapsibleSections({ focusedItem }) {
   for (const heading of document.querySelectorAll('body > section > h1')) {
     const section = heading.parentNode;
     section.style.maxHeight = `${heading.offsetHeight}px`;
-    if (!configs.optionsExpandedSections.includes(section.id) &&
-        (!focusedItem || !section.contains(focusedItem)))
-      section.classList.add('collapsed');
+    toggleSection(section,
+                  configs.optionsExpandedSections.includes(section.id) ||
+                    !!focusedItem && section.contains(focusedItem));
     heading.addEventListener('click', () => {
-      section.classList.toggle('collapsed');
-      const otherExpandedSections = configs.optionsExpandedSections.filter(id => id != section.id);
-      if (section.classList.contains('collapsed'))
-        configs.optionsExpandedSections = otherExpandedSections;
-      else
-        configs.optionsExpandedSections = otherExpandedSections.concat([section.id]);
+      toggleSection(section, section.classList.contains('collapsed'));
+      saveExpandedState(section);
+    });
+    heading.addEventListener('keydown', event => {
+      if (event.key != 'Enter' && event.key != ' ')
+        return;
+      event.preventDefault();
+      heading.click();
     });
   }
+}
+
+function toggleSection(section, expanded) {
+  section.classList.toggle('collapsed', !expanded);
+  section.firstElementChild.setAttribute('aria-expanded', expanded);
+}
+
+function saveExpandedState(section) {
+  const otherExpandedSections = configs.optionsExpandedSections.filter(id => id != section.id);
+  configs.optionsExpandedSections = section.classList.contains('collapsed') ?
+    otherExpandedSections :
+    otherExpandedSections.concat([section.id]);
 }
 
 function initPermissionOptions() {
@@ -825,18 +850,11 @@ function initPermissionOptions() {
     }
   );
 
-  const bookmarksPermissionCheckboxes = [
+  Permissions.bindToCheckbox(
+    Permissions.BOOKMARKS,
     document.querySelector('#bookmarksPermissionGranted'),
-    document.querySelector('#bookmarksPermissionGranted_autoGroup'),
-    document.querySelector('#bookmarksPermissionGranted_context'),
-  ];
-  for (const checkbox of bookmarksPermissionCheckboxes) {
-    Permissions.bindToCheckbox(
-      Permissions.BOOKMARKS,
-      checkbox,
-      { onChanged: (granted) => updateBookmarksUI(granted) }
-    );
-  }
+    { onChanged: (granted) => updateBookmarksUI(granted) }
+  );
 
   Permissions.bindToCheckbox(
     Permissions.CLIPBOARD_READ,
@@ -879,36 +897,6 @@ function initLogCheckboxes() {
   for (const checkbox of document.querySelectorAll('legend input[type="checkbox"][id^="logFor-"]')) {
     checkbox.checked = isAllChildrenChecked(checkbox);
     checkbox.addEventListener('change', onChangeParentCheckbox);
-  }
-}
-
-function initPreviews() {
-  for (const previewImage of document.querySelectorAll('select ~ .preview-image')) {
-    const container = previewImage.parentNode;
-    container.classList.add('has-preview-image');
-    const select = container.querySelector('select');
-    container.dataset.value = select.dataset.value = select.value;
-    container.addEventListener('mouseover', event => {
-      if (event.target != select &&
-          select.contains(event.target))
-        return;
-      const rect = select.getBoundingClientRect();
-      // The start side is the right side in RTL.
-      previewImage.style.insetInlineStart = `${isRTL() ? document.documentElement.clientWidth - rect.right : rect.left}px`;
-      previewImage.style.insetInlineEnd = 'auto';
-      previewImage.style.top  = `${rect.top - 5 - previewImage.offsetHeight}px`;
-    });
-    select.addEventListener('change', () => {
-      container.dataset.value = select.dataset.value = select.value;
-    });
-    select.addEventListener('mouseover', event => {
-      if (event.target == select)
-        return;
-      container.dataset.value = select.dataset.value = event.target.value;
-    });
-    select.addEventListener('mouseout', () => {
-      container.dataset.value = select.dataset.value = select.value;
-    });
   }
 }
 
@@ -989,7 +977,7 @@ async function initExternalAddons() {
 }
 
 function initSync() {
-  const section = document.querySelector('#syncTabsToDeviceOptions');
+  const section = document.querySelector('#section-devices');
   if (Sync.hasExternalProvider()) {
     section.classList.add('hidden');
     return;

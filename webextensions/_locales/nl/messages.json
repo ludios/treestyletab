@@ -1199,8 +1199,11 @@
     "hash": "f9e353339b4cf89bb31d4d79a6a660b8"
   },
   "config_maxTreeLevel_after": {
-    "message": "niveau(s) (*Negatieve waarde = oneindig)",
+    "message": "niveau(s)",
     "hash": "115e5096e63f0299e2f87713d16b9412"
+  },
+  "config_maxTreeLevel_description": {
+    "message": "Negatieve waarde = oneindig."
   },
   "config_faviconizePinnedTabs_label": {
     "message": "Alleen pictogrammen van vastgemaakte tabbladen tonen",
@@ -1211,8 +1214,11 @@
     "hash": "de15aba5a2a5c843e5263fb0e0737d4f"
   },
   "config_maxFaviconizedPinnedTabsInOneRow_label_after": {
-    "message": " of minder tabbladen per rij (*0 of lager = automatisch)",
+    "message": " of minder tabbladen per rij",
     "hash": "d92393eead006c2cee0f66b690df8be0"
+  },
+  "config_maxFaviconizedPinnedTabsInOneRow_description": {
+    "message": "0 of lager = automatisch."
   },
   "config_maxPinnedTabsRowsAreaPercentage_label_before": {
     "message": "Maximale hoogte van gebied met vastgemaakte tabbladen:",
@@ -1351,12 +1357,18 @@
     "hash": "2ff57631264dc28c905f22b9f120b5ad"
   },
   "config_syncDeviceExpirationDays_label_after": {
-    "message": " dagen (‘0’ = nooit vergeten)",
+    "message": " dagen",
     "hash": "d661deb2c21f2aba356dd824488859a6"
   },
+  "config_syncDeviceExpirationDays_description": {
+    "message": "‘0’ = nooit vergeten."
+  },
   "config_syncUnsendableUrlPattern_label": {
-    "message": "Een overeenkomende regel die de url van tabbladen die niet verstuurbaar zijn behandelt (*Hiervoor dis synchronisatie via services.sync.engine.tabs.filteredUrls benodigd):",
+    "message": "Een overeenkomende regel die de url van tabbladen die niet verstuurbaar zijn behandelt:",
     "hash": "0726435aa1d1acaa7602e45c83156d91"
+  },
+  "config_syncUnsendableUrlPattern_description": {
+    "message": "Hiervoor dis synchronisatie via services.sync.engine.tabs.filteredUrls benodigd."
   },
   "config_otherDevices_caption": {
     "message": "In gebruik zijnde apparaten:",
@@ -1623,8 +1635,11 @@
     "hash": "aa7906338dbdd2af4993295aa9112e97"
   },
   "config_middleClickPasteURLOnNewTabButton_label": {
-    "message": "Nieuw tabblad met url van het klembord openen (simuleert ‘browser.tabs.searchclipboardfor.middleclick\"=\"true\"’ – ‘dom.events.asyncClipboard.clipboardItem’ dient mogelijk te worden ingeschakeld)",
+    "message": "Nieuw tabblad met url van het klembord openen",
     "hash": "35ab742a01a3ef61d602605f33b4c968"
+  },
+  "config_middleClickPasteURLOnNewTabButton_description": {
+    "message": "Simuleert ‘browser.tabs.searchclipboardfor.middleclick\"=\"true\"’ – ‘dom.events.asyncClipboard.clipboardItem’ dient mogelijk te worden ingeschakeld."
   },
   "config_autoAttachOnNewTabButtonAccelClick_before": {
     "message": "Ctrl-/⌘+klikken om nieuw blanco tabblad te openen als",
@@ -1946,6 +1961,12 @@
     "message": "” doen",
     "hash": "0c8a2b004f157ea2a2551fd814bc66c5"
   },
+  "config_groupTabTemporaryState_option_noChild": {
+    "message": "Tabblad sluiten als er geen onderliggende meer zijn"
+  },
+  "config_groupTabTemporaryState_option_oneChild": {
+    "message": "Tabblad sluiten als er een of geen onderliggende zijn"
+  },
   "config_groupTabTemporaryStateForNewTabsFromBookmarks_label": {
     "message": "Tabbladen vanuit bladwijzers:",
     "hash": "023987d0674900f3e60d39853b09d2e7"
@@ -1999,25 +2020,30 @@
     "message": "Nooit focus verleggen (handhaaf de browser- of andere add-oninstellingen)",
     "hash": "db88b9f4952b17c7131b04c0c3dd1bc7"
   },
-  "config_successorTabControlLevel_legacyDescription": {
-    "message": "*Het standaardgedrag van de browser indien ‘browser.tabs.selectOwnerOnClose\"=\"true\"’ heeft prioriteit boven deze instellingen.",
-    "hash": "365d3b75c057f8e844b7e519c70e020d"
-  },
   "config_simulateSelectOwnerOnClose_label": {
-    "message": "Verplaats de focus terug naar het oorspronkelijke tabblad (indien mogelijk) nadat het huidige thabblad wordt gesloten (dit bootst het gedrag van \"browser.tabs.selectOwnerOnClose\"=\"true\" na).",
+    "message": "Verplaats de focus terug naar het oorspronkelijke tabblad (indien mogelijk) nadat het huidige thabblad wordt gesloten",
     "hash": "ec5b2bf779ca99a4ae3e507063b7280e"
+  },
+  "config_simulateSelectOwnerOnClose_description": {
+    "message": "Dit bootst het gedrag van \"browser.tabs.selectOwnerOnClose\"=\"true\" na."
   },
   "config_fixupTreeOnTabVisibilityChanged_caption": {
     "message": "Als de zichtbaarheid van tabblad wordt aangepast door andere add-ons",
     "hash": "e2b63b34ab156427d206df6a03bd4762"
   },
   "config_fixupTreeOnTabVisibilityChanged_fix": {
-    "message": "Boomstructuur met zichtbare tabblraden automatisch repareren (*Aanbevolen als u gebruikmaakt van een andere add-on die tabbladgroepen beheert)",
+    "message": "Boomstructuur met zichtbare tabblraden automatisch repareren",
     "hash": "407ca5867e5d04cd8fe99307137ecef6"
   },
+  "config_fixupTreeOnTabVisibilityChanged_fix_description": {
+    "message": "Aanbevolen als u gebruikmaakt van een andere add-on die tabbladgroepen beheert."
+  },
   "config_fixupTreeOnTabVisibilityChanged_keep": {
-    "message": "Boomstructuur in stand houden, inclusief verborgen tabbladen (*Aanbevolen als u gebruikmaakt van een andere add-on die de zichtbaarheid van tabbladen aanpast)",
+    "message": "Boomstructuur in stand houden, inclusief verborgen tabbladen",
     "hash": "8fa0b009f5c6e061fb7b1f1e058682a8"
+  },
+  "config_fixupTreeOnTabVisibilityChanged_keep_description": {
+    "message": "Aanbevolen als u gebruikmaakt van een andere add-on die de zichtbaarheid van tabbladen aanpast."
   },
   "config_autoCollapseExpandSubtreeOnAttach_label": {
     "message": "Andere bomen automatisch inklappen na aanmaken van nieuwe",
@@ -2071,10 +2097,6 @@
     "message": "Als een bovenliggend tabblad wordt gesloten of verplaatst",
     "hash": "1a6f755c90104a8eeb83df575a4dfa4d"
   },
-  "config_parentTabOperationBehaviorMode_noteForPermanentlyConsistentBehaviors": {
-    "message": "Als u deze sectie naar eigen hand zet, dan werkt de zijbalk consequent:\n･ Bovenliggend tabblad met ingeklapte boom sluiten: sluit de gehele boom\n･ Bovenliggend tabblad met ingeklapte boom verplaatsen: verplaats de gehele boom\n･ Bovenliggend tabblad met uitgeklapte boom verplaatsen: neem het gedrag uit de sectie ‘Slepen-en-neerzetten’ over",
-    "hash": "99173f59170df6284c68d50889212058"
-  },
   "config_parentTabOperationBehaviorMode_parallel": {
     "message": "Aanbevolen als u voornamelijk de standaard tabbladbalk gebruikt",
     "hash": "9d3fcaa8d4577bb988ccf74eddc08d8d"
@@ -2087,10 +2109,6 @@
     "message": "Als een bovenliggend tabblad (in- of uitgeklapt) wordt gesloten met behulp van de standaard tabbladbalk, sneltoetsen of andere add-ons,",
     "hash": "f343e11d4c94f216889fd38cce1b3e86"
   },
-  "config_moveParentBehavior_outsideSidebar": {
-    "message": "Als een bovenliggend tabblad (in- of uitgeklapt) wordt verplaatst met behulp van de standaard tabbladbalk, sneltoetsen of andere add-ons,",
-    "hash": "a04e2ef6256f28d6bec41ae8055604af"
-  },
   "config_parentTabOperationBehaviorMode_consistent": {
     "message": "Aanbevolen als u consequent gedrag wilt",
     "hash": "df4df688560663ae563026750f91d228"
@@ -2098,10 +2116,6 @@
   "config_parentTabOperationBehaviorMode_consistent_caption": {
     "message": "Als een bovenliggend tabblad met uitgeklapte boom gesloten of verplaatst wordt,",
     "hash": "4ca53ec022ac53668d4eaa2a38a3ecb9"
-  },
-  "config_parentTabOperationBehaviorMode_consistent_notes": {
-    "message": "Tabbladen gedragen zich consequent conform bovenstaande instellingen, zelfs op de standaard tabbladbalk en via sneltoetsen en andere add-ons.",
-    "hash": "ac27681cdeae075889dbbb628f570ab0"
   },
   "config_parentTabOperationBehaviorMode_custom": {
     "message": "Aangepast",
@@ -2267,44 +2281,16 @@
     "message": "Shift+verslepen",
     "hash": "bbe432a46b307bcc31ee7a4f0f667c46"
   },
-  "config_tabDragBehavior_label_behaviorInsideSidebar": {
-    "message": "Gedrag bij slepen naar zijbalk",
-    "hash": "e7b737eb36b423b8cd85992d8c42d633"
-  },
   "config_tabDragBehavior_label_behaviorOutsideSidebar": {
     "message": "Gedrag bij slepen uit zijbalk",
     "hash": "8f00f07b0cc499ff8f7d843fb304e76c"
-  },
-  "config_tabDragBehavior_moveEntireTreeAlways": {
-    "message": "Gehele boom verplaatsen",
-    "hash": "141f203ee79ba26642c581d36d43225b"
-  },
-  "config_tabDragBehavior_detachEntireTreeAlways": {
-    "message": "Gehele boom losmaken van het venster (bladwijzers kunnen dan niet worden aangemaakt)",
-    "hash": "d41b3ed16f2ac3eb1f0aeffe5f88c501"
-  },
-  "config_tabDragBehavior_bookmarkEntireTreeAlways": {
-    "message": "Links of bladwijzers maken vanuit boom (uit het venster slepen kan dan niet)",
-    "hash": "b1736401e6c93c261cd75b60d7a39390"
-  },
-  "config_tabDragBehavior_moveSoloTabIfExpanded": {
-    "message": "Los tabblad verplaatsen indien uitgeklapt of gehele boom indien ingeklapt",
-    "hash": "ce3b03ce246263d33667c3b83ab05bb3"
-  },
-  "config_tabDragBehavior_detachSoloTabIfExpanded": {
-    "message": "Los tabblad losmaken indien uitgeklapt of gehele boom indien ingeklapt (bladwijzers kunnen dan niet worden aangemaakt)",
-    "hash": "c9a98825924d8f6344559d06eb02f07f"
-  },
-  "config_tabDragBehavior_bookmarkSoloTabIfExpanded": {
-    "message": "Link of bladwijzer maken van los tabblad indien uitgeklapt of gehele boom indien ingeklapt (uit het venster slepen kan dan niet)",
-    "hash": "7943c30f27158810613d9c33709d93ef"
   },
   "config_tabDragBehavior_doNothing": {
     "message": "Niets doen",
     "hash": "a0a28b9a09a44d3e69599b6500e47a0e"
   },
   "config_tabDragBehavior_noteForDragstartOutsideSidebar": {
-    "message": "Als bovenliggende tabbladen vanaf de tabbladbalk worden versleept, dan wordt het gedrag onder ‘Boomgedrag → Als een bovenliggend tabblad wordt gesloten of verplaatst’ uitgevoerd.",
+    "message": "Als bovenliggende tabbladen vanaf de tabbladbalk worden versleept, dan wordt het gedrag onder ‘Als een bovenliggend tabblad wordt gesloten of verplaatst’ uitgevoerd.",
     "hash": "02b02a0ea6963d241abfefcebcb59904"
   },
   "config_showTabDragBehaviorNotification_label": {
@@ -2328,8 +2314,11 @@
     "hash": "ef65d6f472c7fb18957f70ccba02e044"
   },
   "config_simulateTabsLoadInBackgroundInverted_label": {
-    "message": "Link naar een nieuw tabblad automatisch laden (*bootst het gedrag van “Als u een koppeling, afbeelding of media opent in een nieuw tabblad, er meteen naartoe gaan” / \"browser.tabs.loadInBackground\" na)",
+    "message": "Link naar een nieuw tabblad automatisch laden",
     "hash": "0b7a2bc33fc4d7d6ce76d76ecd24662e"
+  },
+  "config_simulateTabsLoadInBackgroundInverted_description": {
+    "message": "Bootst het gedrag van “Als u een koppeling, afbeelding of media opent in een nieuw tabblad, er meteen naartoe gaan” / \"browser.tabs.loadInBackground\" na."
   },
   "config_tabsLoadInBackgroundDiscarded_label": {
     "message": "Tabbladen pas activeren als ze worden aangeklikt",
@@ -2368,8 +2357,11 @@
     "hash": "2f7e4d0a0f5271cd945db796456b2c65"
   },
   "config_ignoreTabDropNearSidebarArea_label": {
-    "message": "Tabblad niet losmaken van venster indien versleept naar de zijbalk (schakel uit indien u gebruikmaakt van \"privacy.resistFingerprinting\"=\"true\")",
+    "message": "Tabblad niet losmaken van venster indien versleept naar de zijbalk",
     "hash": "f49174add7b054c23ca0a1f8d2cf007e"
+  },
+  "config_ignoreTabDropNearSidebarArea_description": {
+    "message": "Schakel uit indien u gebruikmaakt van \"privacy.resistFingerprinting\"=\"true\"."
   },
   "config_more_caption": {
     "message": "Meer…",
@@ -2380,8 +2372,11 @@
     "hash": "3e4c94412820831fbea1494aa4d5ecf4"
   },
   "config_requestPermissions_allUrls_ctrlTabTracking": {
-    "message": "Klap ingeklapte bomen niet uit indien de focus met behulp van sneltoetsen wordt verlegd. (*Hiervoor dienen scripts op alle websites te kunnen worden uitgevoerd.)",
+    "message": "Klap ingeklapte bomen niet uit indien de focus met behulp van sneltoetsen wordt verlegd",
     "hash": "0b56b4253e7d159f95331e7b7fe84597"
+  },
+  "config_requestPermissions_allUrls_ctrlTabTracking_description": {
+    "message": "Hiervoor dienen scripts op alle websites te kunnen worden uitgevoerd."
   },
   "config_autoExpandOnTabSwitchingShortcutsDelay_before": {
     "message": "Huidige ingeklapte boom uitklappen als de tabtoets wordt ingedrukt gedurende",
@@ -2392,8 +2387,11 @@
     "hash": "d56ac1ec4670c8c1f4cf3d20bea43c00"
   },
   "config_accelKey_label": {
-    "message": "Speciale toets voor gebruik van sneltoetsen (*Dient overeen te komen met \"ui.key.accelKey\")",
+    "message": "Speciale toets voor gebruik van sneltoetsen",
     "hash": "2bff160a32604afc72ae4f0072ae8a59"
+  },
+  "config_accelKey_description": {
+    "message": "Dient overeen te komen met \"ui.key.accelKey\"."
   },
   "config_accelKey_auto": {
     "message": "Standaard (macOS=⌘, andere systemen=Ctrl)",
@@ -2422,10 +2420,6 @@
   "config_bookmarkTreeFolderName_before": {
     "message": "Mapnaam voor “Boom toevoegen aan bladwijzers”:",
     "hash": "46d9ae37bed79016f68a06e41d246291"
-  },
-  "config_bookmarkTreeFolderName_after": {
-    "message": "\u200b",
-    "hash": "aa7906338dbdd2af4993295aa9112e97"
   },
   "config_bookmarkTreeFolderName_description": {
     "message": "Beschikbare aanduidingen: %TITLE% (titel van eerste tabblad), %URL% (url van eerste tabblad), %YEAR% (jaar, viercijferig), %SHORT_YEAR% (jaar, tweecijferig), %MONTH% (maand, tweecijferig), %DATE% (datum, tweecijferig), %HOURS% (uur, tweecijferig), %MINUTES% (minuten, tweecijferig), %SECONDS% (seconden, tweecijferig), %MILLISECONDS% (milliseconden, driecijferig), %GROUP% (titel van eerste tabblad indien onderdeel van een groep), %ANY(waarde1, waarde2, …)% (de eerste geldige waarde van de lijst)",
@@ -2606,8 +2600,11 @@
     "hash": "f9718dca0cd88d02d7dd293d849d997e"
   },
   "config_containerRedirectKey_label": {
-    "message": "Doorverwijssleutel (*Stel dezelfde waarde als die op de add-onoptiespagina in):",
+    "message": "Doorverwijssleutel:",
     "hash": "84c0af029c5f0ca74d1b074cddf9641a"
+  },
+  "config_containerRedirectKey_description": {
+    "message": "Stel dezelfde waarde als die op de add-onoptiespagina in."
   },
   "config_debug_caption": {
     "message": "Ontwikkeling",
@@ -2670,8 +2667,11 @@
     "hash": "8cc1ca6bb2cf6b3a60055ce8eff432fd"
   },
   "config_simulateSVGContextFill_label": {
-    "message": "Tijdelijke oplossing inschakelen voor bug 1388193 en 1421329 om svg-pictogrammen na te bootsen. (*Let op: dit kan het cpu-verbruik verhogen. Schakel \"svg.context-properties.content.enabled\" in om deze optie uit te schakelen totdat de bugs zijn opgelost.)",
+    "message": "Tijdelijke oplossing inschakelen voor bug 1388193 en 1421329 om svg-pictogrammen na te bootsen",
     "hash": "e065910fa445595488431d7a8f16acab"
+  },
+  "config_simulateSVGContextFill_description": {
+    "message": "Let op: dit kan het cpu-verbruik verhogen. Schakel \"svg.context-properties.content.enabled\" in om deze optie uit te schakelen totdat de bugs zijn opgelost."
   },
   "config_staticARIALabel_label": {
     "message": "Statisch ARIA-label gebruiken op tabbladelementen",
@@ -2710,8 +2710,11 @@
     "hash": "db6b83fc63a5e6163da18536f7078d99"
   },
   "config_delayForDuplicatedTabDetection_label_after": {
-    "message": "msec. (verhoog het aantal als ze niet goed worden gedetecteerd)",
+    "message": "msec",
     "hash": "eb94cc32f8ed45b9a5430d35e72abcdc"
+  },
+  "config_delayForDuplicatedTabDetection_description": {
+    "message": "Verhoog het aantal als ze niet goed worden gedetecteerd."
   },
   "config_delayForDuplicatedTabDetection_autoDetect": {
     "message": "Automatisch detecteren",

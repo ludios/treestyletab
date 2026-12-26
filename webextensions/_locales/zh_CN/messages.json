@@ -1007,7 +1007,10 @@
     "message": "增加标签页缩进，最多"
   },
   "config_maxTreeLevel_after": {
-    "message": "层（ * 负值代表 “无限” ）"
+    "message": "层"
+  },
+  "config_maxTreeLevel_description": {
+    "message": "负值代表 “无限”。"
   },
   "config_faviconizePinnedTabs_label": {
     "message": "固定标签页只显示它们的图标"
@@ -1016,7 +1019,10 @@
     "message": "每行展示不多于"
   },
   "config_maxFaviconizedPinnedTabsInOneRow_label_after": {
-    "message": "个标签页（ * 0及以下代表自动计算）"
+    "message": "个标签页"
+  },
+  "config_maxFaviconizedPinnedTabsInOneRow_description": {
+    "message": "0及以下代表自动计算。"
   },
   "config_maxPinnedTabsRowsAreaPercentage_label_before": {
     "message": "固定标签页区域的最大高度：侧栏的"
@@ -1121,10 +1127,16 @@
     "message": "当设备处于未连接状态超过 "
   },
   "config_syncDeviceExpirationDays_label_after": {
-    "message": " 天时自动将未使用的设备标记为过期（\"0\" 表示 \"没有期限\"）"
+    "message": " 天时自动将未使用的设备标记为过期"
+  },
+  "config_syncDeviceExpirationDays_description": {
+    "message": "\"0\" 表示 \"没有期限\"。"
   },
   "config_syncUnsendableUrlPattern_label": {
-    "message": "用来处理标签页中不可发送的网址的匹配规则（ * 此项必须被同步到 Firefox 本身的  \"services.sync.engine.tabs.filteredUrls\" 条目之中）："
+    "message": "用来处理标签页中不可发送的网址的匹配规则："
+  },
+  "config_syncUnsendableUrlPattern_description": {
+    "message": "此项必须被同步到 Firefox 本身的  \"services.sync.engine.tabs.filteredUrls\" 条目之中。"
   },
   "config_otherDevices_caption": {
     "message": "活动的其它设备："
@@ -1319,7 +1331,10 @@
     "message": "\u200b"
   },
   "config_middleClickPasteURLOnNewTabButton_label": {
-    "message": "用新标签页打开剪贴板中的地址（ * 模拟浏览器中对应于 \"browser.tabs.searchclipboardfor.middleclick\"=\"true\" 的内置行为，您可能需要开启 \"dom.events.asyncClipboard.clipboardItem\"）"
+    "message": "用新标签页打开剪贴板中的地址"
+  },
+  "config_middleClickPasteURLOnNewTabButton_description": {
+    "message": "模拟浏览器中对应于 \"browser.tabs.searchclipboardfor.middleclick\"=\"true\" 的内置行为，您可能需要开启 \"dom.events.asyncClipboard.clipboardItem\"。"
   },
   "config_autoAttachOnNewTabButtonAccelClick_before": {
     "message": "当按住 Ctrl/⌘ 后再点击时，将新建空白标签页打开为"
@@ -1561,6 +1576,12 @@
   "config_groupTabTemporaryState_option_checked_after": {
     "message": "\" 条目"
   },
+  "config_groupTabTemporaryState_option_noChild": {
+    "message": "当此标签页没有更多子项时将其关闭"
+  },
+  "config_groupTabTemporaryState_option_oneChild": {
+    "message": "当此标签页仅有一个或更少子项时将其关闭"
+  },
   "config_groupTabTemporaryStateForNewTabsFromBookmarks_label": {
     "message": "用于对 打开自书签项的标签页 进行分组时："
   },
@@ -1598,20 +1619,26 @@
   "config_successorTabControlLevel_never": {
     "message": "不要控制聚焦（遵循 Firefox 或其他附加组件的控制）"
   },
-  "config_successorTabControlLevel_legacyDescription": {
-    "message": "* Firefox 中对应于 \"browser.tabs.selectOwnerOnClose\"=\"true\" 的内置行为会优先于此配置生效。"
-  },
   "config_simulateSelectOwnerOnClose_label": {
-    "message": "如果可能的话，在当前标签页被关闭时，将焦点移动回之前打开它的标签页（ * 模拟浏览器中对应于 \"browser.tabs.selectOwnerOnClose\"=\"true\" 的内置行为，其优先于上方配置）"
+    "message": "如果可能的话，在当前标签页被关闭时，将焦点移动回之前打开它的标签页"
+  },
+  "config_simulateSelectOwnerOnClose_description": {
+    "message": "模拟浏览器中对应于 \"browser.tabs.selectOwnerOnClose\"=\"true\" 的内置行为，其优先于上方配置。"
   },
   "config_fixupTreeOnTabVisibilityChanged_caption": {
     "message": "当标签页的可见性被其他附加组件更改时"
   },
   "config_fixupTreeOnTabVisibilityChanged_fix": {
-    "message": "根据可见标签页自动修正标签树的结构（ * 如果您使用另一个附加组件来切换标签页分组，那么建议选择此项）"
+    "message": "根据可见标签页自动修正标签树的结构"
+  },
+  "config_fixupTreeOnTabVisibilityChanged_fix_description": {
+    "message": "如果您使用另一个附加组件来切换标签页分组，那么建议选择此项。"
   },
   "config_fixupTreeOnTabVisibilityChanged_keep": {
-    "message": "保留含有隐藏标签页的标签树结构（ * 如果您使用另一个附加组件来临时更改标签页的可见性，那么建议选择此项）"
+    "message": "保留含有隐藏标签页的标签树结构"
+  },
+  "config_fixupTreeOnTabVisibilityChanged_keep_description": {
+    "message": "如果您使用另一个附加组件来临时更改标签页的可见性，那么建议选择此项。"
   },
   "config_autoCollapseExpandSubtreeOnAttach_label": {
     "message": "当一个新标签树出现时，自动折叠其它标签树"
@@ -1652,9 +1679,6 @@
   "config_parentTabOperationBehaviorMode_caption": {
     "message": "当一个父标签页被关闭或被移动时"
   },
-  "config_parentTabOperationBehaviorMode_noteForPermanentlyConsistentBehaviors": {
-    "message": "无论您是否配置了此小节，侧栏中的一些行为会永远保持一致；\n･ 关闭一个带有已折叠标签树的父标签页：关闭整个标签树\n･ 移动一个带有已折叠标签树的父标签页：移动整个标签树\n･ 移动一个带有已展开标签树的父标签页：遵循 \"拖放\" 一节的设置"
-  },
   "config_parentTabOperationBehaviorMode_parallel": {
     "message": "如果要将 Firefox 原生标签栏用作单独的标签页操作 UI 则推荐此预设"
   },
@@ -1664,17 +1688,11 @@
   "config_closeParentBehavior_outsideSidebar": {
     "message": "当通过 Firefox 原生标签栏、键盘快捷方式或其它附加组件关闭一个父标签页（无论其标签树是被展开还是被折叠）时，"
   },
-  "config_moveParentBehavior_outsideSidebar": {
-    "message": "当通过 Firefox 原生标签栏、键盘快捷方式或其它附加组件移动一个父标签页（无论其标签树是被展开还是被折叠）时，"
-  },
   "config_parentTabOperationBehaviorMode_consistent": {
     "message": "如果要通过 TST 统一控制标签页行为则推荐此预设"
   },
   "config_parentTabOperationBehaviorMode_consistent_caption": {
     "message": "当一个带有已展开标签树的父标签页被 关闭/移动 时，"
-  },
-  "config_parentTabOperationBehaviorMode_consistent_notes": {
-    "message": "标签页的行为会与上方配置保持一致，即便通过 Firefox 原生标签栏、键盘快捷方式或其它附加组件进行操作。"
   },
   "config_parentTabOperationBehaviorMode_custom": {
     "message": "自定义"
@@ -1799,35 +1817,14 @@
   "config_tabDragBehaviorShift_label": {
     "message": "按住Shift后再拖动"
   },
-  "config_tabDragBehavior_label_behaviorInsideSidebar": {
-    "message": "拖放至侧栏之内时的行为"
-  },
   "config_tabDragBehavior_label_behaviorOutsideSidebar": {
     "message": "拖放至侧栏之外时的行为"
-  },
-  "config_tabDragBehavior_moveEntireTreeAlways": {
-    "message": "总是移动整个标签树"
-  },
-  "config_tabDragBehavior_detachEntireTreeAlways": {
-    "message": "总是从该窗口分离整个标签树（但不会为其创建书签项）"
-  },
-  "config_tabDragBehavior_bookmarkEntireTreeAlways": {
-    "message": "总是为整个标签树创建链接或书签项（但不会将其从该窗口分离）"
-  },
-  "config_tabDragBehavior_moveSoloTabIfExpanded": {
-    "message": "移动单个标签页（如果被展开）或整个标签树（如果被折叠）"
-  },
-  "config_tabDragBehavior_detachSoloTabIfExpanded": {
-    "message": "分离单个标签页（如果被展开）或整个标签树（如果被折叠）（但不会为其创建书签项）"
-  },
-  "config_tabDragBehavior_bookmarkSoloTabIfExpanded": {
-    "message": "为单个标签页（如果被展开）或整个标签树（如果被折叠）创建链接或书签项（但不会将其从该窗口分离）"
   },
   "config_tabDragBehavior_doNothing": {
     "message": "什么都不做"
   },
   "config_tabDragBehavior_noteForDragstartOutsideSidebar": {
-    "message": "当从 Firefox 原生标签栏拖动一个父标签页时，其行为将会遵循 \"标签树行为\" => \"当一个父标签页被关闭或被移动时\" 小节的设置。"
+    "message": "当从 Firefox 原生标签栏拖动一个父标签页时，其行为将会遵循 \"当一个父标签页被关闭或被移动时\" 小节的设置。"
   },
   "config_showTabDragBehaviorNotification_label": {
     "message": "在拖动标签页时显示提示，说明当这些标签页被拖放到侧栏之外时会发生的情况。"
@@ -1845,7 +1842,10 @@
     "message": "将其打开为新建子标签页"
   },
   "config_simulateTabsLoadInBackgroundInverted_label": {
-    "message": "当您用新标签页打开拖放的链接时，立即切换过去 (* 模拟 Firefox 的内置选项 \"新建标签页打开链接、图像、媒体时，立即切换过去\" (\"browser.tabs.loadInBackground\"))"
+    "message": "当您用新标签页打开拖放的链接时，立即切换过去"
+  },
+  "config_simulateTabsLoadInBackgroundInverted_description": {
+    "message": "模拟 Firefox 的内置选项 \"新建标签页打开链接、图像、媒体时，立即切换过去\" (\"browser.tabs.loadInBackground\")。"
   },
   "config_tabsLoadInBackgroundDiscarded_label": {
     "message": "让这些标签页在变为活动状态前始终保持休眠"
@@ -1875,7 +1875,10 @@
     "message": "当已折叠标签树被自动展开时，折叠其它标签树"
   },
   "config_ignoreTabDropNearSidebarArea_label": {
-    "message": "如果标签页被拖放至靠近侧栏的区域，则不要将其从窗口分离（如果您使用了 \"privacy.resistFingerprinting\"=\"true\" ，那么建议取消勾选此项）"
+    "message": "如果标签页被拖放至靠近侧栏的区域，则不要将其从窗口分离"
+  },
+  "config_ignoreTabDropNearSidebarArea_description": {
+    "message": "如果您使用了 \"privacy.resistFingerprinting\"=\"true\" ，那么建议取消勾选此项。"
   },
   "config_more_caption": {
     "message": "更多..."
@@ -1884,7 +1887,10 @@
     "message": "键盘快捷键"
   },
   "config_requestPermissions_allUrls_ctrlTabTracking": {
-    "message": "当通过键盘快捷键切换标签页焦点时，不要展开已折叠标签树并跳过被折叠的后代项。（ * 您需要允许在网页上执行脚本。）"
+    "message": "当通过键盘快捷键切换标签页焦点时，不要展开已折叠标签树并跳过被折叠的后代项"
+  },
+  "config_requestPermissions_allUrls_ctrlTabTracking_description": {
+    "message": "您需要允许在网页上执行脚本。"
   },
   "config_autoExpandOnTabSwitchingShortcutsDelay_before": {
     "message": "当 Tab 键被按下超过 "
@@ -1893,7 +1899,10 @@
     "message": " 毫秒之后，展开活动的已折叠标签树"
   },
   "config_accelKey_label": {
-    "message": "键盘快捷方式的辅助快捷键（ * 您需要将此项与配置项 \"ui.key.accelKey\" 匹配）："
+    "message": "键盘快捷方式的辅助快捷键："
+  },
+  "config_accelKey_description": {
+    "message": "您需要将此项与配置项 \"ui.key.accelKey\" 匹配。"
   },
   "config_accelKey_auto": {
     "message": "默认（MacOS=⌘, 其它=Ctrl）"
@@ -1915,9 +1924,6 @@
   },
   "config_bookmarkTreeFolderName_before": {
     "message": "用于 “将此标签树添加到书签” 的文件夹名称："
-  },
-  "config_bookmarkTreeFolderName_after": {
-    "message": "\u200b"
   },
   "config_bookmarkTreeFolderName_description": {
     "message": "可用占位符：%TITLE%（第一个标签页的标题）、%URL%（第一个标签页的网址）、%YEAR%（年，四位数）、%MONTH%（月，两位数）、%DATE%（日，两位数）、%HOURS% (时，两位数)、%MINUTES% (分，两位数)、%SECONDS% (秒，两位数)、%MILLISECONDS% (毫秒，三位数)、%GROUP% (如果是标签页分组，则为其第一个标签页的标题 - 如果不是，则为空白)、%ANY(值 1, 值 2, ...)% (给定参数列表中的第一个有效值)"
@@ -2061,7 +2067,10 @@
     "message": "https://addons.mozilla.org/firefox/addon/container-bookmarks/"
   },
   "config_containerRedirectKey_label": {
-    "message": "重定向关键字（ * 请设置一个和该附加组件选项页面对应项相同的值）："
+    "message": "重定向关键字："
+  },
+  "config_containerRedirectKey_description": {
+    "message": "请设置一个和该附加组件选项页面对应项相同的值。"
   },
   "config_debug_caption": {
     "message": "开发"
@@ -2109,7 +2118,10 @@
     "message": "显示日志"
   },
   "config_simulateSVGContextFill_label": {
-    "message": "开启针对 Bug 1388193 和 Bug 1421329 的应急备用方案，来模拟 SVG 图标（ * 这可能增加 CPU 使用率。要停用此选项，您需要在 “about:config” 中启用 “svg.context-properties.content.enabled”，直到上述 bug 得到修复。）"
+    "message": "开启针对 Bug 1388193 和 Bug 1421329 的应急备用方案，来模拟 SVG 图标"
+  },
+  "config_simulateSVGContextFill_description": {
+    "message": "这可能增加 CPU 使用率。要停用此选项，您需要在 “about:config” 中启用 “svg.context-properties.content.enabled”，直到上述 bug 得到修复。"
   },
   "config_staticARIALabel_label": {
     "message": "为标签页元素采用静态 ARIA 标签"
@@ -2139,7 +2151,10 @@
     "message": "副本标签页的检测延时："
   },
   "config_delayForDuplicatedTabDetection_label_after": {
-    "message": " 毫秒（如果副本标签页未能被正确检测，请增大此项）"
+    "message": " 毫秒"
+  },
+  "config_delayForDuplicatedTabDetection_description": {
+    "message": "如果副本标签页未能被正确检测，请增大此项。"
   },
   "config_delayForDuplicatedTabDetection_autoDetect": {
     "message": "自动检测"

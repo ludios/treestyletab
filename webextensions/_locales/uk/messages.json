@@ -712,8 +712,11 @@
     "hash": "f9e353339b4cf89bb31d4d79a6a660b8"
   },
   "config_maxTreeLevel_after": {
-    "message": "рівня(ів) (*Від'ємне значення означає \"нескінченно\")",
+    "message": "рівня(ів)",
     "hash": "115e5096e63f0299e2f87713d16b9412"
+  },
+  "config_maxTreeLevel_description": {
+    "message": "Від'ємне значення означає \"нескінченно\"."
   },
   "config_faviconizePinnedTabs_label": {
     "message": "Показувати закріплені вкладки тільки зі значком",
@@ -724,8 +727,11 @@
     "hash": "67af584b4338ca4351cee724f8b9f0a3"
   },
   "config_tabPreviewTooltip_label": {
-    "message": "Показувати зображення сторінки під час наведення курсору на вкладку замість підказки (*Вам необхідно надати дозвіл на виконання скриптів на веб сторінках)",
+    "message": "Показувати зображення сторінки під час наведення курсору на вкладку замість підказки",
     "hash": "6a5ff1dd20d3da41d4e804217a5261df"
+  },
+  "config_tabPreviewTooltip_description": {
+    "message": "Вам необхідно надати дозвіл на виконання скриптів на веб сторінках."
   },
   "config_showCollapsedDescendantsByTooltip_label": {
     "message": "Показувати згорнуті дочірні елементи у підказці на вкладці",
@@ -1044,13 +1050,12 @@
     "message": "Ніколи не контролювати вибрану вкладку (поважати поведінку оглядача або інших розширень)",
     "hash": "db88b9f4952b17c7131b04c0c3dd1bc7"
   },
-  "config_successorTabControlLevel_legacyDescription": {
-    "message": "*Поведінка Firefox's за замовч. для \"browser.tabs.selectOwnerOnClose\"=\"true\" спрацює раніше цієї конфігурації.",
-    "hash": "365d3b75c057f8e844b7e519c70e020d"
-  },
   "config_simulateSelectOwnerOnClose_label": {
-    "message": "Коли поточна вкладка закрита, перенести, якщо можливо, фокус на вкладку, з якої вона була відкрита (*симулює вбудовану поведінку оглядача при \"browser.tabs.selectOwnerOnClose\"=\"true\", виконується раніше за налаштування зверху)",
+    "message": "Коли поточна вкладка закрита, перенести, якщо можливо, фокус на вкладку, з якої вона була відкрита",
     "hash": "ec5b2bf779ca99a4ae3e507063b7280e"
+  },
+  "config_simulateSelectOwnerOnClose_description": {
+    "message": "Симулює вбудовану поведінку оглядача при \"browser.tabs.selectOwnerOnClose\"=\"true\", виконується раніше за налаштування зверху."
   },
   "config_autoCollapseExpandSubtreeOnAttach_label": {
     "message": "Коли з'явиться нове дерево, згорнути інші автоматично",
@@ -1091,10 +1096,6 @@
   "config_parentTabOperationBehaviorMode_caption": {
     "message": "Коли батьківська вкладка закрита або переміщена",
     "hash": "1a6f755c90104a8eeb83df575a4dfa4d"
-  },
-  "config_parentTabOperationBehaviorMode_noteForPermanentlyConsistentBehaviors": {
-    "message": "Як би ви не налаштували цю секцію, є кілька постійних і послідовних поведінок на бічній панелі;\n･ Закриваєте батьківську вкладку коли дерево згорнуто: закривається все дерево\n･ Переносите батьківську вкладку зі згорнутим деревом: переноситься все дерево\n･ Переносите батьківську вкладку з розгорнутим деревом: система веде себе згідно налаштувань в секції \"Перетягування\"\n",
-    "hash": "99173f59170df6284c68d50889212058"
   },
   "config_parentTabOperationBehaviorMode_parallel": {
     "message": "Рек. набір налаштувань, використовуючи рідну панель вкладок оглядача як \"Solo Tab Operation UI\"",
@@ -1193,8 +1194,11 @@
     "hash": "3e4c94412820831fbea1494aa4d5ecf4"
   },
   "config_requestPermissions_allUrls_ctrlTabTracking": {
-    "message": "Не розгортати згорнуте дерево і пропускати згорнуті дочірні вкл., перемикаючи фокус вкладок з допомогою гарячих клавіш. (*Необхідно дозволити виконання скриптів на веб-сторінках.)",
+    "message": "Не розгортати згорнуте дерево і пропускати згорнуті дочірні вкл., перемикаючи фокус вкладок з допомогою гарячих клавіш",
     "hash": "42fcc960c6bde597a3b7315c74b88ae5"
+  },
+  "config_requestPermissions_allUrls_ctrlTabTracking_description": {
+    "message": "Необхідно дозволити виконання скриптів на веб-сторінках."
   },
   "config_advanced_caption": {
     "message": "Розширені налашт.",
@@ -1255,8 +1259,11 @@
     "hash": "880217f9f62f4ec7e9b286cf42f011ee"
   },
   "config_simulateSVGContextFill_label": {
-    "message": "Активувати обхідний шлях для баґу 1388193 і баґу 1421329 для симуляції SVG іконок (*Це може збільшити навантаження процесора. Для деактивації цієї опції необхідно активувати \"svg.context-properties.content.enabled\" у \"about:config\", поки ці помилки не будуть виправлені.)",
+    "message": "Активувати обхідний шлях для баґу 1388193 і баґу 1421329 для симуляції SVG іконок",
     "hash": "e065910fa445595488431d7a8f16acab"
+  },
+  "config_simulateSVGContextFill_description": {
+    "message": "Це може збільшити навантаження процесора. Для деактивації цієї опції необхідно активувати \"svg.context-properties.content.enabled\" у \"about:config\", поки ці помилки не будуть виправлені."
   },
   "config_useCachedTree_label": {
     "message": "Оптимізація відновлення дерева з допомогою кешу",

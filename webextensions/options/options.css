@@ -7,6 +7,17 @@
 @import url(/resources/ui-base.css);
 @import url(/resources/ui-color.css);
 
+:root {
+  --note-color: color-mix(in srgb, currentColor 69%, transparent);
+  --rule-color: color-mix(in srgb, currentColor 18%, transparent);
+  --control-border-color: color-mix(in srgb, currentColor 35%, transparent);
+  --control-radius: 4px;
+  --accent-color: var(--color-accent-primary, var(--in-content-border-highlight));
+  --check-size: 1.1em;
+  --check-indent: calc(var(--check-size) + 0.6em); /* from a checkbox to its label */
+  --row-gap: 0.6em;
+}
+
 :root.rtl {
   direction: rtl;
 }
@@ -18,33 +29,12 @@
   opacity: 0;
 }
 
-/*
 body {
-  background: var(--in-content-box-background);
+  /* the color of the card in about:addons, which embeds this page */
+  background: light-dark(#fff, #242329);
   color: var(--text-color);
-}
-*/
-
-@media (prefers-color-scheme: dark) {
-  body {
-    background: var(--in-content-box-background);
-    color: var(--text-color);
-  }
-}
-
-body.independent {
-  background: var(--bg-color);
-  box-sizing: border-box;
-  color: var(--text-color);
-  cursor: default;
-  display: flex;
-  flex-direction: column;
-  font: caption;
-  margin-block: 0;
-  margin-inline: 0;
-  padding-block: 1em 100%;
-  padding-inline: 1em;
-  -moz-user-select: none;
+  line-height: 1.4;
+  padding-inline: 0.25em;
 }
 
 em {
@@ -52,143 +42,272 @@ em {
   font-weight: bold;
 }
 
+.hidden,
+[hidden],
+:root:not(.expose-unblock-autoplay-features) .unblock-autoplay-features,
+:root:not(.show-expert-options) .expert:not(option:checked, :has(> label > [type="radio"]:checked)) {
+  display: none;
+}
+
+
+/* header */
+
+body > header {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 1.5em;
+  margin-block-end: 1em;
+}
+
+
+/* rows */
+
 p, ul {
-  margin-block: 0 0.5em;
+  margin-block: 0 var(--row-gap);
   margin-inline: 0;
-  padding-block: 0;
-  padding-inline: 0;
+  padding: 0;
 }
 
 ul,
 ul li {
   list-style: none;
 }
-
-p.sub,
-div.sub {
-  padding-inline-start: 2em;
+li {
+  margin-block-end: calc(var(--row-gap) / 2);
 }
 
-label + label.sub {
+.sub {
+  margin-inline-start: var(--check-indent);
+}
+/* An option which is off makes its sub options ineffective. */
+p:has(> label > input[type="checkbox"]:first-child:not(:checked)) + .sub {
+  opacity: 0.6;
+}
+
+small {
+  color: var(--note-color);
   display: block;
-  padding-inline-start: 2em;
+  font-size: 0.9em;
+  text-wrap: pretty;
 }
-
-ul p.sub,
-ul div.sub p {
-  margin-block: 0;
+label.has-checkbox ~ small,
+label.has-radio ~ small {
+  margin-inline-start: calc(var(--check-indent) / 0.9);
 }
 
 pre {
   white-space: pre-wrap;
 }
 
+summary {
+  color: var(--note-color);
+  cursor: pointer;
+}
+details {
+  margin-block-end: var(--row-gap);
+}
+details[open] > summary {
+  margin-block-end: calc(var(--row-gap) / 2);
+}
+
 label[disabled="true"],
-input[disabled="true"] {
+:is(input, select, button)[disabled="true"] {
   opacity: 0.5;
 }
 label[disabled="true"] input,
-label[disabled="true"] button {
+label[disabled="true"] button,
+p:has(> label > input[type="checkbox"]:first-child:not(:checked)) + .sub [disabled="true"] {
   opacity: 1;
 }
 
-label.has-checkbox:not(.inline),
-label.has-radio:not(.inline) {
-  margin-inline-start: 2em;
-  text-indent: -2em;
+
+/* controls */
+
+label.has-checkbox,
+label.has-radio {
   display: block;
-  width: -moz-fit-content;
+  padding-inline-start: var(--check-indent);
+  width: fit-content;
+}
+label.has-checkbox:has(> input[type="number"]) > input:first-child {
+  margin-block-start: 0.4em;
+}
+label.has-checkbox > input:first-child,
+label.has-radio > input:first-child {
+  /* A floating box hides the white spaces between it and the text. */
+  float: inline-start;
+  margin-block: 0.15em 0;
+  margin-inline: calc(0px - var(--check-indent)) 0;
 }
 
-.hidden,
-:root:not(.expose-unblock-autoplay-features) .unblock-autoplay-features {
-  display: none;
+input:is([type="checkbox"], [type="radio"]) {
+  font: inherit;
+  height: var(--check-size);
+  margin: 0;
+  vertical-align: -0.15em;
+  width: var(--check-size);
 }
 
+select,
+button,
+input:not([type="checkbox"], [type="radio"], [type="file"]) {
+  border: 1px solid var(--control-border-color);
+  border-radius: var(--control-radius);
+  font: inherit;
+  max-width: 100%;
+  padding-block: 0.15em;
+  padding-inline: 0.4em;
+}
+button {
+  padding-inline: 0.9em;
+}
+input[type="number"] {
+  width: 5.5em;
+}
+#guessNewOrphanTabAsOpenedByNewTabCommandTitle,
+#guessNewOrphanTabAsOpenedByNewTabCommandUrl,
+#bookmarkTreeFolderName,
+#syncUnsendableUrlPattern,
+#containerRedirectKey {
+  width: 100%;
+}
+
+
+/* groups */
+
+fieldset {
+  border: 0;
+  border-block-start: 1px solid var(--rule-color);
+  margin-block: 1em;
+  margin-inline: 0;
+  min-width: 0;
+  padding-block: 0.8em 0;
+  padding-inline: 0;
+}
+fieldset > legend {
+  /* A floating legend isn't put on the border. */
+  float: inline-start;
+  font-weight: 600;
+  margin-block-end: var(--row-gap);
+  padding: 0;
+  width: 100%;
+}
+fieldset > legend + * {
+  clear: both;
+}
+/* the first shown one of the section */
+body > section > fieldset:not(h1 ~ * ~ fieldset),
+:root:not(.show-expert-options) > body > section > fieldset:not(h1 ~ :not(.expert) ~ fieldset) {
+  border-block-start: 0;
+  margin-block-start: 0;
+  padding-block-start: 0;
+}
+
+
+/* theme */
 
 #style-radiogroup {
-  align-content: flex-start;
-  align-items: center;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  padding-block: 0;
-  padding-inline: 0;
+  display: grid;
+  gap: 0.75em;
+  grid-template-columns: repeat(auto-fill, minmax(11em, 1fr));
 }
-
 #style-radiogroup li {
-  align-items: center;
+  border: 1px solid var(--rule-color);
+  border-radius: calc(var(--control-radius) * 2);
+  margin: 0;
+}
+#style-radiogroup li:hover {
+  border-color: var(--control-border-color);
+}
+#style-radiogroup li:has(:checked) {
+  border-color: var(--accent-color);
+  box-shadow: inset 0 0 0 1px var(--accent-color);
+}
+#style-radiogroup label {
+  box-sizing: border-box;
+  display: grid;
+  gap: 0.5em;
+  grid-template-columns: auto 1fr;
+  padding: 0.6em;
+  width: 100%;
+}
+#style-radiogroup input {
+  float: none;
+  margin: 0.15em 0 0;
+}
+#style-radiogroup img {
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--rule-color);
+  box-sizing: border-box;
+  grid-column: 1 / -1;
+  object-fit: cover;
+  object-position: left top;
+  order: -1;
+  width: 100%;
+}
+#style-radiogroup small {
+  margin-block-end: 0.6em;
+  margin-inline: 2.3em 0.6em;
+}
+
+
+/* pictures of trees */
+
+.tree-pictures {
+  clear: both;
   display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  margin-block-end: 0.5em;
-  padding-block: 0;
-  padding-inline: 0;
-  width: calc(1em + 100px + 8em); /* radio + image + label */
+  flex-wrap: wrap;
+  font-size: 0.9em;
+  gap: 1em 1.5em;
+  margin-block-end: 1em;
 }
-
-#style-radiogroup li img {
-  max-width: 100px;
+.tree-pictures > small {
+  flex: 1 1 16em;
+  font-size: 1em;
+  white-space: pre-line;
 }
-
-.style-name {
-  white-space: pre;
+.tree-pictures.row {
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(auto-fit, minmax(6.5em, 1fr));
 }
-
-#applyThemeColorToIcon ~ img {
-  max-width: 85px;
+.tree-pictures figure {
+  margin: 0;
 }
-
-#showTabDragBehaviorNotification ~ img {
-  max-width: 120px;
+.tree-pictures figcaption {
+  color: var(--note-color);
+  margin-block-start: 0.4em;
 }
-
-label input[type="radio"] ~ img,
-label input[type="checkbox"] ~ img {
-  border: 1px solid var(--ThreeDShadow);
-  vertical-align: middle;
-  margin-block: 0.15em;
+.tree,
+.tree ul,
+.tree li {
+  margin: 0;
 }
-
-#syncTabsToDeviceOptions label input[type="radio"] ~ img {
-  border: 0 none;
+.tree ul {
+  border-inline-start: 1px solid var(--rule-color);
+  margin-inline-start: 0.7em;
+  padding-inline-start: 0.7em;
 }
-
-.preview-image {
-  background: no-repeat;
-  background-size: contain;
-  box-shadow: 0.25em 0.25em 0.5em rgba(0, 0, 0, 0.45);
-  display: inline-block;
-  height: 125px /*83px*/;
-  inset-inline-end: 0;
-  margin-inline-start: 0.5em;
-  opacity: 0;
-  pointer-events: none;
-  position: fixed;
-  top: 1.5em;
-  transition: opacity 0.25s ease-out;
-  width: 120px /*80px*/;
+.tree span {
+  border: 1px solid var(--rule-color);
+  border-radius: var(--control-radius);
+  display: block;
+  margin-block-end: 2px;
+  min-width: 2.5em;
+  padding-inline: 0.5em;
 }
-.has-preview-image:not([data-value="-1"]):hover .preview-image {
-  opacity: 1;
+.tree .current > span {
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  font-weight: 600;
 }
-.has-preview-image[data-value="0"] .preview-image {
-  background-image: url("as-independent.png");
+.tree .new > span {
+  border: 1px dashed var(--accent-color);
 }
-.has-preview-image[data-value="1"] .preview-image,
-.has-preview-image[data-value="5"] .preview-image,
-.has-preview-image[data-value="6"] .preview-image,
-.has-preview-image[data-value="7"] .preview-image {
-  background-image: url("as-child.png");
+.tree .new > span::before {
+  color: var(--accent-color);
+  content: "+ ";
 }
-.has-preview-image[data-value="2"] .preview-image {
-  background-image: url("as-sibling.png");
-}
-.has-preview-image[data-value="3"] .preview-image,
-.has-preview-image[data-value="4"] .preview-image {
-  background-image: url("as-next-sibling.png");
-}
-
 
 
 #browserThemeCustomRules {
@@ -198,11 +317,9 @@ label input[type="checkbox"] ~ img {
 
 #tooLargeUserStyleRulesCaution {
   color: var(--red-50);
-  margin-block-end: 0;
-  visibility: hidden;
 }
-#tooLargeUserStyleRulesCaution.invalid {
-  visibility: visible;
+#tooLargeUserStyleRulesCaution:not(.invalid) {
+  display: none;
 }
 
 #userStyleRulesField {
@@ -256,131 +373,174 @@ label input[type="checkbox"] ~ img {
 }
 
 
+/* tables */
+
 table {
   border-collapse: collapse;
+  clear: both;
+  margin-block-end: var(--row-gap);
+  width: 100%;
 }
-th + *,
-td + * {
-  border-inline-start: 1px solid light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
+th,
+td {
+  padding-block: 0.3em;
+  padding-inline: 0 0.75em;
 }
-tbody tr {
-  border-block-start: 1px solid light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2));
+:is(th, td):last-child {
+  padding-inline-end: 0;
 }
-
-
-.contextConfigs tbody th,
-.tabDragBehaviorConfigs tbody th {
+th {
   font-weight: normal;
-}
-
-.contextConfigs tbody th,
-.tabDragBehaviorConfigs thead th,
-.tabDragBehaviorConfigs tbody th {
   text-align: start;
 }
+thead th {
+  color: var(--note-color);
+  font-size: 0.9em;
+  vertical-align: bottom;
+}
+tbody tr {
+  border-block-start: 1px solid var(--rule-color);
+}
 
-.contextConfigs td,
-.tabDragBehaviorConfigs td {
+table.form {
+  table-layout: fixed;
+}
+table.form :is(th, td):first-child {
+  width: 25%;
+}
+table.positions th:nth-child(2) {
+  width: 43%;
+}
+table.groups th:first-child {
+  width: 35%;
+}
+table.form td > select {
+  width: 100%;
+}
+
+.contextConfigs table :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(5), :nth-child(6)) {
+  text-align: center;
+  width: 4.5em;
+}
+#externalAddonPermissionsGroup :is(th, td):nth-child(2) {
   text-align: center;
 }
+table:has(> tbody:empty) {
+  display: none;
+}
 
-.contextConfigs table input[type="checkbox"],
-.tabDragBehaviorConfigs table input[type="radio"] {
-  margin-inline: 1.5em;
+/* Each cell for a parent tab has one <select> or text per mode. */
+#parentTabOperationBehaviorModeGroup:has([name="parentTabOperationBehaviorMode"][value="0"]:checked) :is(.consistent, .custom):not(.parallel),
+#parentTabOperationBehaviorModeGroup:has([name="parentTabOperationBehaviorMode"][value="1"]:checked) :is(.parallel, .custom):not(.consistent),
+#parentTabOperationBehaviorModeGroup:has([name="parentTabOperationBehaviorMode"][value="-1"]:checked) :is(.parallel, .consistent):not(.custom) {
+  display: none;
 }
 
 
-#externalAddonPermissionsGroup td:nth-child(2) {
-  text-align: center;
+/* devices */
+
+#syncDeviceInfoIcon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
 }
-#externalAddonPermissionsGroup td:nth-child(2) input[type="checkbox"] {
-  margin-inline: 3em;
+#syncDeviceInfoIcon label {
+  border: 1px solid var(--rule-color);
+  border-radius: var(--control-radius);
+  padding: 0.5em;
+}
+#syncDeviceInfoIcon label:has(:checked) {
+  border-color: var(--accent-color);
+  box-shadow: inset 0 0 0 1px var(--accent-color);
+}
+#syncDeviceInfoIcon label:has(:focus-visible) {
+  outline: 2px solid var(--focus-outline-color, highlight);
+  outline-offset: 2px;
+}
+#syncDeviceInfoIcon input {
+  opacity: 0;
+  position: absolute;
+}
+.device-icon {
+  background: currentColor;
+  display: inline-block;
+  height: 16px;
+  mask: var(--icon) center / contain no-repeat;
+  vertical-align: middle;
+  width: 16px;
+}
+#otherDevices .device-icon {
+  margin-inline-end: 0.5em;
+}
+#otherDevices button {
+  margin-inline-start: 1em;
+}
+#otherDevicesGroup:has(> #otherDevices:empty) {
+  display: none;
 }
 
+
+/* sections */
+
+fieldset.collapsible > legend,
+body > section > h1 {
+  cursor: pointer;
+}
+
+fieldset.collapsible > legend::before,
+body > section > h1::before {
+  color: var(--note-color);
+  content: "▼";
+  display: inline-block;
+  font-size: 0.6em;
+  margin-inline-end: 0.75em;
+  transition: transform 0.2s ease;
+  vertical-align: 0.15em;
+}
+
+fieldset.collapsible.collapsed > legend::before,
+body > section.collapsed > h1::before {
+  transform: rotate(-90deg);
+}
+
+:root.rtl fieldset.collapsible.collapsed > legend::before,
+:root.rtl body > section.collapsed > h1::before {
+  transform: rotate(90deg);
+}
 
 fieldset.collapsible.collapsed > *:not(legend):not(div) /* "div" is for the container of "import" and "export" buttons */ {
   display: none;
 }
 
-fieldset.collapsible > legend::before,
-body > section > h1:first-child::before {
-  content: "▼";
-  display: inline-block;
-  font-size: 65%;
-  margin-inline-end: 0.5em;
-  position: relative;
-  transition: transform 0.2s ease;
-}
-
-fieldset.collapsible.collapsed > legend::before,
-body > section.collapsed > h1:first-child::before {
-  transform: rotate(-90deg);
-}
-
-:root.rtl fieldset.collapsible.collapsed > legend::before,
-:root.rtl body > section.collapsed > h1:first-child::before {
-  transform: rotate(90deg);
-}
-
-
-:root.successor-tab-support .without-successor-tab-support,
-:root:not(.successor-tab-support) .with-successor-tab-support {
-  display: none;
-}
-
-
 body > section {
-  margin-block-start: 1em;
+  border-block-start: 1px solid var(--rule-color);
   overflow: hidden;
+  scroll-margin-block-start: 1em;
   transition: max-height 0.2s ease-out;
 }
 body > section:not(.collapsed) {
   max-height: none !important;
+  padding-block-end: 0.5em;
 }
 
-body > section > h1:first-child {
-  margin-block-start: 0;
-  cursor: pointer;
+body > section > h1 {
+  font-size: 1.4em;
+  font-weight: 600;
+  margin: 0;
+  padding-block: 0.6em;
 }
 
-body > section > h1:first-child ~ * {
-  opacity: 1;
+body > section > h1 ~ * {
   transition: opacity 0.2s ease-out;
 }
-body > section.collapsed > h1:first-child ~ * {
+body > section.collapsed > h1 ~ * {
   opacity: 0;
+  visibility: hidden;
 }
 
-
-#defaultBookmarkParentChooser {
-  max-width: 100%;
-}
-
-:target {
-  box-shadow: 0 0 0.5em highlight;
-  margin-block: 0.5em;
-}
-
-
-:root:not(.show-expert-options) .expert:not(option.expert[selected]) {
-  display: none;
-}
-
-.expert:not(option) {
-  background: var(--in-content-box-info-background);
-  box-shadow: 0 0 0.5em var(--in-content-box-info-background),
-              0 0 0.5em var(--in-content-box-info-background),
-              0 0 0.5em var(--in-content-box-info-background);
-}
-
-
-#link-optionsPage-top {
-  float: inline-end;
-  padding-inline-end: 1em;
-}
-
-body.independent #link-optionsPage-top {
-  display: none;
+:target:not(section) {
+  outline: 2px solid highlight;
+  outline-offset: 4px;
 }
 
 
@@ -390,4 +550,25 @@ input[type="checkbox"].missing-permission {
 input[type="checkbox"].missing-permission,
 input[type="checkbox"].missing-permission ~ * {
   cursor: help;
+}
+
+
+/* wide window */
+
+/* opened in a tab: about:addons is never this wide */
+@media (min-width: 50em) {
+  :root,
+  body {
+    background: var(--bg-color);
+  }
+  body {
+    margin-inline: auto;
+    max-width: 46em;
+    padding-block: 1.5em 50vh;
+    padding-inline: 1.5em;
+  }
+
+  #link-optionsPage-top {
+    display: none;
+  }
 }

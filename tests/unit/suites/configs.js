@@ -28,7 +28,7 @@ const inputs = Array.from(
 export function testInputsInOptions() {
   assert.ok(inputs.length > 100);
   assert.deepStrictEqual(inputs.filter(input => {
-    const key = input['data-config-key'] || (input.type == 'radio' ? input.name : input.id);
+    const key = input['data-config-key'] || input['data-drag-behavior-key'] || (input.type == 'radio' ? input.name : input.id);
     return !isAvailable(key) && !isSpecialInput(input);
   }), []);
   assert.deepStrictEqual(inputs.filter(input => 'data-related-config-key' in input && !isAvailable(input['data-related-config-key'])), []);
@@ -38,7 +38,7 @@ export function testInputsInOptions() {
 export function testRadioButtonsInOptionsAreGrouped() {
   const radios = inputs.filter(input => input.type == 'radio');
   const groups = Array.from(new Set(radios.map(radio => radio.name)), name => radios.filter(radio => radio.name == name));
-  assert.ok(groups.length > 10);
+  assert.ok(groups.length > 5);
   assert.deepStrictEqual(groups.filter(group => group.length == 1 || new Set(group.map(radio => radio['data-config-key'])).size > 1), []);
 }
 

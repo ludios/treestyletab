@@ -161,13 +161,16 @@ let configsInitialized = false;
 const DEFAULT_CONFIGS = {
   optionsExpandedSections: [
     'section-appearance',
-    'section-addons',
-    'section-advanced',
-    'section-drag',
     'section-treeBehavior',
     'section-newTab',
-    'section-newTabWithOwner',
+    'section-closing',
+    'section-groups',
+    'section-drag',
     'section-contextMenu',
+    'section-bookmarks',
+    'section-devices',
+    'section-addons',
+    'section-advanced',
   ],
   optionsExpandedGroups: [],
 

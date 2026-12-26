@@ -693,8 +693,11 @@
     "hash": "f9e353339b4cf89bb31d4d79a6a660b8"
   },
   "config_maxTreeLevel_after": {
-    "message": "niveau(x) (*Une valeur négative signifie « infini »)",
+    "message": "niveau(x)",
     "hash": "115e5096e63f0299e2f87713d16b9412"
+  },
+  "config_maxTreeLevel_description": {
+    "message": "Une valeur négative signifie « infini »."
   },
   "config_faviconizePinnedTabs_label": {
     "message": "Afficher les onglets épinglés uniquement par leur icône",
@@ -705,8 +708,11 @@
     "hash": "de15aba5a2a5c843e5263fb0e0737d4f"
   },
   "config_maxFaviconizedPinnedTabsInOneRow_label_after": {
-    "message": " onglets ou moins pour chaque rangée (*0 ou moins signifie calcul automatique)",
+    "message": " onglets ou moins pour chaque rangée",
     "hash": "d92393eead006c2cee0f66b690df8be0"
+  },
+  "config_maxFaviconizedPinnedTabsInOneRow_description": {
+    "message": "0 ou moins signifie calcul automatique."
   },
   "config_animation_label": {
     "message": "Activer les animations",
@@ -1009,25 +1015,30 @@
     "message": "Ne pas modifier le focus (respecter la décision de Firefox ou d'autres extensions d'onglets)",
     "hash": "38e3dde35d40e6fa606ae5142cf724d6"
   },
-  "config_successorTabControlLevel_legacyDescription": {
-    "message": "*Le comportement natif de Firefox pour \"browser.tabs.selectOwnerOnClose\"=\"true\" s'active avant cette config.",
-    "hash": "a58ae4efccf268321d400001bdb29baa"
-  },
   "config_simulateSelectOwnerOnClose_label": {
-    "message": "Rendre le focus à l'onglet qui l'a ouvert si possible, quand l'onglet courant est fermé (*simule le comportement natif de Firefox pour \"browser.tabs.selectOwnerOnClose\"=\"true\", avant la config ci-dessus)",
+    "message": "Rendre le focus à l'onglet qui l'a ouvert si possible, quand l'onglet courant est fermé",
     "hash": "253f14a9817d5f509e2c5b3c0cb01570"
+  },
+  "config_simulateSelectOwnerOnClose_description": {
+    "message": "Simule le comportement natif de Firefox pour \"browser.tabs.selectOwnerOnClose\"=\"true\", avant la config ci-dessus."
   },
   "config_fixupTreeOnTabVisibilityChanged_caption": {
     "message": "Quand la visiblité des onglets est changée par d'autres extensions",
     "hash": "85d995b52d2878d655457bdc0b86ab27"
   },
   "config_fixupTreeOnTabVisibilityChanged_fix": {
-    "message": "Corriger l'arbre avec les onglets visibles automatiquement (*Recommendé si vous utilisez une autre extension pour changer de groupe d'onglets)",
+    "message": "Corriger l'arbre avec les onglets visibles automatiquement",
     "hash": "a96a75f86e5c45870efe35b9ad0947f1"
   },
+  "config_fixupTreeOnTabVisibilityChanged_fix_description": {
+    "message": "Recommendé si vous utilisez une autre extension pour changer de groupe d'onglets."
+  },
   "config_fixupTreeOnTabVisibilityChanged_keep": {
-    "message": "Garder l'arbre en incluant les onglets masqués (*Recommendé si vous utilisez une autre extension qui change temporairement la visibilité des onglets)",
+    "message": "Garder l'arbre en incluant les onglets masqués",
     "hash": "3e0aaa42f20727fc10a01ac1d3a40cdb"
+  },
+  "config_fixupTreeOnTabVisibilityChanged_keep_description": {
+    "message": "Recommendé si vous utilisez une autre extension qui change temporairement la visibilité des onglets."
   },
   "config_autoCollapseExpandSubtreeOnAttach_label": {
     "message": "Quand un nouvel arbre est créé, replier les autres automatiquement",
@@ -1169,44 +1180,16 @@
     "message": "Maj-glisser",
     "hash": "bbe432a46b307bcc31ee7a4f0f667c46"
   },
-  "config_tabDragBehavior_label_behaviorInsideSidebar": {
-    "message": "Comportement en cas de glisser-déposer dans la barre latérale",
-    "hash": "e7b737eb36b423b8cd85992d8c42d633"
-  },
   "config_tabDragBehavior_label_behaviorOutsideSidebar": {
     "message": "Comportement en cas de glisser-déposer à l'extérieur de la barre latérale",
     "hash": "8f00f07b0cc499ff8f7d843fb304e76c"
-  },
-  "config_tabDragBehavior_moveEntireTreeAlways": {
-    "message": "Move Entire Tree",
-    "hash": "141f203ee79ba26642c581d36d43225b"
-  },
-  "config_tabDragBehavior_detachEntireTreeAlways": {
-    "message": "Détacher l'arbre de la fenêtre (mais impossible de créer de marque-pages)",
-    "hash": "d41b3ed16f2ac3eb1f0aeffe5f88c501"
-  },
-  "config_tabDragBehavior_bookmarkEntireTreeAlways": {
-    "message": "Créer des liens et marque-pages pour l'arbre entier (mais impossible de le détacher de la fenêtre)",
-    "hash": "b1736401e6c93c261cd75b60d7a39390"
-  },
-  "config_tabDragBehavior_moveSoloTabIfExpanded": {
-    "message": "Move Solo Tab",
-    "hash": "ce3b03ce246263d33667c3b83ab05bb3"
-  },
-  "config_tabDragBehavior_detachSoloTabIfExpanded": {
-    "message": "Détacher un onglet seul de la fenêtre (mais impossible de créer un marque-page)",
-    "hash": "c9a98825924d8f6344559d06eb02f07f"
-  },
-  "config_tabDragBehavior_bookmarkSoloTabIfExpanded": {
-    "message": "Créer un lien ou un marque-page pour un onglet seul (mais impossible de le détacher de la fenêtre)",
-    "hash": "7943c30f27158810613d9c33709d93ef"
   },
   "config_tabDragBehavior_doNothing": {
     "message": "Ne rien faire",
     "hash": "a0a28b9a09a44d3e69599b6500e47a0e"
   },
   "config_tabDragBehavior_noteForDragstartOutsideSidebar": {
-    "message": "Lorsqu'un onglet parent est déplacé depuis la barre d'onglets native de Firefox, il se comportera comme indiqué dans la section \"Comportement de l'arbre\" => \"Quand un onglet parent est fermé ou déplacé en tant qu'onglet seul\".",
+    "message": "Lorsqu'un onglet parent est déplacé depuis la barre d'onglets native de Firefox, il se comportera comme indiqué dans la section \"Quand un onglet parent est fermé ou déplacé en tant qu'onglet seul\".",
     "hash": "8414be6295a5492bcd4b171daf67c72a"
   },
   "config_showTabDragBehaviorNotification_label": {
@@ -1234,8 +1217,11 @@
     "hash": "3e4c94412820831fbea1494aa4d5ecf4"
   },
   "config_requestPermissions_allUrls_ctrlTabTracking": {
-    "message": "Ne pas déplier l'arbre et ignorer les descendants repliés, lorsque vous changez d'onglet courant via des raccourcis claviers. (*Vous devez autoriser l'exécution de scripts sur les pages web.)",
+    "message": "Ne pas déplier l'arbre et ignorer les descendants repliés, lorsque vous changez d'onglet courant via des raccourcis claviers",
     "hash": "0b56b4253e7d159f95331e7b7fe84597"
+  },
+  "config_requestPermissions_allUrls_ctrlTabTracking_description": {
+    "message": "Vous devez autoriser l'exécution de scripts sur les pages web."
   },
   "config_shortcuts_resetAll": {
     "message": "Réinitialiser tous les raccourcis",
@@ -1248,10 +1234,6 @@
   "config_bookmarkTreeFolderName_before": {
     "message": "Nom du dossier pour « Ajouter cet arbre aux marque-pages » :",
     "hash": "46d9ae37bed79016f68a06e41d246291"
-  },
-  "config_bookmarkTreeFolderName_after": {
-    "message": "\u200b",
-    "hash": "aa7906338dbdd2af4993295aa9112e97"
   },
   "config_bookmarkTreeFolderName_description": {
     "message": "Paramètres disponibles : %TITLE% (titre du premier onglet), %URL% (URL of the first tab), %YEAR% (année, quatre chiffres), %MONTH% (mois, deux chiffres), %DATE% (date, deux chiffres)",
@@ -1416,8 +1398,11 @@
     "hash": "8cc1ca6bb2cf6b3a60055ce8eff432fd"
   },
   "config_simulateSVGContextFill_label": {
-    "message": "Activer le contournement pour le bug 1388193 et le bug 1421329 pour simuler des icônes SVG (*Ceci peut augmenter l'utilisation du processeur. Pour désactiver cette option, vous devez activer \"svg.context-properties.content.enabled\" via \"about:config\", jusqu'à que ces bugs soient corrigés.)",
+    "message": "Activer le contournement pour le bug 1388193 et le bug 1421329 pour simuler des icônes SVG",
     "hash": "e065910fa445595488431d7a8f16acab"
+  },
+  "config_simulateSVGContextFill_description": {
+    "message": "Ceci peut augmenter l'utilisation du processeur. Pour désactiver cette option, vous devez activer \"svg.context-properties.content.enabled\" via \"about:config\", jusqu'à que ces bugs soient corrigés."
   },
   "config_useCachedTree_label": {
     "message": "Optimiser la restauration des arbres avec un cache",

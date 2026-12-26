@@ -706,7 +706,7 @@ async function onContextMenu(event) {
           notify({
             title:   browser.i18n.getMessage('bookmarkContext_notification_notPermitted_title'),
             message: browser.i18n.getMessage(`bookmarkContext_notification_notPermitted_message${isLinux() ? '_linux' : ''}`),
-            url:     `moz-extension://${window.location.host}/options/options.html#bookmarksPermissionGranted_context`
+            url:     `moz-extension://${window.location.host}/options/options.html#bookmarksPermissionSection`
           });
         else
           console.error(error);
