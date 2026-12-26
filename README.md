@@ -3,15 +3,17 @@ A personal fork of [Tree Style Tab](https://github.com/piroor/treestyletab), for
 Performance improvements:
 
 - Saving the tree structure, which TST does after every tab opened, closed or moved, blocks it for 3 ms instead of 27 with 4000 tabs.
-- Smooth scrolling no longer goes through all tabs again on every frame, which took 2 to 3 ms per frame with 4000 tabs.
+- Smooth scrolling no longer goes through all tabs again on every frame, which took 2 to 3 ms per frame with 4000 tabs. Finding where to scroll to also does so less often.
 - The cache that restores trees quickly at startup no longer includes favicons, which nothing read: 0.6 MB instead of 37 MB with 7000 tabs that have 5 KB favicons. TST also writes it after every tab opened, closed or moved.
 - Opening and closing tabs no longer makes Firefox remove session data that only TST 3.5.22 and older saved. It is removed once instead.
 
 Options page:
 
 - Related options are next to each other, tables of drop-down lists replace most of the radio buttons, and small trees show what the choices do.
-- The English texts are rewritten to say in plain words what each option does. Notes are below the options instead of in their labels.
+- The English texts are rewritten to say in plain words what each option does. Notes are below the options instead of in their labels. Some errors in other languages are corrected too.
 - It has a search field, and a list of sections.
+- "Show all options" ("Unlock Expert Options" in upstream's TST) is needed for only about half as many options.
+- The text is at least as large as that of about:addons around it.
 - The context menu of the toolbar button has the same sections in the same order, except "Sending tabs to other devices".
 - Two options that do nothing are removed.
 
@@ -29,6 +31,7 @@ Bug fixes:
 - "Send this Tree to Device" also works in the submenu if a single device is chosen, and "Send to All Devices" no longer sends the tree twice from the menu itself.
 - Pinned tabs shown as icons no longer change when one of their limits is set, e.g. to 0 icons per row.
 - `%MILLISECONDS%` in the names of bookmark folders is no longer the seconds.
+- The menu of the toolbar button has the items for "Play this Tree" and "Play Descendants" if these commands are enabled, and "Container" for "Any other new tab" is no longer always disabled.
 
 For development:
 
