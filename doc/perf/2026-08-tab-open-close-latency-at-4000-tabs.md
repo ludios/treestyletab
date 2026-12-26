@@ -42,6 +42,22 @@ Opening a tab is mostly the round trip of `tabs.create()` in both.
 settleMs ends where the first 200ms of quiet begin, so it can leave out
 work that starts later, such as writing the tree cache.
 
+Note added 2026-12-26: the same comparison with upstream's 4.5.3
+(`68c05f8f01f3`) and this fork rebased onto it (`267cf011d09d`), two runs
+each:
+
+| settleMs | upstream | fork |
+|---|---|---|
+| create at end, inactive | 97, 100 | 91, 104 |
+| create at end, active | 308, 109 | 121, 152 |
+| create child of active | 311, 290 | 112, 126 |
+| remove active | 271, 254 | 124, 127 |
+| remove inactive | 176, 173 | 12, 22 |
+
+The fork before the rebase (`88b331629cca`) seemed up to 40ms faster in
+these runs, but that was noise: with both measured at the same time, in
+four rounds, no median differed by more than 1ms on average.
+
 Single costs, upstream -> fork, in local builds of Firefox 164:
 
 - saving the tree structure of 4000 tabs: 22-29ms -> 3-4ms
