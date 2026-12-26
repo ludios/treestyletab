@@ -46,7 +46,6 @@ const localKeys = DEVICE_SPECIFIC_CONFIG_KEYS.concat(mapAndFilter(`
   debug
   enableLinuxBehaviors
   enableMacOSBehaviors
-  enableWindowsBehaviors
   faviconizedTabScale
   forceOpenDialogInTab
   grantedExternalAddonPermissions
@@ -463,7 +462,6 @@ const DEFAULT_CONFIGS = {
   defaultBookmarkParentId:                                'toolbar_____', // 'unfiled_____' for Firefox 83 and olders,
   defaultSearchEngine:                                    'https://www.google.com/search?q=%s',
   acceleratedTabOperations:                               true,
-  acceleratedTabCreation:                                 false,
   enableWorkaroundForBug1548949:                          true,
   enableWorkaroundForBug1763420_reloadMaskImage:          true, // workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=1763420
   applyBrowserThemeColors:                                true, // see https://bugzilla.mozilla.org/show_bug.cgi?id=1542044
@@ -642,7 +640,6 @@ const DEFAULT_CONFIGS = {
   loggingConnectionMessages: false,
   enableLinuxBehaviors:      false,
   enableMacOSBehaviors:      false,
-  enableWindowsBehaviors:    false,
   forceOpenDialogInTab:      false,
 
 
@@ -1364,9 +1361,3 @@ export function isLinux() {
 export function isMacOS() {
   return configs.enableMacOSBehaviors || /^Mac/i.test(navigator.platform);
 }
-
-/*
-export function isWindows() {
-  return configs.enableWindowsBehaviors || /^Win/i.test(navigator.platform);
-}
-*/

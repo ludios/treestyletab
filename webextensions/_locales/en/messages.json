@@ -948,7 +948,6 @@
 
   "config_enableLinuxBehaviors_label": { "message": "Activate Linux specific behaviors" },
   "config_enableMacOSBehaviors_label": { "message": "Activate macOS specific behaviors" },
-  "config_enableWindowsBehaviors_label": { "message": "Activate Windows specific behaviors" },
   "config_debug_label": { "message": "Debug mode" },
   "config_log_caption":               { "message": "Detailed logging" },
   "config_logTimestamp_label": { "message": "Log with timestamp" },
@@ -965,7 +964,6 @@
   "config_useCachedTree_description": { "message": "*Please try unchecking and re-checking this to refresh the cache, when the behavior around tree is unstable." },
   "config_persistCachedTree_label": { "message": "Persist tree cache" },
   "config_persistCachedTree_description": { "message": "*Initialization process at the browser startup may be optimized, but it will bloat the size of browser's session file and increase disk I/O." },
-  "config_acceleratedTabCreation_label": { "message": "Accelerate operations around newly opened tabs (*NOTE: You'll see unstable behavior around tabs.)" },
   "config_maximumAcceptableDelayForTabDuplication_before": { "message": "Abort tab duplication when it takes" },
   "config_maximumAcceptableDelayForTabDuplication_after": { "message": "milliseconds or more." },
   "config_delayForDuplicatedTabDetection_label_before": { "message": "Delay to detect duplicated tabs:" },

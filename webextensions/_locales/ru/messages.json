@@ -872,7 +872,6 @@
 
   "config_enableLinuxBehaviors_label": { "message": "Активация специфического поведения Linux" },
   "config_enableMacOSBehaviors_label": { "message": "Активация специфического поведения macOS" },
-  "config_enableWindowsBehaviors_label": { "message": "Активация специфического поведения Windows" },
   "config_debug_label": { "message": "Режим отладки" },
   "config_log_caption":               { "message": "Детальное логирование" },
   "config_logTimestamp_label": { "message": "Логировать с отметками времени" },
@@ -889,7 +888,6 @@
   "config_useCachedTree_description": { "message": "* Попробуйте снять флажок и установить повторно, чтобы обновить кэш, если дерево ведет себя нестабильно." },
   "config_persistCachedTree_label": { "message": "Запоминать кэш дерева" },
   "config_persistCachedTree_description": { "message": "*Процесс загрузки на старте браузера может ускорится, но из-за этого раздуется размер файла браузерной сессии и повысится I/O нагрузка на диск." },
-  "config_acceleratedTabCreation_label": { "message": "Ускорение операций с повторно открытыми вкладками (*ПРИМЕЧАНИЕ: Возможна нестабильная работа вкладок.)" },
   "config_maximumAcceptableDelayForTabDuplication_before": { "message": "Отменить дублирование вкладок, если оно длится" },
   "config_maximumAcceptableDelayForTabDuplication_after": { "message": "миллисекунд или больше." },
   "config_delayForDuplicatedTabDetection_label_before": { "message": "Задержка обнаружения дублей вкладок:" },

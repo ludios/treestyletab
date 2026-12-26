@@ -1427,10 +1427,6 @@
     "message": "*Veuillez essayer de décocher et re-cocher ceci pour rafraichir le cache, quand le comportement relatif aux arbres est instable.",
     "hash": "9d15b5ec84fbfefc2361dfc9b6d07faf"
   },
-  "config_acceleratedTabCreation_label": {
-    "message": "Accélérer les opérations autour des onglets nouvellement ouverts (*NOTE : Vous observerez des comportements instables relatifs aux onglets.)",
-    "hash": "7ff05a0f0be2c1b3a45ff150d49c4b29"
-  },
   "config_maximumAcceptableDelayForTabDuplication_before": {
     "message": "Annuler la duplication d'un onglet si elle prend",
     "hash": "55dacfa185bc95de8863bf133d726af3"

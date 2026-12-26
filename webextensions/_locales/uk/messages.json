@@ -1266,10 +1266,6 @@
     "message": "*Будь ласка, спробуйте зняти прапорець і повторно встановити, щоб оновити кеш, якщо поведінка дерева стане нестабільною.",
     "hash": "9d15b5ec84fbfefc2361dfc9b6d07faf"
   },
-  "config_acceleratedTabCreation_label": {
-    "message": "Прискорення операцій із повторно відкритими вкладками (*ПРИМІТКА: Можливо ви побачите нестабільну роботу вкладок.)",
-    "hash": "7ff05a0f0be2c1b3a45ff150d49c4b29"
-  },
   "config_maximumAcceptableDelayForTabDuplication_before": {
     "message": "Скасувати дублювання вкладок, коли це триває ",
     "hash": "55dacfa185bc95de8863bf133d726af3"

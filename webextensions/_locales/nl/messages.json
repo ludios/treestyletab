@@ -2633,10 +2633,6 @@
     "message": "macOS-gedrag inschakelen",
     "hash": "bc90fe450290a1baae6e8dd5e89f9e12"
   },
-  "config_enableWindowsBehaviors_label": {
-    "message": "Windows-gedrag inschakelen",
-    "hash": "927e071890fdec5cfcfd3975b07ce678"
-  },
   "config_debug_label": {
     "message": "Foutopsporingsmodus",
     "hash": "09b9b4dc690b71222315f1191f9a1d1b"
@@ -2700,10 +2696,6 @@
   "config_persistCachedTree_description": {
     "message": "*Let op: het initialisatieproces kan hierdoor worden geoptimaliseerd, maar het sessiebestand en wegschrijven naar de schijf worden hierdoor meer belast.",
     "hash": "da35d176b6c2be7743a3f0b124209f18"
-  },
-  "config_acceleratedTabCreation_label": {
-    "message": "Acties rond nieuwe tabbladen versnellen (*LET OP: dit kan leiden tot instabiliteit.)",
-    "hash": "7ff05a0f0be2c1b3a45ff150d49c4b29"
   },
   "config_maximumAcceptableDelayForTabDuplication_before": {
     "message": "Tabbladen klonen afbreken indien de taak",

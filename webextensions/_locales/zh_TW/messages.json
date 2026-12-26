@@ -768,7 +768,6 @@
   
     "config_enableLinuxBehaviors_label": { "message": "Activate Linux specific behaviors" },
     "config_enableMacOSBehaviors_label": { "message": "Activate macOS specific behaviors" },
-    "config_enableWindowsBehaviors_label": { "message": "Activate Windows specific behaviors" },
     "config_debug_label": { "message": "除錯模式" },
     "config_log_caption":               { "message": "詳細記錄" },
     "config_logTimestamp_label": { "message": "記錄時間戳記" },
@@ -783,7 +782,6 @@
     "config_staticARIALabel_description": { "message": "*Please try checking this if your speech recognition system misses tab elements after some tab operations." },
     "config_useCachedTree_label": { "message": "以快取加速樹狀結構初始化" },
     "config_useCachedTree_description": { "message": "※快取不一致導致操作不穩定時，取消再重勾此選項刷新快取應可改善。" },
-    "config_acceleratedTabCreation_label": { "message": "加速開新分頁處理（※操作會不穩定）" },
     "config_maximumAcceptableDelayForTabDuplication_before": { "message": "中斷未於" },
     "config_maximumAcceptableDelayForTabDuplication_after": { "message": "亳秒完成的分頁複製。" },
     "config_delayForDuplicatedTabDetection_label_before": { "message": "Delay to detect duplicated tabs:" },

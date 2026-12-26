@@ -932,7 +932,6 @@
 
   "config_enableLinuxBehaviors_label": { "message": "Aktivovať správanie špecifické pre Linux" },
   "config_enableMacOSBehaviors_label": { "message": "Aktivovať správanie špecifické pre macOS" },
-  "config_enableWindowsBehaviors_label": { "message": "Aktivovať správanie špecifické pre Windows" },
   "config_debug_label": { "message": "Ladiaci režim" },
   "config_log_caption":               { "message": "Podrobné zaznamenávanie" },
   "config_logTimestamp_label": { "message": "Zaznamenávať s časovou pečiatkou" },
@@ -949,7 +948,6 @@
   "config_useCachedTree_description": { "message": "*Skúste zrušiť a znova začiarknuť túto možnosť na obnovenie vyrovnávacej pamäte, ak je správanie okolo stromu nestabilné." },
   "config_persistCachedTree_label": { "message": "Zachovať vyrovnávaciu pamäť stromu" },
   "config_persistCachedTree_description": { "message": "*Proces inicializácie pri spustení prehliadača môže byť optimalizovaný, ale zväčší veľkosť súboru relácie prehliadača a zvýši I/O disku." },
-  "config_acceleratedTabCreation_label": { "message": "Zrýchliť operácie okolo novo otvorených kariet (*POZNÁMKA: Uvidíte nestabilné správanie okolo kariet.)" },
   "config_maximumAcceptableDelayForTabDuplication_before": { "message": "Zrušiť duplikovanie karty, keď trvá" },
   "config_maximumAcceptableDelayForTabDuplication_after": { "message": "milisekúnd alebo viac." },
   "config_delayForDuplicatedTabDetection_label_before": { "message": "Oneskorenie na rozpoznanie duplikovaných kariet:" },

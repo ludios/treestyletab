@@ -873,7 +873,6 @@
 
   "config_enableLinuxBehaviors_label": { "message": "Linux-spezifisches Verhalten aktivieren" },
   "config_enableMacOSBehaviors_label": { "message": "macOS-spezifisches Verhalten aktivieren" },
-  "config_enableWindowsBehaviors_label": { "message": "Windows-spezifisches Verhalten aktivieren" },
   "config_debug_label": { "message": "Testmodus" },
   "config_log_caption":               { "message": "Detaillierte Logs" },
   "config_logTimestamp_label": { "message": "Mit Zeitstempel loggen" },
@@ -890,7 +889,6 @@
   "config_useCachedTree_description": { "message": "*Sollte es zu instabilem Verhalten der Baumstruktur kommen, kann es helfen, diese Einstellung zu deaktivieren und wieder zu aktivieren, um den Cache zu erneuern." },
   "config_persistCachedTree_label": { "message": "Baumcache abspeichern" },
   "config_persistCachedTree_description": { "message": "*Der Ladevorgang beim Start des Browsers kann optimiert werden, aber die Größe der Browsersitzung wird erhöht, und die Festplatte mehr beansprucht." },
-  "config_acceleratedTabCreation_label": { "message": "Operationen zu neu geöffneten Tabs beschleunigen (*HINWEIS: Du wirst unstabilies Verhalten rund um Tabs feststellen.)" },
   "config_maximumAcceptableDelayForTabDuplication_before": { "message": "Das Duplizieren von Tabs abbrechen, wenn es länger als" },
   "config_maximumAcceptableDelayForTabDuplication_after": { "message": "Millisekunden andauert." },
   "config_delayForDuplicatedTabDetection_label_before": { "message": "Verzögerung um duplizierte Tabs zu erkennen:" },

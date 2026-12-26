@@ -2381,12 +2381,6 @@ const mItems = [
         expert: true,
       },
       {
-        title:  indent() + browser.i18n.getMessage('config_enableWindowsBehaviors_label'),
-        key:    'enableWindowsBehaviors',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
         title:  indent() + browser.i18n.getMessage('config_loggingQueries_label'),
         key:    'loggingQueries',
         type:   'checkbox',

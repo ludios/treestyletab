@@ -2193,10 +2193,6 @@
         "message": "macOS 전용 동작 활성",
         "hash": "bc90fe450290a1baae6e8dd5e89f9e12"
     },
-    "config_enableWindowsBehaviors_label": {
-        "message": "Windows 전용 동작 활성",
-        "hash": "927e071890fdec5cfcfd3975b07ce678"
-    },
     "config_debug_label": {
         "message": "디버깅 모드",
         "hash": "09b9b4dc690b71222315f1191f9a1d1b"
@@ -2244,10 +2240,6 @@
     "config_useCachedTree_description": {
         "message": "※캐시의 부정합으로 동작이 불안정해져 있는 경우 이 체크를 OFF로 한 후 다시 ON으로 하면 캐시를 새로고쳐 상황이 개선될 수 있습니다.",
         "hash": "9d15b5ec84fbfefc2361dfc9b6d07faf"
-    },
-    "config_acceleratedTabCreation_label": {
-        "message": "새 탭이 열렸을 때 처리를 고속화 (※동작이 불안정해짐)",
-        "hash": "7ff05a0f0be2c1b3a45ff150d49c4b29"
     },
     "config_maximumAcceptableDelayForTabDuplication_before": {
         "message": "\u200b",

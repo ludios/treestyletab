@@ -2081,9 +2081,6 @@
   "config_enableMacOSBehaviors_label": {
     "message": "开启 MacOS 专属行为"
   },
-  "config_enableWindowsBehaviors_label": {
-    "message": "开启 Windows 专属行为"
-  },
   "config_debug_label": {
     "message": "调试模式"
   },
@@ -2131,9 +2128,6 @@
   },
   "config_persistCachedTree_description": {
     "message": "* 可能会优化浏览器启动时的初始化过程，但也会让浏览器会话文件的空间占用变大，还会增加磁盘 I/O 。"
-  },
-  "config_acceleratedTabCreation_label": {
-    "message": "加快有关于新打开标签页的操作（ * 请注意，您将会看到标签页的不稳定行为。）"
   },
   "config_maximumAcceptableDelayForTabDuplication_before": {
     "message": "如果标签页复制操作花费了 "
