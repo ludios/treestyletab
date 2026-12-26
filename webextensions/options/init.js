@@ -182,8 +182,6 @@ function onConfigChanged(key) {
         document.querySelector('#showExpertOptions').checked = true;
       const show = mShowExpertOptionsTemporarily || configs.showExpertOptions;
       document.documentElement.classList.toggle('show-expert-options', show);
-      if (!show && document.querySelector('.shown.expert'))
-        showSection(null);
       search();
       if (mShowExpertOptionsTemporarily && !configs.showExpertOptions)
         mShowExpertOptionsTemporarily = false;
@@ -839,7 +837,6 @@ function initContents() {
   const contents = document.getElementById('contents');
   const addLink = (label, section) => {
     const item = contents.appendChild(document.createElement('li'));
-    item.classList.toggle('expert', !!section?.classList.contains('expert'));
     const link = item.appendChild(document.createElement('a'));
     link.href = `#${section?.id || ''}`;
     link.textContent = label;
