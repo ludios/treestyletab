@@ -610,9 +610,6 @@ async function testDuplicatedTabDetection() {
 configs.$addObserver(onConfigChanged);
 window.addEventListener('DOMContentLoaded', async () => {
   try {
-    document.documentElement.classList.toggle('successor-tab-support', typeof browser.tabs.moveInSuccession == 'function');
-    document.documentElement.classList.toggle('expose-unblock-autoplay-features', configs.exposeUnblockAutoplayFeatures);
-
     initAccesskeys();
     initLogsButton();
     initDuplicatedTabDetection();
@@ -626,6 +623,7 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   await configs.$loaded;
 
+  document.documentElement.classList.toggle('expose-unblock-autoplay-features', configs.exposeUnblockAutoplayFeatures);
   applyStyle();
 
   let focusedItem;
@@ -645,11 +643,12 @@ window.addEventListener('DOMContentLoaded', async () => {
     console.error(error);
   }
 
-  mShowExpertOptionsTemporarily = !!(
-    window.location.hash &&
-    !/^#!?$/.test(window.location.hash) &&
-    document.querySelector(`.expert #${window.location.hash.replace(/^#!?/, '')}, .expert#${window.location.hash.replace(/^#!?/, '')}`)
-  );
+  mShowExpertOptionsTemporarily = !!document.getElementById(window.location.hash.replace(/^#!?/, ''))?.closest('.expert');
+  // Turning them off again doesn't change the config, so nothing else notices it.
+  document.getElementById('showExpertOptions').addEventListener('change', event => {
+    document.documentElement.classList.toggle('show-expert-options', event.target.checked);
+    search();
+  });
 
   try {
     options.buildUIForAllConfigs(document.querySelector('#group-allConfigs'));
