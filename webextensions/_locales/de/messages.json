@@ -605,7 +605,7 @@
 
   "config_groupTab_caption": { "message": "Automatische Gruppierung der Tabs" },
 
-  "config_restoreTreeForTabsFromBookmarks_label": { "message": "Baumstruktur wiederherstellen" },
+  "config_restoreTreeForTabsFromBookmarks_label": { "message": "Baumstruktur von Tabs wiederherstellen, die aus einem Lesezeichen-Ordner geöffnet wurden" },
   "config_requireBookmarksPermission_tooltiptext": { "message": "Diese Funktion benötigt Zugriff auf die Lesezeichen. Hier klicken um die zusätzliche Berechtigung zu gewähren." },
   "config_requestPermissions_bookmarks_autoGroupNewTabs_before": { "message": "(" },
   "config_requestPermissions_bookmarks_autoGroupNewTabs_after": { "message": "Erkennen von zu Tabs gehörenden Lesezeichen erlauben)" },

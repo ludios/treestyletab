@@ -672,7 +672,7 @@
 
   "config_groupTab_caption": { "message": "Automatické zoskupovanie kariet" },
 
-  "config_restoreTreeForTabsFromBookmarks_label": { "message": "Obnoviť štruktúru stromu" },
+  "config_restoreTreeForTabsFromBookmarks_label": { "message": "Obnoviť štruktúru stromu kariet otvorených z priečinka záložiek" },
   "config_requireBookmarksPermission_tooltiptext": { "message": "Táto funkcia vyžaduje oprávnenie na prístup k záložkám. Kliknutím sem požiadate o potrebné oprávnenie." },
   "config_requestPermissions_bookmarks_autoGroupNewTabs_before": { "message": "(" },
   "config_requestPermissions_bookmarks_autoGroupNewTabs_after": { "message": "Umožniť rozpoznávanie záložiek zodpovedajúcich kartám)" },

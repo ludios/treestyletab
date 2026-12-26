@@ -721,7 +721,7 @@
   "config_tabBunchesDetectionTimeout_label_before": { "message": "次の時間内に開かれたタブを、同時に開かれたタブと見なす:" },
   "config_tabBunchesDetectionTimeout_label_after": { "message": "ミリ秒" },
   "config_autoGroupNewTabsFromBookmarks_caption": { "message": "ブックマークフォルダーから開かれたタブをグループ化する" },
-  "config_restoreTreeForTabsFromBookmarks_label": { "message": "ツリー構造を復元する" },
+  "config_restoreTreeForTabsFromBookmarks_label": { "message": "ブックマークフォルダーから開かれたタブのツリー構造を復元する" },
   "config_requireBookmarksPermission_tooltiptext": { "message": "この機能はブックマークへのアクセス権を必要とします。ここをクリックして必要な権限を与えてください。" },
   "config_requestPermissions_bookmarks_autoGroupNewTabs_before": { "message": "(" },
   "config_requestPermissions_bookmarks_autoGroupNewTabs_after": { "message": "タブとブックマークの対応関係の検出を許可する)" },

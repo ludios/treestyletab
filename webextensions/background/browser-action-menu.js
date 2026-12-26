@@ -1520,7 +1520,7 @@ const mItems = [
           {
             dynamicTitle: true,
             get title() {
-              return indent() + browser.i18n.getMessage('config_autoExpandOnLongHoverDelay_before') + delimiter + configs.autoExpandOnLongHoverDelay +     delimiter + browser.i18n.getMessage('config_autoExpandOnLongHoverDelay_after');
+              return indent() + browser.i18n.getMessage('config_autoExpandOnLongHoverDelay_before') + delimiter + configs.autoExpandOnLongHoverDelay + delimiter + browser.i18n.getMessage('config_autoExpandOnLongHoverDelay_after');
             },
             key:    'autoExpandOnLongHover',
             type:   'checkbox',
@@ -1959,6 +1959,11 @@ const MENU_CONTEXT = browser.browserAction ?
   'browser_action' : // Manifest V2
   'action'; // Manifest V3
 
+// A part of a title that a language doesn't need is '\u200b' there.
+function cleanUpTitle(title) {
+  return title?.replace(/\u200b/g, '').replace(/ +/g, ' ').trimEnd().replace(/^:|:$/g, '');
+}
+
 function createItem(id, item, parent) {
   const parentId = parent ? parent.id : null ;
   item.id = id;
@@ -1974,7 +1979,7 @@ function createItem(id, item, parent) {
 
   const params = {
     id,
-    title:    item.title?.replace(/^:|:$/g, ''),
+    title:    cleanUpTitle(item.title),
     type:     item.type || 'normal',
     contexts: [MENU_CONTEXT],
     parentId
@@ -2011,7 +2016,7 @@ if (browser.action/* Manifest V2 */ || browser.browserAction/* Manifest V3 */) {
         const title = item.title;
         if (title != item.lastTitle) {
           item.lastTitle = title;
-          params.title = title;
+          params.title = cleanUpTitle(title);
         }
       }
       if (item.type == 'checkbox' || item.type == 'radio') {

@@ -1493,7 +1493,7 @@
     "message": "标签页自动分组"
   },
   "config_restoreTreeForTabsFromBookmarks_label": {
-    "message": "还原标签树的结构"
+    "message": "还原从书签文件夹打开的标签页的标签树结构"
   },
   "config_requireBookmarksPermission_tooltiptext": {
     "message": "此功能需要一个访问书签项的权限。点击此处以请求所需权限。"

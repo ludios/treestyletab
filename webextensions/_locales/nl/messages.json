@@ -1815,7 +1815,7 @@
     "hash": "cceaa50512a93c462dfe0e6e2361b6d8"
   },
   "config_autoAttachOnAnyOtherTrigger_after": {
-    "message": "u200b",
+    "message": "\u200b",
     "hash": "aa7906338dbdd2af4993295aa9112e97"
   },
   "config_autoAttachOnAnyOtherTrigger_caution": {
@@ -1847,7 +1847,7 @@
     "hash": "998c6484eb3eccfe367c727c71d482ae"
   },
   "config_restoreTreeForTabsFromBookmarks_label": {
-    "message": "Boomstructuur herstellen",
+    "message": "Boomstructuur herstellen van tabbladen geopend uit een bladwijzermap",
     "hash": "ba64f6600d71789f339771f2d0717b08"
   },
   "config_requireBookmarksPermission_tooltiptext": {

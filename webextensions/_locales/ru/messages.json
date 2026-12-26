@@ -625,7 +625,7 @@
 
   "config_groupTab_caption": { "message": "Автогруппировка вкладок" },
 
-  "config_restoreTreeForTabsFromBookmarks_label": { "message": "Восстановить структуру дерева" },
+  "config_restoreTreeForTabsFromBookmarks_label": { "message": "Восстановить структуру дерева вкладок, открытых из папки закладок" },
   "config_requireBookmarksPermission_tooltiptext": { "message": "Эта функция требует права доступа к закладкам. Нажмите здесь, чтобы запросить необходимое разрешение." },
   "config_requestPermissions_bookmarks_autoGroupNewTabs_before": { "message": "(" },
   "config_requestPermissions_bookmarks_autoGroupNewTabs_after": { "message": "Разрешить обнаруживать закладки, соответствующие вкладкам)" },
