@@ -35,6 +35,7 @@ body {
   color: var(--text-color);
   font-size: max(15px, 1em); /* at least as large as in about:addons */
   line-height: 1.4;
+  overflow-wrap: break-word;
   padding-inline: 0.25em;
 }
 
@@ -192,6 +193,7 @@ input:not([type="checkbox"], [type="radio"], [type="file"]) {
   max-width: 100%;
   padding-block: 0.15em;
   padding-inline: 0.4em;
+  text-overflow: ellipsis;
 }
 button:not(.showAllFolders) {
   padding-inline: 0.9em;
@@ -399,6 +401,8 @@ body > section > fieldset:not(h1 ~ * ~ fieldset),
 #userStyleRules-footer-bar {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
+  row-gap: 0.25em;
 }
 
 #userStyleRules-footer-bar button {
@@ -453,7 +457,6 @@ table.groups th:first-child {
   width: 35%;
 }
 table.form td > select {
-  text-overflow: ellipsis;
   width: 100%;
 }
 
@@ -621,6 +624,23 @@ input[type="checkbox"].missing-permission {
 input[type="checkbox"].missing-permission,
 input[type="checkbox"].missing-permission ~ * {
   cursor: help;
+}
+
+
+/* narrow window */
+
+/* Each command has its own line, because two in one row don't fit. */
+@media (max-width: 30em) {
+  :where(.contextConfigs) tr { /* :where(), so that hidden rows stay hidden */
+    display: grid;
+    grid-template-columns: 1fr 4.5em 4.5em;
+  }
+  .contextConfigs thead th:nth-child(n + 4) {
+    display: none;
+  }
+  .contextConfigs table :is(th, td) {
+    padding-inline: 0;
+  }
 }
 
 
