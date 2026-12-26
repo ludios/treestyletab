@@ -1414,10 +1414,6 @@
     "message": "Nieuwe tabbladen vanuit bestaande",
     "hash": "0ef022a38dd12f51847b8e9b049543fe"
   },
-  "config_autoAttachOnOpenedWithOwner_before": {
-    "message": "Als een nieuw tabblad vanuit een bestaand wordt geopend, open het dan als",
-    "hash": "422826cc7e71376b54c584c8e742b70a"
-  },
   "config_autoAttachOnOpenedWithOwner_noControl": {
     "message": "(ongewijzigd)",
     "hash": "5cfecc8eb3eb2ea13fbaa6068cdecd01"
@@ -1506,10 +1502,6 @@
     "message": "Standaardstatus van gegroepeerde tabbladen:",
     "hash": "d20bbe4d61ff937af06cc3f7694d160d"
   },
-  "config_newTab_caption": {
-    "message": "Nieuwe tabbladen niet vanuit bestaande",
-    "hash": "2563b6986b04782d1be17cdf27a5be8a"
-  },
   "config_newTabButton_caption": {
     "message": "Speciale acties toekennen aan knop ‘Nieuw tabblad’",
     "hash": "4f1c2560363df1c940b58015444eb34f"
@@ -1545,10 +1537,6 @@
   "config_newTabAction_caption": {
     "message": "Basisacties van nieuwe blanco tabbladen",
     "hash": "477c2a150aecc3473f267d37fd706f59"
-  },
-  "config_autoAttachOnNewTabCommand_before": {
-    "message": "Nieuw blanco tabblad openen als",
-    "hash": "747c61c39b6f945e432226f6d4ab246d"
   },
   "config_autoAttachOnNewTabCommand_noControl": {
     "message": "(ongewijzigd)",
@@ -1669,17 +1657,9 @@
     "message": "\u200b",
     "hash": "aa7906338dbdd2af4993295aa9112e97"
   },
-  "config_autoAttachWithURL_caption": {
-    "message": "Nieuwe niet-blanco tabbladen",
-    "hash": "f8ab82dd3d406acfa35073512648f10f"
-  },
   "config_duplicateTabAction_caption": {
     "message": "Tabbladen klonen (middelklikken op herlaadknop)",
     "hash": "ef195743a97cbc9a05b7447d9e686d3c"
-  },
-  "config_autoAttachOnDuplicated_before": {
-    "message": "Tabblad klonen als",
-    "hash": "6316753107fc79e6fc67a90d0911ca5c"
   },
   "config_autoAttachOnDuplicated_noControl": {
     "message": "(ongewijzigd)",
@@ -1876,14 +1856,6 @@
   "config_groupTab_caption": {
     "message": "Tabbladen automatisch groeperen",
     "hash": "998c6484eb3eccfe367c727c71d482ae"
-  },
-  "config_tabBunchesDetectionTimeout_before": {
-    "message": "Tabbladen geopend uit een bladwijzermap detecteren binnen",
-    "hash": "736bbfd813f63e6bee193723521d8423"
-  },
-  "config_tabBunchesDetectionTimeout_after": {
-    "message": "msec., en:",
-    "hash": "137621899dff276de88d3c057f0081b9"
   },
   "config_autoGroupNewTabsFromBookmarks_label": {
     "message": "Tabbladen groeperen met titel ‘… en meer’",
@@ -2738,10 +2710,6 @@
   "config_requestPermissions_bookmarks": {
     "message": "Toestaan om bladwijzers uit te lezen en aan te maken",
     "hash": "7478a48fc3307a59c38920d562baf3b2"
-  },
-  "config_requestPermissions_bookmarks_context": {
-    "message": "Toestaan om rechtermuisknopmenu te openen op bladwijzers",
-    "hash": "d4a816c21da05576f381fe5709fe4b70"
   },
   "config_requestPermissions_fallbackToToolbarButton_title": {
     "message": "Klik op de TST-werkbalkknop",

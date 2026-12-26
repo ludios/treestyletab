@@ -589,7 +589,6 @@
   "config_newTabPositions_container": { "message": "Container" },
   "config_newTabPositions_description": { "message": "For a tab opened from another tab, \"current tab\" means that other tab. If the current tab is a root tab, a sibling is a root tab too.\n\nTo change its container, TST closes the new tab and opens it again." },
 
-  "config_autoAttachOnOpenedWithOwner_before": { "message": "Open it as" },
   "config_autoAttachOnOpenedWithOwner_noControl": { "message": "Don't move it" },
   "config_autoAttachOnOpenedWithOwner_independent": { "message": "Root tab at the end" },
   "config_autoAttachOnOpenedWithOwner_childNextToLastRelatedTab": { "message": "Child after the last opened one" },
@@ -618,8 +617,6 @@
   "config_groupTabTemporaryStateForChildrenOfPinned_label": { "message": "Group tab for tabs opened from the same pinned tab" },
 
 
-  "config_newTab_caption": { "message": "Other new tabs" },
-
   "config_newTabButton_caption": { "message": "New Tab button" },
   "config_longPressOnNewTabButton_before":               { "message": "A long press lets you " },
   "config_longPressOnNewTabButton_newTabAction":         { "message": "choose where the tab opens" },
@@ -630,7 +627,6 @@
   "config_showContextualIdentitiesSelector_label":       { "message": "While pointing at it, show a button to choose a container" },
 
   "config_newTabAction_caption": { "message": "Blank tab" },
-  "config_autoAttachOnNewTabCommand_before": { "message": "Open it as" },
   "config_autoAttachOnNewTabCommand_noControl": { "message": "Don't move it" },
   "config_autoAttachOnNewTabCommand_independent": { "message": "Root tab at the end" },
   "config_autoAttachOnNewTabCommand_childTop": { "message": "First child" },
@@ -666,11 +662,8 @@
   "config_autoAttachOnNewTabButtonAccelClick_nextSiblingWithInheritedContainer": { "message": "Next sibling, same container" },
   "config_autoAttachOnNewTabButtonAccelClick_after": { "message": "\u200b" },
 
-  "config_autoAttachWithURL_caption": { "message": "Non-blank new tabs" },
-
   "config_duplicateTabAction_caption": { "message": "Duplicated tab" },
 
-  "config_autoAttachOnDuplicated_before": { "message": "Duplicate the tab as" },
   "config_autoAttachOnDuplicated_noControl": { "message": "Don't move it" },
   "config_autoAttachOnDuplicated_independent": { "message": "Root tab at the end" },
   "config_autoAttachOnDuplicated_childTop": { "message": "First child" },
@@ -732,9 +725,7 @@
   "config_groupTab_trigger": { "message": "Tabs to group" },
   "config_groupTabConditions_caption": { "message": "Recognizing tabs to group" },
 
-  "config_tabBunchesDetectionTimeout_before": { "message": "Detect tabs opened from a bookmark folder within" },
   "config_tabBunchesDetectionTimeout_label_before": { "message": "Tabs count as opened at the same time if they open within" },
-  "config_tabBunchesDetectionTimeout_after": { "message": "msec, and:" },
   "config_tabBunchesDetectionTimeout_label_after": { "message": "ms of each other" },
   "config_autoGroupNewTabsFromBookmarks_label": { "message": "Group tabs opened from a bookmark folder" },
   "config_autoGroupNewTabsFromBookmarks_caption": { "message": "Group tabs opened from a bookmark folder" },
@@ -1071,7 +1062,6 @@
 
   "config_requestPermissions_bookmarks": { "message": "Allow TST to read and create bookmarks" },
   "config_requestPermissions_bookmarks_description": { "message": "Needed for the other options here." },
-  "config_requestPermissions_bookmarks_context": { "message": "Allow TST to read and create bookmarks" },
 
   "config_requestPermissions_fallbackToToolbarButton_title": { "message": "Click the \"Tree Style Tab\" toolbar button" },
   "config_requestPermissions_fallbackToToolbarButton_message": { "message": "Due to the browser's bug, you cannot request permission from this screen. Please click the \"Tree Style Tab\" toolbar button to grant permissions." },

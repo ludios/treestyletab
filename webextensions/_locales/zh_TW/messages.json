@@ -431,7 +431,6 @@
     "config_showContextualIdentitiesSelector_label":       { "message": "顯示新容器分頁按鈕" },
   
     "config_newTabAction_caption__": { "message": "其他動作開啟的新分頁(工具列按鈕、鍵盤快捷鍵等)" },
-    "config_autoAttachOnNewTabCommand_before": { "message": "開啟新分頁為" },
     "config_autoAttachOnNewTabCommand_noControl": { "message": "(不控制)" },
     "config_autoAttachOnNewTabCommand_independent": { "message": "獨立分頁" },
     "config_autoAttachOnNewTabCommand_child": { "message": "目前分頁之子分頁" },
@@ -458,11 +457,9 @@
     "config_autoAttachOnNewTabButtonAccelClick_nextSiblingWithInheritedContainer": { "message": "next sibling, same container" },
     "config_autoAttachOnNewTabButtonAccelClick_after": { "message": "\u200b" },
 
-    "config_autoAttachWithURL_caption": { "message": "非空白分頁的新分頁" },
   
     "config_duplicateTabAction_caption": { "message": "複製分頁(中鍵點擊「重新載入目前頁面」按鈕等等)" },
   
-    "config_autoAttachOnDuplicated_before": { "message": "複製分頁為" },
     "config_autoAttachOnDuplicated_noControl": { "message": "(不控制)" },
     "config_autoAttachOnDuplicated_independent": { "message": "獨立分頁" },
     "config_autoAttachOnDuplicated_child": { "message": "目前分頁之子分頁" },
@@ -519,8 +516,6 @@
 
     "config_groupTab_caption": { "message": "自動聚合分頁" },
   
-    "config_tabBunchesDetectionTimeout_before": { "message": "Auto-group tabs opened from a bookmark folder within" },
-    "config_tabBunchesDetectionTimeout_after": { "message": "msec (a new tab for grouping will be opened with a title like \"... and more\")" },
     "config_requireBookmarksPermission_tooltiptext": { "message": "This feature needs a right to access bookmarks. Click here to request an required permission." },
     "config_requestPermissions_bookmarks_autoGroupNewTabs_before": { "message": "(" },
     "config_requestPermissions_bookmarks_autoGroupNewTabs_after": { "message": "Allow to detect bookmarks corresponding to tabs)" },

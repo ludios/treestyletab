@@ -500,7 +500,6 @@
 
   "config_newTabWithOwner_caption": { "message": "Вкладки, открытые из существующих вкладок" },
 
-  "config_autoAttachOnOpenedWithOwner_before": { "message": "Если вкладка открывается из существующей вкладки, открыть ее как - " },
   "config_autoAttachOnOpenedWithOwner_noControl": { "message": "(не контролируется)" },
   "config_autoAttachOnOpenedWithOwner_independent": { "message": "независимая вкладка" },
   "config_autoAttachOnOpenedWithOwner_childNextToLastRelatedTab": { "message": "дочерняя вкладка, рядом с недавно открытой дочерней" },
@@ -528,8 +527,6 @@
   "config_groupTabTemporaryStateForChildrenOfPinned_label": { "message": "Состояние по умолчанию вкладки группы для вкладок, открытых с одной закрепленной вкладки:" },
 
 
-  "config_newTab_caption": { "message": "Вкладки, открытые НЕ из существующих вкладок" },
-
   "config_newTabButton_caption": { "message": "Специальные действия для кнопки \"Новая вкладка\" " },
   "config_longPressOnNewTabButton_before":               { "message": "Длительное нажатие кнопки \"Новая вкладка\", чтобы " },
   "config_longPressOnNewTabButton_newTabAction":         { "message": "указать, где откроется новая вкладка" },
@@ -540,7 +537,6 @@
   "config_showContextualIdentitiesSelector_label":       { "message": "Показывать кнопку выбора контейнера на кнопке \"Новая вкладка\" " },
 
   "config_newTabAction_caption": { "message": "Управляющие элементы \"Новой вкладкой\" (кнопки панели, горячие клавиши и прочее)" },
-  "config_autoAttachOnNewTabCommand_before": { "message": "Открыть новую пустую вкладку как" },
   "config_autoAttachOnNewTabCommand_noControl": { "message": "(не контролируется)" },
   "config_autoAttachOnNewTabCommand_independent": { "message": "независимую вкладку" },
   "config_autoAttachOnNewTabCommand_childTop": { "message": "Первая дочерняя текущей вкладки" },
@@ -575,11 +571,8 @@
   "config_autoAttachOnNewTabButtonAccelClick_nextSiblingWithInheritedContainer": { "message": "следующую одноуровневую, тот же контейнер" },
   "config_autoAttachOnNewTabButtonAccelClick_after": { "message": "\u200b" },
 
-  "config_autoAttachWithURL_caption": { "message": "Непустые новые вкладки" },
-
   "config_duplicateTabAction_caption": { "message": "Дублировать вкладки (щелчком СКМ на кнопке \"Перезагрузить\" и т. п.)" },
 
-  "config_autoAttachOnDuplicated_before": { "message": "Дублировать вкладку как" },
   "config_autoAttachOnDuplicated_noControl": { "message": "(не контролируется)" },
   "config_autoAttachOnDuplicated_independent": { "message": "независимую вкладку" },
   "config_autoAttachOnDuplicated_childTop": { "message": "Первая дочерняя текущей вкладки" },
@@ -635,8 +628,6 @@
 
   "config_groupTab_caption": { "message": "Автогруппировка вкладок" },
 
-  "config_tabBunchesDetectionTimeout_before": { "message": "Обнаружение вкладок, открытых из закладок в течение" },
-  "config_tabBunchesDetectionTimeout_after": { "message": "мс, и:" },
   "config_autoGroupNewTabsFromBookmarks_label": { "message": "Группировать вкладки с заголовком типа \"... и т. п.\"" },
   "config_restoreTreeForTabsFromBookmarks_label": { "message": "Восстановить структуру дерева" },
   "config_requireBookmarksPermission_tooltiptext": { "message": "Эта функция требует права доступа к закладкам. Нажмите здесь, чтобы запросить необходимое разрешение." },
@@ -905,7 +896,6 @@
   "config_labelOverflowStyle_crop":    { "message": "Обрезать с \"..\" (лучше производительность)" },
 
   "config_requestPermissions_bookmarks": { "message": "Разрешить читать и создавать закладки" },
-  "config_requestPermissions_bookmarks_context": { "message": "Разрешить открывать контекстное меню в закладках" },
 
   "config_requestPermissions_fallbackToToolbarButton_title": { "message": "Нажмите \"Tree Style Tab\" кнопку панели инструментов" },
   "config_requestPermissions_fallbackToToolbarButton_message": { "message": "Из-за бага Firefox, вы не сможете запросить разрешение на этой странице. Нажмите \"Tree Style Tab\" кнопку на панели инструментов, чтобы получить разрешение." },

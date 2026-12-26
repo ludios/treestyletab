@@ -781,10 +781,6 @@
     "message": "Вклади відкрити з існуючих вкладок ",
     "hash": "0ef022a38dd12f51847b8e9b049543fe"
   },
-  "config_autoAttachOnOpenedWithOwner_before": {
-    "message": "Коли вкладка відкривається з існуючої вкладки, відкрити її як",
-    "hash": "422826cc7e71376b54c584c8e742b70a"
-  },
   "config_autoAttachOnOpenedWithOwner_noControl": {
     "message": "(не контролювати)",
     "hash": "5cfecc8eb3eb2ea13fbaa6068cdecd01"
@@ -833,10 +829,6 @@
     "message": "Автоматично групувати вкладки відкриті із однієї закріпленої вкладки",
     "hash": "73c8ab8287681c2d6185c5de3e5a2c6d"
   },
-  "config_newTab_caption": {
-    "message": "Нові вкладки не з існуючих вкладок",
-    "hash": "2563b6986b04782d1be17cdf27a5be8a"
-  },
   "config_longPressOnNewTabButton_before": {
     "message": "Тривале затискання кнопки \"Нова вкладка\", щоб ",
     "hash": "89ae44f80ab4bdbfd178d935e407736c"
@@ -868,10 +860,6 @@
   "config_newTabAction_caption": {
     "message": "Базовий контроль над новими порожнімивкладками",
     "hash": "477c2a150aecc3473f267d37fd706f59"
-  },
-  "config_autoAttachOnNewTabCommand_before": {
-    "message": "Відкрити нову порожню вкладку як",
-    "hash": "747c61c39b6f945e432226f6d4ab246d"
   },
   "config_autoAttachOnNewTabCommand_noControl": {
     "message": "(не контролювати)",
@@ -1284,10 +1272,6 @@
   "config_requestPermissions_bookmarks": {
     "message": "Дозволити читання та створення закладок",
     "hash": "7478a48fc3307a59c38920d562baf3b2"
-  },
-  "config_requestPermissions_bookmarks_context": {
-    "message": "Дозволити відкривати контекстне меню на закладках",
-    "hash": "d4a816c21da05576f381fe5709fe4b70"
   },
   "config_requestPermissions_fallbackToToolbarButton_title": {
     "message": "Натисніть \"Tree Style Tab\" кнопку панелі інструментів",

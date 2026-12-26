@@ -786,10 +786,6 @@
     "message": "Montrer le bouton du sélecteur de conteneur, quand le bouton « Nouvel onglet » est survolé",
     "hash": "f06ed1760ca0ebb143e6371eb1b6f641"
   },
-  "config_autoAttachOnNewTabCommand_before": {
-    "message": "Ouvrir un nouvel onglet vide comme",
-    "hash": "747c61c39b6f945e432226f6d4ab246d"
-  },
   "config_autoAttachOnNewTabCommand_noControl": {
     "message": "(aucun contrôle)",
     "hash": "5cfecc8eb3eb2ea13fbaa6068cdecd01"
@@ -849,10 +845,6 @@
   "config_duplicateTabAction_caption": {
     "message": "Dupliquer l'onglet (clic du milieu sur le bouton « Actualiser », etc.)",
     "hash": "ef195743a97cbc9a05b7447d9e686d3c"
-  },
-  "config_autoAttachOnDuplicated_before": {
-    "message": "Dupliquer l'onglet comme",
-    "hash": "6316753107fc79e6fc67a90d0911ca5c"
   },
   "config_autoAttachOnDuplicated_noControl": {
     "message": "(aucun contrôle)",
@@ -1431,10 +1423,6 @@
   "config_requestPermissions_bookmarks": {
     "message": "Permettre de lire et de créer des marques-pages",
     "hash": "7478a48fc3307a59c38920d562baf3b2"
-  },
-  "config_requestPermissions_bookmarks_context": {
-    "message": "Permettre l'ouverture du menu contextuel sur les marques-pages",
-    "hash": "d4a816c21da05576f381fe5709fe4b70"
   },
   "config_requestPermissions_fallbackToToolbarButton_title": {
     "message": "Cliquez sur le bouton « Tree Style Tab » dans la barre d'outils",

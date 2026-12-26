@@ -29,29 +29,6 @@ const mItems = [
     title:    browser.i18n.getMessage('config_appearance_caption'),
     children: [
       {
-        title:    browser.i18n.getMessage('config_sidebarPosition_caption'),
-        children: [
-          {
-            title: browser.i18n.getMessage('config_sidebarPosition_regular'),
-            key:   'sidebarPosition',
-            value: Constants.kTABBAR_POSITION_REGULAR,
-            type:  'radio'
-          },
-          {
-            title: browser.i18n.getMessage('config_sidebarPosition_inverted'),
-            key:   'sidebarPosition',
-            value: Constants.kTABBAR_POSITION_INVERTED,
-            type:  'radio'
-          },
-          {
-            title: browser.i18n.getMessage('config_sidebarPosition_auto'),
-            key:   'sidebarPosition',
-            value: Constants.kTABBAR_POSITION_AUTO,
-            type:  'radio'
-          },
-        ]
-      },
-      {
         title:    browser.i18n.getMessage('config_style_caption'),
         children: [
           {
@@ -98,6 +75,52 @@ const mItems = [
         type:  'checkbox'
       },
       {
+        title:    browser.i18n.getMessage('config_colorScheme_caption'),
+        children: [
+          {
+            title: browser.i18n.getMessage('config_colorScheme_photon'),
+            key:   'colorScheme',
+            value: 'photon',
+            type:  'radio'
+          },
+          {
+            title: browser.i18n.getMessage('config_colorScheme_systemColor'),
+            key:   'colorScheme',
+            value: 'system-color',
+            type:  'radio'
+          }
+        ]
+      },
+      {
+        title:       browser.i18n.getMessage('config_requestPermissions_browserSettings'),
+        type:        'checkbox',
+        permissions: Permissions.BROWSER_SETTINGS
+      },
+      { type: 'separator' },
+      {
+        title:    browser.i18n.getMessage('config_sidebarPosition_caption'),
+        children: [
+          {
+            title: browser.i18n.getMessage('config_sidebarPosition_regular'),
+            key:   'sidebarPosition',
+            value: Constants.kTABBAR_POSITION_REGULAR,
+            type:  'radio'
+          },
+          {
+            title: browser.i18n.getMessage('config_sidebarPosition_inverted'),
+            key:   'sidebarPosition',
+            value: Constants.kTABBAR_POSITION_INVERTED,
+            type:  'radio'
+          },
+          {
+            title: browser.i18n.getMessage('config_sidebarPosition_auto'),
+            key:   'sidebarPosition',
+            value: Constants.kTABBAR_POSITION_AUTO,
+            type:  'radio'
+          },
+        ]
+      },
+      {
         title: browser.i18n.getMessage('config_animation_label'),
         key:   'animation',
         type:  'checkbox'
@@ -127,11 +150,17 @@ const mItems = [
         ],
       },
       {
-        title:  browser.i18n.getMessage('config_faviconizePinnedTabs_label'),
-        key:    'faviconizePinnedTabs',
+        title:  browser.i18n.getMessage('config_renderHiddenTabs_label'),
+        key:    'renderHiddenTabs',
         type:   'checkbox',
-        expert: true
+        expert: true,
       },
+      {
+        title: browser.i18n.getMessage('config_faviconizePinnedTabs_label'),
+        key:   'faviconizePinnedTabs',
+        type:  'checkbox',
+      },
+      { type: 'separator' },
       {
         title:       browser.i18n.getMessage('config_tabPreviewTooltip_label'),
         key:         'tabPreviewTooltip',
@@ -168,11 +197,7 @@ const mItems = [
         type:   'checkbox',
         expert: true
       },
-      {
-        title:       browser.i18n.getMessage('config_requestPermissions_browserSettings'),
-        type:        'checkbox',
-        permissions: Permissions.BROWSER_SETTINGS
-      },
+      { type: 'separator', expert: true },
       {
         dynamicTitle: true,
         get title() {
@@ -210,418 +235,157 @@ const mItems = [
         type:   'checkbox',
         expert: true
       },
-      { type:   'separator',
-        expert: true, },
-      {
-        title:  browser.i18n.getMessage('config_showDialogInSidebar_label'),
-        key:    'showDialogInSidebar',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  browser.i18n.getMessage('config_renderHiddenTabs_label'),
-        key:    'renderHiddenTabs',
-        type:   'checkbox',
-        expert: true,
-      },
-    ]
+    ],
   },
   {
-    title:    browser.i18n.getMessage('config_context_caption'),
+    title:    browser.i18n.getMessage('config_treeBehavior_caption'),
     children: [
       {
-        title:   browser.i18n.getMessage('config_extraItems_tabs_topLevel'),
-        enabled: false,
-        expert:  true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_toggleSticky_command'),
-        key:    'context_topLevel_toggleSticky',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_reloadTree_command'),
-        key:    'context_topLevel_reloadTree',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_reloadDescendants_command'),
-        key:    'context_topLevel_reloadDescendants',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title: indent() + browser.i18n.getMessage('context_unblockAutoplayTree_command'),
-        key:   'context_topLevel_unblockAutoplayTree',
+        title: browser.i18n.getMessage('config_autoCollapseExpandSubtreeOnSelect_label'),
+        key:   'autoCollapseExpandSubtreeOnSelect',
         type:  'checkbox',
-        get visible() {
-          return configs.exposeUnblockAutoplayFeatures;
-        },
-        expert: true,
       },
       {
-        title: indent() + browser.i18n.getMessage('context_unblockAutoplayDescendants_command'),
-        key:   'context_topLevel_unblockAutoplayDescendants',
+        title: indent() + browser.i18n.getMessage('config_autoCollapseExpandSubtreeOnSelectExceptActiveTabRemove_label'),
+        key:   'autoCollapseExpandSubtreeOnSelectExceptActiveTabRemove',
         type:  'checkbox',
-        get visible() {
-          return configs.exposeUnblockAutoplayFeatures;
-        },
-        expert: true,
       },
       {
-        title:  indent() + browser.i18n.getMessage('context_toggleMuteTree_command'),
-        key:    'context_topLevel_toggleMuteTree',
-        type:   'checkbox',
-        expert: true,
+        title: browser.i18n.getMessage('config_autoCollapseExpandSubtreeOnAttach_label'),
+        key:   'autoCollapseExpandSubtreeOnAttach',
+        type:  'checkbox',
       },
       {
-        title:  indent() + browser.i18n.getMessage('context_toggleMuteDescendants_command'),
-        key:    'context_topLevel_toggleMuteDescendants',
-        type:   'checkbox',
-        expert: true,
+        title: browser.i18n.getMessage('config_autoExpandIntelligently_label'),
+        key:   'autoExpandIntelligently',
+        type:  'checkbox',
       },
       {
-        title:  indent() + browser.i18n.getMessage('context_unloadTree_command'),
-        key:    'context_topLevel_unloadTree',
-        type:   'checkbox',
-        expert: true,
+        title: browser.i18n.getMessage('config_unfocusableCollapsedTab_label'),
+        key:   'unfocusableCollapsedTab',
+        type:  'checkbox',
       },
       {
-        title:  indent() + browser.i18n.getMessage('context_unloadDescendants_command'),
-        key:    'context_topLevel_unloadDescendants',
-        type:   'checkbox',
-        expert: true,
+        title: browser.i18n.getMessage('config_expandNativeTabGroupByMemberTreeExpansion_label'),
+        key:   'expandNativeTabGroupByMemberTreeExpansion',
+        type:  'checkbox',
       },
+      { type: 'separator' },
       {
-        title:  indent() + browser.i18n.getMessage('context_closeTree_command'),
-        key:    'context_topLevel_closeTree',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_closeDescendants_command'),
-        key:    'context_topLevel_closeDescendants',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_closeOthers_command'),
-        key:    'context_topLevel_closeOthers',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_collapseTree_command'),
-        key:    'context_topLevel_collapseTree',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_collapseTreeRecursively_command'),
-        key:    'context_topLevel_collapseTreeRecursively',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_collapseAll_command'),
-        key:    'context_topLevel_collapseAll',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_expandTree_command'),
-        key:    'context_topLevel_expandTree',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_expandTreeRecursively_command'),
-        key:    'context_topLevel_expandTreeRecursively',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_expandAll_command'),
-        key:    'context_topLevel_expandAll',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_bookmarkTree_command'),
-        key:    'context_topLevel_bookmarkTree',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_sendTreeToDevice_command'),
-        key:    'context_topLevel_sendTreeToDevice',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_copyTreeLinks_command'),
-        key:    'context_topLevel_copyTreeLinks',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_copyDescendantsLinks_command'),
-        key:    'context_topLevel_copyDescendantsLinks',
-        type:   'checkbox',
-        expert: true,
-      },
-      { type:   'separator',
-        expert: true, },
-      {
-        title:       browser.i18n.getMessage('config_requestPermissions_bookmarks'),
+        title:       browser.i18n.getMessage('config_requestPermissions_allUrls_ctrlTabTracking'),
+        key:         'skipCollapsedTabsForTabSwitchingShortcuts',
         type:        'checkbox',
-        permissions: Permissions.BOOKMARKS
-      },
-      { type:   'separator',
-        expert: true, },
-      {
-        title:   browser.i18n.getMessage('config_extraItems_tabs_subMenu'),
-        enabled: false,
-        expert:  true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_toggleSticky_command'),
-        key:    'context_toggleSticky',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_reloadTree_command'),
-        key:    'context_reloadTree',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_reloadDescendants_command'),
-        key:    'context_reloadDescendants',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title: indent() + browser.i18n.getMessage('context_unblockAutoplayTree_command'),
-        key:   'context_unblockAutoplayTree',
-        type:  'checkbox',
-        get visible() {
-          return configs.exposeUnblockAutoplayFeatures;
+        permissions: Permissions.ALL_URLS,
+        get canRevoke() {
+          return !configs.tabPreviewTooltip && !configs.skipCollapsedTabsForTabSwitchingShortcuts;
         },
-        expert: true,
       },
       {
-        title: indent() + browser.i18n.getMessage('context_unblockAutoplayDescendants_command'),
-        key:   'context_unblockAutoplayDescendants',
-        type:  'checkbox',
-        get visible() {
-          return configs.exposeUnblockAutoplayFeatures;
+        dynamicTitle: true,
+        get title() {
+          return indent() + browser.i18n.getMessage('config_autoExpandOnTabSwitchingShortcutsDelay_before') + delimiter + configs.autoExpandOnTabSwitchingShortcutsDelay + delimiter + browser.i18n.getMessage('config_autoExpandOnTabSwitchingShortcutsDelay_after');
         },
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_toggleMuteTree_command'),
-        key:    'context_toggleMuteTree',
+        key:    'autoExpandOnTabSwitchingShortcuts',
         type:   'checkbox',
-        expert: true,
+        expert: true
       },
       {
-        title:  indent() + browser.i18n.getMessage('context_toggleMuteDescendants_command'),
-        key:    'context_toggleMuteDescendants',
+        title:  indent() + browser.i18n.getMessage('config_autoDiscardTabForUnexpectedFocus_label'),
+        key:    'autoDiscardTabForUnexpectedFocus',
         type:   'checkbox',
-        expert: true,
+        expert: true
       },
       {
-        title:  indent() + browser.i18n.getMessage('context_unloadTree_command'),
-        key:    'context_unloadTree',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_unloadDescendants_command'),
-        key:    'context_unloadDescendants',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_closeTree_command'),
-        key:    'context_closeTree',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_closeDescendants_command'),
-        key:    'context_closeDescendants',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_closeOthers_command'),
-        key:    'context_closeOthers',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_collapseTree_command'),
-        key:    'context_collapseTree',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_collapseTreeRecursively_command'),
-        key:    'context_collapseTreeRecursively',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_collapseAll_command'),
-        key:    'context_collapseAll',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_expandTree_command'),
-        key:    'context_expandTree',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_expandTreeRecursively_command'),
-        key:    'context_expandTreeRecursively',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_expandAll_command'),
-        key:    'context_expandAll',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_bookmarkTree_command'),
-        key:    'context_bookmarkTree',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_sendTreeToDevice_command'),
-        key:    'context_sendTreeToDevice',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_copyTreeLinks_command'),
-        key:    'context_copyTreeLinks',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('context_copyDescendantsLinks_command'),
-        key:    'context_copyDescendantsLinks',
-        type:   'checkbox',
-        expert: true,
-      },
-      { type:   'separator',
-        expert: true, },
-      {
-        title:  browser.i18n.getMessage('config_showTreeCommandsInTabsContextMenuGlobally_label'),
-        key:    'showTreeCommandsInTabsContextMenuGlobally',
-        type:   'checkbox',
-        expert: true,
-      },
-      { type:   'separator',
-        expert: true, },
-      {
-        title:   browser.i18n.getMessage('config_extraItems_bookmarks_caption'),
+        title:   indent() + browser.i18n.getMessage('config_accelKey_label'),
         enabled: false,
-        expert:  true,
+        expert:  true
       },
       {
-        title:  indent() + sanitizeAccesskeyMark(browser.i18n.getMessage('context_openAllBookmarksWithStructure_label')),
-        key:    'context_openAllBookmarksWithStructure',
-        type:   'checkbox',
+        title:  indent(2) + browser.i18n.getMessage('config_accelKey_auto'),
+        key:    'accelKey',
+        value:  '',
+        type:   'radio',
         expert: true,
       },
       {
-        title:  indent() + sanitizeAccesskeyMark(browser.i18n.getMessage('context_openAllBookmarksWithStructureRecursively_label')),
-        key:    'context_openAllBookmarksWithStructureRecursively',
-        type:   'checkbox',
-        expert: true,
-      },
-      { type:   'separator',
-        expert: true, },
-      {
-        title:  indent() + browser.i18n.getMessage('config_openAllBookmarksWithStructureDiscarded_label'),
-        key:    'openAllBookmarksWithStructureDiscarded',
-        type:   'checkbox',
+        title:  indent(2) + browser.i18n.getMessage('config_accelKey_alt'),
+        key:    'accelKey',
+        value:  'alt',
+        type:   'radio',
         expert: true,
       },
       {
-        title:  indent() + browser.i18n.getMessage('config_suppressGroupTabForStructuredTabsFromBookmarks_label'),
-        key:    'suppressGroupTabForStructuredTabsFromBookmarks',
-        type:   'checkbox',
+        title:  indent(2) + browser.i18n.getMessage('config_accelKey_control'),
+        key:    'accelKey',
+        value:  'control',
+        type:   'radio',
         expert: true,
       },
-      { type:   'separator',
-        expert: true },
       {
-        title:    indent() + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_before'),
-        expert:   true,
+        title:  indent(2) + browser.i18n.getMessage('config_accelKey_meta'),
+        key:    'accelKey',
+        value:  'meta',
+        type:   'radio',
+        expert: true,
+      },
+      { type: 'separator' },
+      {
+        title:    browser.i18n.getMessage('config_treeDoubleClickBehavior_caption'),
         children: [
           {
-            title: browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_noControl') + delimiter + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_after'),
-            key:   'autoAttachOnContextNewTabCommand',
-            value: Constants.kNEWTAB_DO_NOTHING,
+            title: browser.i18n.getMessage('config_treeDoubleClickBehavior_toggleCollapsed'),
+            key:   'treeDoubleClickBehavior',
+            value: Constants.kTREE_DOUBLE_CLICK_BEHAVIOR_TOGGLE_COLLAPSED,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_independent') + delimiter + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_after'),
-            key:   'autoAttachOnContextNewTabCommand',
-            value: Constants.kNEWTAB_OPEN_AS_ORPHAN,
+            title: browser.i18n.getMessage('config_treeDoubleClickBehavior_toggleSticky'),
+            key:   'treeDoubleClickBehavior',
+            value: Constants.kTREE_DOUBLE_CLICK_BEHAVIOR_TOGGLE_STICKY,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_childTop') + delimiter + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_after'),
-            key:   'autoAttachOnContextNewTabCommand',
-            value: Constants.kNEWTAB_OPEN_AS_CHILD_TOP,
+            title: `${browser.i18n.getMessage('config_treeDoubleClickBehavior_close')}${browser.i18n.getMessage('config_treeDoubleClickBehavior_close_note')}`,
+            key:   'treeDoubleClickBehavior',
+            value: Constants.kTREE_DOUBLE_CLICK_BEHAVIOR_CLOSE,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_childEnd') + delimiter + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_after'),
-            key:   'autoAttachOnContextNewTabCommand',
-            value: Constants.kNEWTAB_OPEN_AS_CHILD_END,
-            type:  'radio'
-          },
-          {
-            title: browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_sibling') + delimiter + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_after'),
-            key:   'autoAttachOnContextNewTabCommand',
-            value: Constants.kNEWTAB_OPEN_AS_SIBLING,
-            type:  'radio'
-          },
-          {
-            title: browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_nextSibling') + delimiter + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_after'),
-            key:   'autoAttachOnContextNewTabCommand',
-            value: Constants.kNEWTAB_OPEN_AS_NEXT_SIBLING,
-            type:  'radio'
-          },
-          {
-            title: browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_nextSiblingWithInheritedContainer') + delimiter + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_after') + ' ' + browser.i18n.getMessage('config_firefoxCompatible_choice'),
-            key:   'autoAttachOnContextNewTabCommand',
-            value: Constants.kNEWTAB_OPEN_AS_NEXT_SIBLING_WITH_INHERITED_CONTAINER,
+            title: browser.i18n.getMessage('config_treeDoubleClickBehavior_none'),
+            key:   'treeDoubleClickBehavior',
+            value: Constants.kTREE_DOUBLE_CLICK_BEHAVIOR_NONE,
             type:  'radio'
           }
         ]
       },
-    ]
+      {
+        title:    browser.i18n.getMessage('config_fixupTreeOnTabVisibilityChanged_caption'),
+        children: [
+          {
+            title: browser.i18n.getMessage('config_fixupTreeOnTabVisibilityChanged_fix'),
+            key:   'fixupTreeOnTabVisibilityChanged',
+            value: true,
+            type:  'radio'
+          },
+          {
+            title: browser.i18n.getMessage('config_fixupTreeOnTabVisibilityChanged_keep'),
+            key:   'fixupTreeOnTabVisibilityChanged',
+            value: false,
+            type:  'radio'
+          }
+        ]
+      },
+    ],
   },
   {
-    title:    browser.i18n.getMessage('config_newTabWithOwner_caption'),
+    title:    browser.i18n.getMessage('config_newTabs_caption'),
     children: [
       {
-        title:    browser.i18n.getMessage('config_autoAttachOnOpenedWithOwner_before'),
+        title:   browser.i18n.getMessage('config_newTabPositions_caption'),
+        enabled: false,
+      },
+      {
+        title:    indent() + browser.i18n.getMessage('config_newTabWithOwner_caption'),
         children: [
           {
             title: browser.i18n.getMessage('config_autoAttachOnOpenedWithOwner_noControl') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedWithOwner_after'),
@@ -668,140 +432,7 @@ const mItems = [
         ],
       },
       {
-        title:    browser.i18n.getMessage('config_insertNewTabFromFirefoxViewAt_caption'),
-        expert:   true,
-        children: [
-          {
-            title: browser.i18n.getMessage('config_insertNewTabFromFirefoxViewAt_noControl'),
-            key:   'insertNewTabFromFirefoxViewAt',
-            value: Constants.kINSERT_NO_CONTROL,
-            type:  'radio',
-          },
-          {
-            title: browser.i18n.getMessage('config_insertNewTabFromFirefoxViewAt_nextToLastRelatedTab') + ' ' + browser.i18n.getMessage('config_firefoxCompatible_choice'),
-            key:   'insertNewTabFromFirefoxViewAt',
-            value: Constants.kINSERT_NEXT_TO_LAST_RELATED_TAB,
-            type:  'radio',
-          },
-          {
-            title: browser.i18n.getMessage('config_insertNewTabFromFirefoxViewAt_top'),
-            key:   'insertNewTabFromFirefoxViewAt',
-            value: Constants.kINSERT_TOP,
-            type:  'radio',
-          },
-          {
-            title: browser.i18n.getMessage('config_insertNewTabFromFirefoxViewAt_end'),
-            key:   'insertNewTabFromFirefoxViewAt',
-            value: Constants.kINSERT_END,
-            type:  'radio',
-          },
-        ],
-      },
-      //{ type: 'separator' },
-      {
-        title:  browser.i18n.getMessage('config_autoGroupNewTabsFromFirefoxView_label'),
-        key:    'autoGroupNewTabsFromFirefoxView',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:    browser.i18n.getMessage('config_groupTabTemporaryStateForChildrenOfFirefoxView_label'),
-        expert:   true,
-        children: [
-          {
-            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_default'),
-            key:   'groupTabTemporaryStateForChildrenOfFirefoxView',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_NOTHING,
-            type:  'radio'
-          },
-          {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
-            key:   'groupTabTemporaryStateForChildrenOfFirefoxView',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
-            type:  'radio'
-          },
-          {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
-            key:   'groupTabTemporaryStateForChildrenOfFirefoxView',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
-            type:  'radio'
-          }
-        ],
-      },
-      { type:   'separator',
-        expert: true, },
-      {
-        title:    browser.i18n.getMessage('config_insertNewTabFromPinnedTabAt_caption'),
-        expert:   true,
-        children: [
-          {
-            title: browser.i18n.getMessage('config_insertNewTabFromPinnedTabAt_noControl'),
-            key:   'insertNewTabFromPinnedTabAt',
-            value: Constants.kINSERT_NO_CONTROL,
-            type:  'radio',
-          },
-          {
-            title: browser.i18n.getMessage('config_insertNewTabFromPinnedTabAt_nextToLastRelatedTab') + ' ' + browser.i18n.getMessage('config_firefoxCompatible_choice'),
-            key:   'insertNewTabFromPinnedTabAt',
-            value: Constants.kINSERT_NEXT_TO_LAST_RELATED_TAB,
-            type:  'radio',
-          },
-          {
-            title: browser.i18n.getMessage('config_insertNewTabFromPinnedTabAt_top'),
-            key:   'insertNewTabFromPinnedTabAt',
-            value: Constants.kINSERT_TOP,
-            type:  'radio',
-          },
-          {
-            title: browser.i18n.getMessage('config_insertNewTabFromPinnedTabAt_end'),
-            key:   'insertNewTabFromPinnedTabAt',
-            value: Constants.kINSERT_END,
-            type:  'radio',
-          },
-        ],
-      },
-      //{ type: 'separator' },
-      {
-        title:  browser.i18n.getMessage('config_autoGroupNewTabsFromPinned_label'),
-        key:    'autoGroupNewTabsFromPinned',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:    browser.i18n.getMessage('config_groupTabTemporaryStateForChildrenOfPinned_label'),
-        expert:   true,
-        children: [
-          {
-            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_default'),
-            key:   'groupTabTemporaryStateForChildrenOfPinned',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_NOTHING,
-            type:  'radio'
-          },
-          {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
-            key:   'groupTabTemporaryStateForChildrenOfPinned',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
-            type:  'radio'
-          },
-          {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
-            key:   'groupTabTemporaryStateForChildrenOfPinned',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
-            type:  'radio'
-          }
-        ]
-      },
-    ]
-  },
-  {
-    title:    browser.i18n.getMessage('config_newTab_caption'),
-    children: [
-      {
-        title:   browser.i18n.getMessage('config_newTabAction_caption'),
-        enabled: false
-      },
-      {
-        title:    indent() + browser.i18n.getMessage('config_autoAttachOnNewTabCommand_before'),
+        title:    indent() + browser.i18n.getMessage('config_newTabAction_caption'),
         children: [
           {
             title: browser.i18n.getMessage('config_autoAttachOnNewTabCommand_noControl') + delimiter + browser.i18n.getMessage('config_autoAttachOnNewTabCommand_after') + ' ' + browser.i18n.getMessage('config_recommended_choice'),
@@ -838,46 +469,40 @@ const mItems = [
             key:   'autoAttachOnNewTabCommand',
             value: Constants.kNEWTAB_OPEN_AS_NEXT_SIBLING,
             type:  'radio'
+          },
+          { type: 'separator' },
+          {
+            title:    browser.i18n.getMessage('config_inheritContextualIdentityToNewTabMode_label'),
+            children: [
+              {
+                title: browser.i18n.getMessage('config_inheritContextualIdentityToNewTabMode_default'),
+                key:   'inheritContextualIdentityToNewTabMode',
+                value: Constants.kCONTEXTUAL_IDENTITY_DEFAULT,
+                type:  'radio'
+              },
+              {
+                expert: true,
+                title:  browser.i18n.getMessage('config_inheritContextualIdentityToNewTabMode_parent'),
+                key:    'inheritContextualIdentityToNewTabMode',
+                value:  Constants.kCONTEXTUAL_IDENTITY_FROM_PARENT,
+                type:   'radio'
+              },
+              {
+                expert: true,
+                title:  browser.i18n.getMessage('config_inheritContextualIdentityToNewTabMode_lastActive'),
+                key:    'inheritContextualIdentityToNewTabMode',
+                value:  Constants.kCONTEXTUAL_IDENTITY_FROM_LAST_ACTIVE,
+                type:   'radio'
+              },
+              {
+                title: browser.i18n.getMessage('config_inheritContextualIdentityToNewTabMode_choose'),
+                key:   'inheritContextualIdentityToNewTabMode',
+                value: Constants.kCONTEXTUAL_IDENTITY_SELECT_FOR_EACH,
+                type:  'radio'
+              }
+            ]
           }
         ]
-      },
-      {
-        title:    indent() + browser.i18n.getMessage('config_inheritContextualIdentityToNewTabMode_label'),
-        children: [
-          {
-            title: browser.i18n.getMessage('config_inheritContextualIdentityToNewTabMode_default'),
-            key:   'inheritContextualIdentityToNewTabMode',
-            value: Constants.kCONTEXTUAL_IDENTITY_DEFAULT,
-            type:  'radio'
-          },
-          {
-            expert: true,
-            title:  browser.i18n.getMessage('config_inheritContextualIdentityToNewTabMode_parent'),
-            key:    'inheritContextualIdentityToNewTabMode',
-            value:  Constants.kCONTEXTUAL_IDENTITY_FROM_PARENT,
-            type:   'radio'
-          },
-          {
-            expert: true,
-            title:  browser.i18n.getMessage('config_inheritContextualIdentityToNewTabMode_lastActive'),
-            key:    'inheritContextualIdentityToNewTabMode',
-            value:  Constants.kCONTEXTUAL_IDENTITY_FROM_LAST_ACTIVE,
-            type:   'radio'
-          },
-          {
-            title: browser.i18n.getMessage('config_inheritContextualIdentityToNewTabMode_choose'),
-            key:   'inheritContextualIdentityToNewTabMode',
-            value: Constants.kCONTEXTUAL_IDENTITY_SELECT_FOR_EACH,
-            type:  'radio'
-          }
-        ]
-      },
-      { type:   'separator',
-        expert: true, },
-      {
-        title:   browser.i18n.getMessage('config_newTabButton_caption'),
-        enabled: false,
-        expert:  true,
       },
       {
         title:    indent() + browser.i18n.getMessage('config_autoAttachOnNewTabButtonMiddleClick_before'),
@@ -928,13 +553,6 @@ const mItems = [
         ],
       },
       {
-        title:       indent() + browser.i18n.getMessage('config_middleClickPasteURLOnNewTabButton_label'),
-        expert:      true,
-        key:         'middleClickPasteURLOnNewTabButton',
-        type:        'checkbox',
-        permissions: Permissions.CLIPBOARD_READ,
-      },
-      {
         title:    indent() + browser.i18n.getMessage('config_autoAttachOnNewTabButtonAccelClick_before'),
         expert:   true,
         children: [
@@ -983,50 +601,55 @@ const mItems = [
         ]
       },
       {
-        title:    indent() + browser.i18n.getMessage('config_longPressOnNewTabButton_before'),
+        title:    indent() + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_before'),
         expert:   true,
         children: [
           {
-            title: browser.i18n.getMessage('config_longPressOnNewTabButton_newTabAction') + delimiter + browser.i18n.getMessage('config_longPressOnNewTabButton_after'),
-            key:   'longPressOnNewTabButton',
-            value: 'newtab-action-selector',
+            title: browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_noControl') + delimiter + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_after'),
+            key:   'autoAttachOnContextNewTabCommand',
+            value: Constants.kNEWTAB_DO_NOTHING,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_longPressOnNewTabButton_contextualIdentities') + delimiter + browser.i18n.getMessage('config_longPressOnNewTabButton_after'),
-            key:   'longPressOnNewTabButton',
-            value: 'contextual-identities-selector',
+            title: browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_independent') + delimiter + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_after'),
+            key:   'autoAttachOnContextNewTabCommand',
+            value: Constants.kNEWTAB_OPEN_AS_ORPHAN,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_longPressOnNewTabButton_none') + delimiter + browser.i18n.getMessage('config_longPressOnNewTabButton_after'),
-            key:   'longPressOnNewTabButton',
-            value: '',
+            title: browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_childTop') + delimiter + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_after'),
+            key:   'autoAttachOnContextNewTabCommand',
+            value: Constants.kNEWTAB_OPEN_AS_CHILD_TOP,
+            type:  'radio'
+          },
+          {
+            title: browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_childEnd') + delimiter + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_after'),
+            key:   'autoAttachOnContextNewTabCommand',
+            value: Constants.kNEWTAB_OPEN_AS_CHILD_END,
+            type:  'radio'
+          },
+          {
+            title: browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_sibling') + delimiter + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_after'),
+            key:   'autoAttachOnContextNewTabCommand',
+            value: Constants.kNEWTAB_OPEN_AS_SIBLING,
+            type:  'radio'
+          },
+          {
+            title: browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_nextSibling') + delimiter + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_after'),
+            key:   'autoAttachOnContextNewTabCommand',
+            value: Constants.kNEWTAB_OPEN_AS_NEXT_SIBLING,
+            type:  'radio'
+          },
+          {
+            title: browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_nextSiblingWithInheritedContainer') + delimiter + browser.i18n.getMessage('config_autoAttachOnContextNewTabCommand_after') + ' ' + browser.i18n.getMessage('config_firefoxCompatible_choice'),
+            key:   'autoAttachOnContextNewTabCommand',
+            value: Constants.kNEWTAB_OPEN_AS_NEXT_SIBLING_WITH_INHERITED_CONTAINER,
             type:  'radio'
           }
-        ],
+        ]
       },
       {
-        title:  browser.i18n.getMessage('config_showNewTabActionSelector_label'),
-        key:    'showNewTabActionSelector',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  browser.i18n.getMessage('config_showContextualIdentitiesSelector_label'),
-        key:    'showContextualIdentitiesSelector',
-        type:   'checkbox',
-        expert: true,
-      },
-      { type:   'separator',
-        expert: true, },
-      {
-        title:   browser.i18n.getMessage('config_autoAttachWithURL_caption'),
-        enabled: false,
-        expert:  true,
-      },
-      {
-        title:    indent() + browser.i18n.getMessage('config_autoAttachOnDuplicated_before'),
+        title:    indent() + browser.i18n.getMessage('config_duplicateTabAction_caption'),
         expert:   true,
         children: [
           {
@@ -1066,6 +689,66 @@ const mItems = [
             type:  'radio'
           }
         ]
+      },
+      {
+        title:    indent() + browser.i18n.getMessage('config_insertNewTabFromPinnedTabAt_caption'),
+        expert:   true,
+        children: [
+          {
+            title: browser.i18n.getMessage('config_insertNewTabFromPinnedTabAt_noControl'),
+            key:   'insertNewTabFromPinnedTabAt',
+            value: Constants.kINSERT_NO_CONTROL,
+            type:  'radio',
+          },
+          {
+            title: browser.i18n.getMessage('config_insertNewTabFromPinnedTabAt_nextToLastRelatedTab') + ' ' + browser.i18n.getMessage('config_firefoxCompatible_choice'),
+            key:   'insertNewTabFromPinnedTabAt',
+            value: Constants.kINSERT_NEXT_TO_LAST_RELATED_TAB,
+            type:  'radio',
+          },
+          {
+            title: browser.i18n.getMessage('config_insertNewTabFromPinnedTabAt_top'),
+            key:   'insertNewTabFromPinnedTabAt',
+            value: Constants.kINSERT_TOP,
+            type:  'radio',
+          },
+          {
+            title: browser.i18n.getMessage('config_insertNewTabFromPinnedTabAt_end'),
+            key:   'insertNewTabFromPinnedTabAt',
+            value: Constants.kINSERT_END,
+            type:  'radio',
+          },
+        ],
+      },
+      {
+        title:    indent() + browser.i18n.getMessage('config_insertNewTabFromFirefoxViewAt_caption'),
+        expert:   true,
+        children: [
+          {
+            title: browser.i18n.getMessage('config_insertNewTabFromFirefoxViewAt_noControl'),
+            key:   'insertNewTabFromFirefoxViewAt',
+            value: Constants.kINSERT_NO_CONTROL,
+            type:  'radio',
+          },
+          {
+            title: browser.i18n.getMessage('config_insertNewTabFromFirefoxViewAt_nextToLastRelatedTab') + ' ' + browser.i18n.getMessage('config_firefoxCompatible_choice'),
+            key:   'insertNewTabFromFirefoxViewAt',
+            value: Constants.kINSERT_NEXT_TO_LAST_RELATED_TAB,
+            type:  'radio',
+          },
+          {
+            title: browser.i18n.getMessage('config_insertNewTabFromFirefoxViewAt_top'),
+            key:   'insertNewTabFromFirefoxViewAt',
+            value: Constants.kINSERT_TOP,
+            type:  'radio',
+          },
+          {
+            title: browser.i18n.getMessage('config_insertNewTabFromFirefoxViewAt_end'),
+            key:   'insertNewTabFromFirefoxViewAt',
+            value: Constants.kINSERT_END,
+            type:  'radio',
+          },
+        ],
       },
       {
         title:    indent() + browser.i18n.getMessage('config_sameSiteOrphan_caption'),
@@ -1199,8 +882,6 @@ const mItems = [
           }
         ]
       },
-      { type:   'separator',
-        expert: true, },
       {
         title:    indent() + browser.i18n.getMessage('config_anyOtherTrigger_caption'),
         expert:   true,
@@ -1270,330 +951,90 @@ const mItems = [
           }
         ]
       },
-      { type:   'separator',
-        expert: true, },
       {
-        title:   browser.i18n.getMessage('config_groupTab_caption'),
+        title:    indent() + browser.i18n.getMessage('config_insertNewChildAt_caption'),
+        expert:   true,
+        children: [
+          {
+            title: browser.i18n.getMessage('config_insertNewChildAt_noControl'),
+            key:   'insertNewChildAt',
+            value: Constants.kINSERT_NO_CONTROL,
+            type:  'radio'
+          },
+          {
+            title: browser.i18n.getMessage('config_insertNewChildAt_nextToLastRelatedTab'),
+            key:   'insertNewChildAt',
+            value: Constants.kINSERT_NEXT_TO_LAST_RELATED_TAB,
+            type:  'radio'
+          },
+          {
+            title: browser.i18n.getMessage('config_insertNewChildAt_top'),
+            key:   'insertNewChildAt',
+            value: Constants.kINSERT_TOP,
+            type:  'radio'
+          },
+          {
+            title: browser.i18n.getMessage('config_insertNewChildAt_end'),
+            key:   'insertNewChildAt',
+            value: Constants.kINSERT_END,
+            type:  'radio'
+          }
+        ]
+      },
+      { type: 'separator', expert: true },
+      {
+        title:   browser.i18n.getMessage('config_newTabButton_caption'),
         enabled: false,
         expert:  true,
       },
       {
-        dynamicTitle: true,
-        get title() {
-          return indent() + browser.i18n.getMessage('config_tabBunchesDetectionTimeout_before') + delimiter + configs.tabBunchesDetectionTimeout + delimiter + browser.i18n.getMessage('config_tabBunchesDetectionTimeout_after');
-        },
-        enabled: false,
-        expert:  true,
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_autoGroupNewTabsFromBookmarks_label'),
-        key:    'autoGroupNewTabsFromBookmarks',
+        title:  indent() + browser.i18n.getMessage('config_showNewTabActionSelector_label'),
+        key:    'showNewTabActionSelector',
         type:   'checkbox',
-        expert: true
+        expert: true,
       },
       {
-        title:  indent(2) + browser.i18n.getMessage('config_restoreTreeForTabsFromBookmarks_label'),
-        key:    'restoreTreeForTabsFromBookmarks',
+        title:  indent() + browser.i18n.getMessage('config_showContextualIdentitiesSelector_label'),
+        key:    'showContextualIdentitiesSelector',
         type:   'checkbox',
-        expert: true
+        expert: true,
       },
       {
-        title:  indent() + browser.i18n.getMessage('config_autoGroupNewTabsFromOthers_label'),
-        key:    'autoGroupNewTabsFromOthers',
-        type:   'checkbox',
-        expert: true
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_warnOnAutoGroupNewTabs_label'),
-        key:    'warnOnAutoGroupNewTabs',
-        type:   'checkbox',
-        expert: true
-      },
-      {
-        title:  indent(4) + browser.i18n.getMessage('config_warnOnAutoGroupNewTabsWithListing_label'),
-        key:    'warnOnAutoGroupNewTabsWithListing',
-        type:   'checkbox',
-        expert: true
-      },
-      { type:   'separator',
-        expert: true },
-      {
-        title:  indent() + browser.i18n.getMessage('config_renderTreeInGroupTabs_label'),
-        key:    'renderTreeInGroupTabs',
-        type:   'checkbox',
-        expert: true
-      },
-      { type:   'separator',
-        expert: true },
-      {
-        title:   browser.i18n.getMessage('config_groupTabTemporaryState_caption'),
-        enabled: false,
-        expert:  true
-      },
-      {
-        title:    indent() + browser.i18n.getMessage('config_groupTabTemporaryStateForNewTabsFromBookmarks_label'),
+        title:    indent() + browser.i18n.getMessage('config_longPressOnNewTabButton_before'),
         expert:   true,
         children: [
           {
-            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_default'),
-            key:   'groupTabTemporaryStateForNewTabsFromBookmarks',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_NOTHING,
+            title: browser.i18n.getMessage('config_longPressOnNewTabButton_newTabAction') + delimiter + browser.i18n.getMessage('config_longPressOnNewTabButton_after'),
+            key:   'longPressOnNewTabButton',
+            value: 'newtab-action-selector',
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
-            key:   'groupTabTemporaryStateForNewTabsFromBookmarks',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
+            title: browser.i18n.getMessage('config_longPressOnNewTabButton_contextualIdentities') + delimiter + browser.i18n.getMessage('config_longPressOnNewTabButton_after'),
+            key:   'longPressOnNewTabButton',
+            value: 'contextual-identities-selector',
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
-            key:   'groupTabTemporaryStateForNewTabsFromBookmarks',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
+            title: browser.i18n.getMessage('config_longPressOnNewTabButton_none') + delimiter + browser.i18n.getMessage('config_longPressOnNewTabButton_after'),
+            key:   'longPressOnNewTabButton',
+            value: '',
             type:  'radio'
           }
-        ]
-      },
-      {
-        title:    indent() + browser.i18n.getMessage('config_groupTabTemporaryStateForNewTabsFromOthers_label'),
-        expert:   true,
-        children: [
-          {
-            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_default'),
-            key:   'groupTabTemporaryStateForNewTabsFromOthers',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_NOTHING,
-            type:  'radio'
-          },
-          {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
-            key:   'groupTabTemporaryStateForNewTabsFromOthers',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
-            type:  'radio'
-          },
-          {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
-            key:   'groupTabTemporaryStateForNewTabsFromOthers',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
-            type:  'radio'
-          }
-        ]
-      },
-      {
-        title:    indent() + browser.i18n.getMessage('config_groupTabTemporaryStateForOrphanedTabs_label'),
-        expert:   true,
-        children: [
-          {
-            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_default'),
-            key:   'groupTabTemporaryStateForOrphanedTabs',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_NOTHING,
-            type:  'radio'
-          },
-          {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
-            key:   'groupTabTemporaryStateForOrphanedTabs',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
-            type:  'radio'
-          },
-          {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
-            key:   'groupTabTemporaryStateForOrphanedTabs',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
-            type:  'radio'
-          }
-        ]
-      },
-      {
-        title:    indent() + browser.i18n.getMessage('config_groupTabTemporaryStateForAPI_label'),
-        expert:   true,
-        children: [
-          {
-            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_default'),
-            key:   'groupTabTemporaryStateForAPI',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_NOTHING,
-            type:  'radio'
-          },
-          {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
-            key:   'groupTabTemporaryStateForAPI',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
-            type:  'radio'
-          },
-          {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
-            key:   'groupTabTemporaryStateForAPI',
-            value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
-            type:  'radio'
-          },
         ],
+      },
+      {
+        title:       indent() + browser.i18n.getMessage('config_middleClickPasteURLOnNewTabButton_label'),
+        expert:      true,
+        key:         'middleClickPasteURLOnNewTabButton',
+        type:        'checkbox',
+        permissions: Permissions.CLIPBOARD_READ,
       },
     ],
   },
   {
-    title:    browser.i18n.getMessage('config_treeBehavior_caption'),
+    title:    browser.i18n.getMessage('config_closing_caption'),
     children: [
-      {
-        title:  browser.i18n.getMessage('config_autoCollapseExpandSubtreeOnAttach_label'),
-        key:    'autoCollapseExpandSubtreeOnAttach',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  browser.i18n.getMessage('config_autoCollapseExpandSubtreeOnSelect_label'),
-        key:    'autoCollapseExpandSubtreeOnSelect',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('config_autoCollapseExpandSubtreeOnSelectExceptActiveTabRemove_label'),
-        key:    'autoCollapseExpandSubtreeOnSelectExceptActiveTabRemove',
-        type:   'checkbox',
-        expert: true
-      },
-      {
-        title:  browser.i18n.getMessage('config_unfocusableCollapsedTab_label'),
-        key:    'unfocusableCollapsedTab',
-        type:   'checkbox',
-        expert: true
-      },
-      {
-        title:  browser.i18n.getMessage('config_expandNativeTabGroupByMemberTreeExpansion_label'),
-        key:    'expandNativeTabGroupByMemberTreeExpansion',
-        type:   'checkbox',
-        expert: true
-      },
-      {
-        title:  browser.i18n.getMessage('config_autoDiscardTabForUnexpectedFocus_label'),
-        key:    'autoDiscardTabForUnexpectedFocus',
-        type:   'checkbox',
-        expert: true
-      },
-      {
-        title:  browser.i18n.getMessage('config_avoidDiscardedTabToBeActivatedIfPossible_label'),
-        key:    'avoidDiscardedTabToBeActivatedIfPossible',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('config_avoidDiscardedTabToBeActivatedExceptGroupTabs_label'),
-        key:    'avoidDiscardedTabToBeActivatedExceptGroupTabs',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:       browser.i18n.getMessage('config_requestPermissions_allUrls_ctrlTabTracking'),
-        key:         'skipCollapsedTabsForTabSwitchingShortcuts',
-        type:        'checkbox',
-        permissions: Permissions.ALL_URLS,
-        get canRevoke() {
-          return !configs.tabPreviewTooltip && !configs.skipCollapsedTabsForTabSwitchingShortcuts;
-        },
-      },
-      {
-        dynamicTitle: true,
-        get title() {
-          return indent() + browser.i18n.getMessage('config_autoExpandOnTabSwitchingShortcutsDelay_before') + delimiter + configs.autoExpandOnTabSwitchingShortcutsDelay + delimiter + browser.i18n.getMessage('config_autoExpandOnTabSwitchingShortcutsDelay_after');
-        },
-        key:    'autoExpandOnTabSwitchingShortcuts',
-        type:   'checkbox',
-        expert: true
-      },
-      {
-        title:   indent() + browser.i18n.getMessage('config_accelKey_label'),
-        enabled: false,
-        expert:  true
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_accelKey_auto'),
-        key:    'accelKey',
-        value:  '',
-        type:   'radio',
-        expert: true,
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_accelKey_alt'),
-        key:    'accelKey',
-        value:  'alt',
-        type:   'radio',
-        expert: true,
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_accelKey_control'),
-        key:    'accelKey',
-        value:  'control',
-        type:   'radio',
-        expert: true,
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_accelKey_meta'),
-        key:    'accelKey',
-        value:  'meta',
-        type:   'radio',
-        expert: true,
-      },
-      { type: 'separator', expert: true },
-      {
-        title:    browser.i18n.getMessage('config_treeDoubleClickBehavior_caption'),
-        expert:   true,
-        children: [
-          {
-            title: browser.i18n.getMessage('config_treeDoubleClickBehavior_toggleCollapsed'),
-            key:   'treeDoubleClickBehavior',
-            value: Constants.kTREE_DOUBLE_CLICK_BEHAVIOR_TOGGLE_COLLAPSED,
-            type:  'radio'
-          },
-          {
-            title: browser.i18n.getMessage('config_treeDoubleClickBehavior_toggleSticky'),
-            key:   'treeDoubleClickBehavior',
-            value: Constants.kTREE_DOUBLE_CLICK_BEHAVIOR_TOGGLE_STICKY,
-            type:  'radio'
-          },
-          {
-            title: `${browser.i18n.getMessage('config_treeDoubleClickBehavior_close')}${browser.i18n.getMessage('config_treeDoubleClickBehavior_close_note')}`,
-            key:   'treeDoubleClickBehavior',
-            value: Constants.kTREE_DOUBLE_CLICK_BEHAVIOR_CLOSE,
-            type:  'radio'
-          },
-          {
-            title: browser.i18n.getMessage('config_treeDoubleClickBehavior_none'),
-            key:   'treeDoubleClickBehavior',
-            value: Constants.kTREE_DOUBLE_CLICK_BEHAVIOR_NONE,
-            type:  'radio'
-          }
-        ]
-      },
-      {
-        title:    browser.i18n.getMessage('config_successorTabControlLevel_caption'),
-        expert:   true,
-        children: [
-          {
-            title: browser.i18n.getMessage('config_successorTabControlLevel_inTree'),
-            key:   'successorTabControlLevel',
-            value: Constants.kSUCCESSOR_TAB_CONTROL_IN_TREE,
-            type:  'radio'
-          },
-          {
-            title: browser.i18n.getMessage('config_successorTabControlLevel_simulateDefault'),
-            key:   'successorTabControlLevel',
-            value: Constants.kSUCCESSOR_TAB_CONTROL_SIMULATE_DEFAULT,
-            type:  'radio'
-          },
-          {
-            title: browser.i18n.getMessage('config_successorTabControlLevel_never'),
-            key:   'successorTabControlLevel',
-            value: Constants.kSUCCESSOR_TAB_CONTROL_NEVER,
-            type:  'radio'
-          }
-        ]
-      },
-      {
-        title: browser.i18n.getMessage('config_simulateSelectOwnerOnClose_label'),
-        key:   'simulateSelectOwnerOnClose',
-        type:  'checkbox',
-        get visible() {
-          return typeof browser.tabs.moveInSuccession == 'function';
-        },
-        expert: true,
-      },
       {
         title:    browser.i18n.getMessage('config_parentTabOperationBehaviorMode_caption'),
         children: [
@@ -1605,7 +1046,6 @@ const mItems = [
           },
           {
             title:    indent() + browser.i18n.getMessage('config_closeParentBehavior_insideSidebar'),
-            expert:   true,
             children: [
               {
                 title: browser.i18n.getMessage('config_parentTabOperationBehavior_replaceWithGroupTab'),
@@ -1635,7 +1075,6 @@ const mItems = [
           },
           {
             title:    indent() + browser.i18n.getMessage('config_closeParentBehavior_outsideSidebar'),
-            expert:   true,
             children: [
               {
                 title: browser.i18n.getMessage('config_parentTabOperationBehavior_replaceWithGroupTab'),
@@ -1673,7 +1112,6 @@ const mItems = [
           },
           {
             title:    indent() + browser.i18n.getMessage('config_parentTabOperationBehaviorMode_consistent_caption'),
-            expert:   true,
             children: [
               {
                 title: browser.i18n.getMessage('config_parentTabOperationBehavior_replaceWithGroupTab'),
@@ -2090,213 +1528,279 @@ const mItems = [
           }
         ]
       },
+      { type: 'separator' },
       {
-        title:    browser.i18n.getMessage('config_fixupTreeOnTabVisibilityChanged_caption'),
+        title:    browser.i18n.getMessage('config_successorTabControlLevel_caption'),
         children: [
           {
-            title: browser.i18n.getMessage('config_fixupTreeOnTabVisibilityChanged_fix'),
-            key:   'fixupTreeOnTabVisibilityChanged',
-            value: true,
+            title: browser.i18n.getMessage('config_successorTabControlLevel_inTree'),
+            key:   'successorTabControlLevel',
+            value: Constants.kSUCCESSOR_TAB_CONTROL_IN_TREE,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_fixupTreeOnTabVisibilityChanged_keep'),
-            key:   'fixupTreeOnTabVisibilityChanged',
-            value: false,
+            title: browser.i18n.getMessage('config_successorTabControlLevel_simulateDefault'),
+            key:   'successorTabControlLevel',
+            value: Constants.kSUCCESSOR_TAB_CONTROL_SIMULATE_DEFAULT,
+            type:  'radio'
+          },
+          {
+            title: browser.i18n.getMessage('config_successorTabControlLevel_never'),
+            key:   'successorTabControlLevel',
+            value: Constants.kSUCCESSOR_TAB_CONTROL_NEVER,
             type:  'radio'
           }
         ]
       },
       {
-        title:    browser.i18n.getMessage('config_insertNewChildAt_caption'),
-        expert:   true,
-        children: [
-          {
-            title: browser.i18n.getMessage('config_insertNewChildAt_noControl'),
-            key:   'insertNewChildAt',
-            value: Constants.kINSERT_NO_CONTROL,
-            type:  'radio'
-          },
-          {
-            title: browser.i18n.getMessage('config_insertNewChildAt_nextToLastRelatedTab'),
-            key:   'insertNewChildAt',
-            value: Constants.kINSERT_NEXT_TO_LAST_RELATED_TAB,
-            type:  'radio'
-          },
-          {
-            title: browser.i18n.getMessage('config_insertNewChildAt_top'),
-            key:   'insertNewChildAt',
-            value: Constants.kINSERT_TOP,
-            type:  'radio'
-          },
-          {
-            title: browser.i18n.getMessage('config_insertNewChildAt_end'),
-            key:   'insertNewChildAt',
-            value: Constants.kINSERT_END,
-            type:  'radio'
-          }
-        ]
-      },
-    ]
-  },
-  {
-    title:    browser.i18n.getMessage('config_more_caption'),
-    children: [
-      {
-        title:   browser.i18n.getMessage('config_drag_caption'),
-        enabled: false,
-      },
-      //{ type: 'separator' },
-      {
-        title:   indent() + browser.i18n.getMessage('config_tabDragBehavior_caption'),
-        enabled: false,
-      },
-      // These options are too complex to put in the menu UI, so I simply redirect to the options page.
-      {
-        title: indent(2) + browser.i18n.getMessage('config_tabDragBehavior_label') + '...',
-        url:   `${Constants.kSHORTHAND_URIS.options}#tabDragBehaviorConfigsGroup`,
-      },
-      {
-        title: indent(2) + browser.i18n.getMessage('config_tabDragBehaviorShift_label') + '...',
-        url:   `${Constants.kSHORTHAND_URIS.options}#tabDragBehaviorConfigsGroup`,
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_showTabDragBehaviorNotification_label'),
-        key:    'showTabDragBehaviorNotification',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title: indent(2) + browser.i18n.getMessage('config_enlargeDropAreaToCreateNewGroupWithShiftKey_label'),
-        key:   'enlargeDropAreaToCreateNewGroupWithShiftKey',
+        title: browser.i18n.getMessage('config_simulateSelectOwnerOnClose_label'),
+        key:   'simulateSelectOwnerOnClose',
         type:  'checkbox',
-      },
-      //{ type: 'separator' },
-      {
-        title:   indent() + browser.i18n.getMessage('config_dropLinksOnTabBehavior_caption'),
-        enabled: false,
-        expert:  true,
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_dropLinksOnTabBehavior_ask'),
-        key:    'dropLinksOnTabBehavior',
-        value:  Constants.kDROPLINK_ASK,
-        type:   'radio',
-        expert: true,
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_dropLinksOnTabBehavior_load'),
-        key:    'dropLinksOnTabBehavior',
-        value:  Constants.kDROPLINK_LOAD,
-        type:   'radio',
-        expert: true,
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_dropLinksOnTabBehavior_newtab'),
-        key:    'dropLinksOnTabBehavior',
-        value:  Constants.kDROPLINK_NEWTAB,
-        type:   'radio',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('config_simulateTabsLoadInBackgroundInverted_label'),
-        type:   'checkbox',
-        key:    'simulateTabsLoadInBackgroundInverted',
-        expert: true,
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_tabsLoadInBackgroundDiscarded_label'),
-        type:   'checkbox',
-        key:    'tabsLoadInBackgroundDiscarded',
-        expert: true,
-      },
-      //{ type: 'separator', expert: true },
-      {
-        title:   indent() + browser.i18n.getMessage('config_insertDroppedTabsAt_caption'),
-        enabled: false,
-        expert:  true,
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_insertDroppedTabsAt_inherit'),
-        key:    'insertDroppedTabsAt',
-        value:  Constants.kINSERT_INHERIT,
-        type:   'radio',
-        expert: true,
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_insertDroppedTabsAt_first'),
-        key:    'insertDroppedTabsAt',
-        value:  Constants.kINSERT_TOP,
-        type:   'radio',
-        expert: true,
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_insertDroppedTabsAt_end'),
-        key:    'insertDroppedTabsAt',
-        value:  Constants.kINSERT_END,
-        type:   'radio',
-        expert: true,
-      },
-      //{ type: 'separator', expert: true },
-      {
-        dynamicTitle: true,
-        get title() {
-          return indent() + browser.i18n.getMessage('config_autoExpandOnLongHoverDelay_before') + delimiter + configs.autoExpandOnLongHoverDelay +     delimiter + browser.i18n.getMessage('config_autoExpandOnLongHoverDelay_after');
+        get visible() {
+          return typeof browser.tabs.moveInSuccession == 'function';
         },
-        key:    'autoExpandOnLongHover',
+      },
+      {
+        title:  browser.i18n.getMessage('config_avoidDiscardedTabToBeActivatedIfPossible_label'),
+        key:    'avoidDiscardedTabToBeActivatedIfPossible',
         type:   'checkbox',
         expert: true,
       },
       {
-        title:  indent(2) + browser.i18n.getMessage('config_autoExpandOnLongHoverRestoreIniitalState_label'),
-        key:    'autoExpandOnLongHoverRestoreInitialState',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent(2) + browser.i18n.getMessage('config_autoExpandIntelligently_label'),
-        key:    'autoExpandIntelligently',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:  indent() + browser.i18n.getMessage('config_ignoreTabDropNearSidebarArea_label'),
-        key:    'ignoreTabDropNearSidebarArea',
+        title:  indent() + browser.i18n.getMessage('config_avoidDiscardedTabToBeActivatedExceptGroupTabs_label'),
+        key:    'avoidDiscardedTabToBeActivatedExceptGroupTabs',
         type:   'checkbox',
         expert: true,
       },
       { type: 'separator' },
       {
-        title:   browser.i18n.getMessage('config_advanced_caption'),
-        enabled: false
-      },
-      {
-        title: indent() + browser.i18n.getMessage('config_warnOnCloseTabs_label'),
+        title: browser.i18n.getMessage('config_warnOnCloseTabs_label'),
         key:   'warnOnCloseTabs',
         type:  'checkbox'
       },
       {
-        title: indent(2) + browser.i18n.getMessage('config_warnOnCloseTabsByClosebox_label'),
+        title: browser.i18n.getMessage('config_warnOnCloseTabsByClosebox_label'),
         key:   'warnOnCloseTabsByClosebox',
         type:  'checkbox',
       },
       {
-        title:  indent(2) + browser.i18n.getMessage('config_warnOnCloseTabsWithListing_label'),
+        title:  browser.i18n.getMessage('config_warnOnCloseTabsWithListing_label'),
         key:    'warnOnCloseTabsWithListing',
         type:   'checkbox',
         expert: true
       },
       {
-        title:  indent() + browser.i18n.getMessage('config_useCachedTree_label'),
-        key:    'useCachedTree',
+        title:  browser.i18n.getMessage('config_undoMultipleTabsClose_label'),
+        key:    'undoMultipleTabsClose',
         type:   'checkbox',
         expert: true,
       },
+    ],
+  },
+  {
+    title:    browser.i18n.getMessage('config_grouping_caption'),
+    children: [
       {
-        title:  indent(2) + browser.i18n.getMessage('config_persistCachedTree_label'),
-        key:    'persistCachedTree',
+        title:   browser.i18n.getMessage('config_groupTab_caption'),
+        enabled: false,
+      },
+      {
+        title: indent() + browser.i18n.getMessage('config_autoGroupNewTabsFromPinned_label'),
+        key:   'autoGroupNewTabsFromPinned',
+        type:  'checkbox',
+      },
+      {
+        title: indent() + browser.i18n.getMessage('config_autoGroupNewTabsFromFirefoxView_label'),
+        key:   'autoGroupNewTabsFromFirefoxView',
+        type:  'checkbox',
+      },
+      {
+        title: indent() + browser.i18n.getMessage('config_autoGroupNewTabsFromBookmarks_label'),
+        key:   'autoGroupNewTabsFromBookmarks',
+        type:  'checkbox',
+      },
+      {
+        title: indent() + browser.i18n.getMessage('config_autoGroupNewTabsFromOthers_label'),
+        key:   'autoGroupNewTabsFromOthers',
+        type:  'checkbox',
+      },
+      {
+        title: indent() + browser.i18n.getMessage('config_renderTreeInGroupTabs_label'),
+        key:   'renderTreeInGroupTabs',
+        type:  'checkbox',
+      },
+      { type: 'separator' },
+      {
+        title:   browser.i18n.getMessage('config_groupTabTemporaryState_caption'),
+        enabled: false,
+      },
+      {
+        title:    indent() + browser.i18n.getMessage('config_groupTabTemporaryStateForChildrenOfPinned_label'),
+        children: [
+          {
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_default'),
+            key:   'groupTabTemporaryStateForChildrenOfPinned',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_NOTHING,
+            type:  'radio'
+          },
+          {
+            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            key:   'groupTabTemporaryStateForChildrenOfPinned',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
+            type:  'radio'
+          },
+          {
+            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            key:   'groupTabTemporaryStateForChildrenOfPinned',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
+            type:  'radio'
+          }
+        ]
+      },
+      {
+        title:    indent() + browser.i18n.getMessage('config_groupTabTemporaryStateForChildrenOfFirefoxView_label'),
+        children: [
+          {
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_default'),
+            key:   'groupTabTemporaryStateForChildrenOfFirefoxView',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_NOTHING,
+            type:  'radio'
+          },
+          {
+            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            key:   'groupTabTemporaryStateForChildrenOfFirefoxView',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
+            type:  'radio'
+          },
+          {
+            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            key:   'groupTabTemporaryStateForChildrenOfFirefoxView',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
+            type:  'radio'
+          }
+        ],
+      },
+      {
+        title:    indent() + browser.i18n.getMessage('config_groupTabTemporaryStateForNewTabsFromBookmarks_label'),
+        children: [
+          {
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_default'),
+            key:   'groupTabTemporaryStateForNewTabsFromBookmarks',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_NOTHING,
+            type:  'radio'
+          },
+          {
+            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            key:   'groupTabTemporaryStateForNewTabsFromBookmarks',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
+            type:  'radio'
+          },
+          {
+            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            key:   'groupTabTemporaryStateForNewTabsFromBookmarks',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
+            type:  'radio'
+          }
+        ]
+      },
+      {
+        title:    indent() + browser.i18n.getMessage('config_groupTabTemporaryStateForNewTabsFromOthers_label'),
+        children: [
+          {
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_default'),
+            key:   'groupTabTemporaryStateForNewTabsFromOthers',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_NOTHING,
+            type:  'radio'
+          },
+          {
+            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            key:   'groupTabTemporaryStateForNewTabsFromOthers',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
+            type:  'radio'
+          },
+          {
+            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            key:   'groupTabTemporaryStateForNewTabsFromOthers',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
+            type:  'radio'
+          }
+        ]
+      },
+      {
+        title:    indent() + browser.i18n.getMessage('config_groupTabTemporaryStateForOrphanedTabs_label'),
+        children: [
+          {
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_default'),
+            key:   'groupTabTemporaryStateForOrphanedTabs',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_NOTHING,
+            type:  'radio'
+          },
+          {
+            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            key:   'groupTabTemporaryStateForOrphanedTabs',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
+            type:  'radio'
+          },
+          {
+            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            key:   'groupTabTemporaryStateForOrphanedTabs',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
+            type:  'radio'
+          }
+        ]
+      },
+      {
+        title:    indent() + browser.i18n.getMessage('config_groupTabTemporaryStateForAPI_label'),
+        children: [
+          {
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_default'),
+            key:   'groupTabTemporaryStateForAPI',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_NOTHING,
+            type:  'radio'
+          },
+          {
+            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            key:   'groupTabTemporaryStateForAPI',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
+            type:  'radio'
+          },
+          {
+            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            key:   'groupTabTemporaryStateForAPI',
+            value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
+            type:  'radio'
+          },
+        ],
+      },
+      { type: 'separator', expert: true },
+      {
+        title:   browser.i18n.getMessage('config_groupTabConditions_caption'),
+        enabled: false,
+        expert:  true,
+      },
+      {
+        title:  indent() + browser.i18n.getMessage('config_restoreTreeForTabsFromBookmarks_label'),
+        key:    'restoreTreeForTabsFromBookmarks',
         type:   'checkbox',
-        expert: true,
+        expert: true
+      },
+      {
+        title:  indent() + browser.i18n.getMessage('config_warnOnAutoGroupNewTabs_label'),
+        key:    'warnOnAutoGroupNewTabs',
+        type:   'checkbox',
+        expert: true
+      },
+      {
+        title:  indent(2) + browser.i18n.getMessage('config_warnOnAutoGroupNewTabsWithListing_label'),
+        key:    'warnOnAutoGroupNewTabsWithListing',
+        type:   'checkbox',
+        expert: true
+      },
+      { type: 'separator', expert: true },
+      {
+        title:   browser.i18n.getMessage('config_nativeTabGroups_caption'),
+        enabled: false,
+        expert:  true,
       },
       {
         title:  indent() + browser.i18n.getMessage('config_tabGroupsEnabled_label'),
@@ -2325,85 +1829,506 @@ const mItems = [
         type:   'radio',
         expert: true
       },
+    ],
+  },
+  {
+    title:    browser.i18n.getMessage('config_more_caption'),
+    children: [
       {
-        title:  indent() + browser.i18n.getMessage('config_undoMultipleTabsClose_label'),
-        key:    'undoMultipleTabsClose',
-        type:   'checkbox',
-        expert: true,
-      },
-      {
-        title:       indent() + browser.i18n.getMessage('config_requestPermissions_bookmarks_context'),
-        type:        'checkbox',
-        permissions: Permissions.BOOKMARKS
-      },
-      { type: 'separator' },
-      {
-        title:   browser.i18n.getMessage('config_addons_caption'),
-        enabled: false
-      },
-      {
-        title: indent() + browser.i18n.getMessage('config_APIEnabled_label'),
-        key:   'APIEnabled',
-        type:  'checkbox',
-      },
-      { type: 'separator' },
-      {
-        title:   browser.i18n.getMessage('config_debug_caption'),
-        enabled: false
-      },
-      {
-        title:    indent() + browser.i18n.getMessage('config_colorScheme_caption'),
+        title:    browser.i18n.getMessage('config_drag_caption'),
         children: [
           {
-            title: browser.i18n.getMessage('config_colorScheme_photon'),
-            key:   'colorScheme',
-            value: 'photon',
-            type:  'radio'
+            title:   browser.i18n.getMessage('config_tabDragBehavior_caption'),
+            enabled: false,
+          },
+          // These options are too complex to put in the menu UI, so I simply redirect to the options page.
+          {
+            title: indent() + browser.i18n.getMessage('config_tabDragBehavior_label') + '...',
+            url:   `${Constants.kSHORTHAND_URIS.options}#tabDragBehaviorConfigsGroup`,
           },
           {
-            title: browser.i18n.getMessage('config_colorScheme_systemColor'),
-            key:   'colorScheme',
-            value: 'system-color',
-            type:  'radio'
-          }
-        ]
+            title: indent() + browser.i18n.getMessage('config_tabDragBehaviorShift_label') + '...',
+            url:   `${Constants.kSHORTHAND_URIS.options}#tabDragBehaviorConfigsGroup`,
+          },
+          {
+            title:  indent() + browser.i18n.getMessage('config_showTabDragBehaviorNotification_label'),
+            key:    'showTabDragBehaviorNotification',
+            type:   'checkbox',
+            expert: true,
+          },
+          {
+            title:  indent() + browser.i18n.getMessage('config_ignoreTabDropNearSidebarArea_label'),
+            key:    'ignoreTabDropNearSidebarArea',
+            type:   'checkbox',
+            expert: true,
+          },
+          { type: 'separator' },
+          {
+            title:   browser.i18n.getMessage('config_dropTabs_caption'),
+            enabled: false,
+          },
+          {
+            title: indent() + browser.i18n.getMessage('config_enlargeDropAreaToCreateNewGroupWithShiftKey_label'),
+            key:   'enlargeDropAreaToCreateNewGroupWithShiftKey',
+            type:  'checkbox',
+          },
+          {
+            title:   indent() + browser.i18n.getMessage('config_insertDroppedTabsAt_caption'),
+            enabled: false,
+            expert:  true,
+          },
+          {
+            title:  indent(2) + browser.i18n.getMessage('config_insertDroppedTabsAt_inherit'),
+            key:    'insertDroppedTabsAt',
+            value:  Constants.kINSERT_INHERIT,
+            type:   'radio',
+            expert: true,
+          },
+          {
+            title:  indent(2) + browser.i18n.getMessage('config_insertDroppedTabsAt_first'),
+            key:    'insertDroppedTabsAt',
+            value:  Constants.kINSERT_TOP,
+            type:   'radio',
+            expert: true,
+          },
+          {
+            title:  indent(2) + browser.i18n.getMessage('config_insertDroppedTabsAt_end'),
+            key:    'insertDroppedTabsAt',
+            value:  Constants.kINSERT_END,
+            type:   'radio',
+            expert: true,
+          },
+          {
+            dynamicTitle: true,
+            get title() {
+              return indent() + browser.i18n.getMessage('config_autoExpandOnLongHoverDelay_before') + delimiter + configs.autoExpandOnLongHoverDelay +     delimiter + browser.i18n.getMessage('config_autoExpandOnLongHoverDelay_after');
+            },
+            key:    'autoExpandOnLongHover',
+            type:   'checkbox',
+            expert: true,
+          },
+          {
+            title:  indent(2) + browser.i18n.getMessage('config_autoExpandOnLongHoverRestoreIniitalState_label'),
+            key:    'autoExpandOnLongHoverRestoreInitialState',
+            type:   'checkbox',
+            expert: true,
+          },
+          { type: 'separator', expert: true },
+          {
+            title:   browser.i18n.getMessage('config_dropLinks_caption'),
+            enabled: false,
+            expert:  true,
+          },
+          {
+            title:   indent() + browser.i18n.getMessage('config_dropLinksOnTabBehavior_caption'),
+            enabled: false,
+            expert:  true,
+          },
+          {
+            title:  indent(2) + browser.i18n.getMessage('config_dropLinksOnTabBehavior_ask'),
+            key:    'dropLinksOnTabBehavior',
+            value:  Constants.kDROPLINK_ASK,
+            type:   'radio',
+            expert: true,
+          },
+          {
+            title:  indent(2) + browser.i18n.getMessage('config_dropLinksOnTabBehavior_load'),
+            key:    'dropLinksOnTabBehavior',
+            value:  Constants.kDROPLINK_LOAD,
+            type:   'radio',
+            expert: true,
+          },
+          {
+            title:  indent(2) + browser.i18n.getMessage('config_dropLinksOnTabBehavior_newtab'),
+            key:    'dropLinksOnTabBehavior',
+            value:  Constants.kDROPLINK_NEWTAB,
+            type:   'radio',
+            expert: true,
+          },
+          {
+            title:  indent() + browser.i18n.getMessage('config_simulateTabsLoadInBackgroundInverted_label'),
+            type:   'checkbox',
+            key:    'simulateTabsLoadInBackgroundInverted',
+            expert: true,
+          },
+          {
+            title:  indent() + browser.i18n.getMessage('config_tabsLoadInBackgroundDiscarded_label'),
+            type:   'checkbox',
+            key:    'tabsLoadInBackgroundDiscarded',
+            expert: true,
+          },
+        ],
       },
       {
-        title:  indent() + browser.i18n.getMessage('config_enableLinuxBehaviors_label'),
-        key:    'enableLinuxBehaviors',
-        type:   'checkbox',
-        expert: true,
+        title:    browser.i18n.getMessage('config_context_caption'),
+        children: [
+          {
+            title:   browser.i18n.getMessage('config_extraItems_tabs_caption'),
+            enabled: false,
+          },
+          {
+            title:    indent() + browser.i18n.getMessage('config_extraItems_tabs_topLevel'),
+            children: [
+              {
+                title: browser.i18n.getMessage('context_toggleSticky_command'),
+                key:   'context_topLevel_toggleSticky',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_reloadTree_command'),
+                key:   'context_topLevel_reloadTree',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_reloadDescendants_command'),
+                key:   'context_topLevel_reloadDescendants',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_unblockAutoplayTree_command'),
+                key:   'context_topLevel_unblockAutoplayTree',
+                type:  'checkbox',
+                get visible() {
+                  return configs.exposeUnblockAutoplayFeatures;
+                },
+              },
+              {
+                title: browser.i18n.getMessage('context_unblockAutoplayDescendants_command'),
+                key:   'context_topLevel_unblockAutoplayDescendants',
+                type:  'checkbox',
+                get visible() {
+                  return configs.exposeUnblockAutoplayFeatures;
+                },
+              },
+              {
+                title: browser.i18n.getMessage('context_toggleMuteTree_command'),
+                key:   'context_topLevel_toggleMuteTree',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_toggleMuteDescendants_command'),
+                key:   'context_topLevel_toggleMuteDescendants',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_unloadTree_command'),
+                key:   'context_topLevel_unloadTree',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_unloadDescendants_command'),
+                key:   'context_topLevel_unloadDescendants',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_closeTree_command'),
+                key:   'context_topLevel_closeTree',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_closeDescendants_command'),
+                key:   'context_topLevel_closeDescendants',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_closeOthers_command'),
+                key:   'context_topLevel_closeOthers',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_collapseTree_command'),
+                key:   'context_topLevel_collapseTree',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_collapseTreeRecursively_command'),
+                key:   'context_topLevel_collapseTreeRecursively',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_collapseAll_command'),
+                key:   'context_topLevel_collapseAll',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_expandTree_command'),
+                key:   'context_topLevel_expandTree',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_expandTreeRecursively_command'),
+                key:   'context_topLevel_expandTreeRecursively',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_expandAll_command'),
+                key:   'context_topLevel_expandAll',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_bookmarkTree_command'),
+                key:   'context_topLevel_bookmarkTree',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_sendTreeToDevice_command'),
+                key:   'context_topLevel_sendTreeToDevice',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_copyTreeLinks_command'),
+                key:   'context_topLevel_copyTreeLinks',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_copyDescendantsLinks_command'),
+                key:   'context_topLevel_copyDescendantsLinks',
+                type:  'checkbox',
+              },
+            ],
+          },
+          {
+            title:    indent() + browser.i18n.getMessage('config_extraItems_tabs_subMenu'),
+            children: [
+              {
+                title: browser.i18n.getMessage('context_toggleSticky_command'),
+                key:   'context_toggleSticky',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_reloadTree_command'),
+                key:   'context_reloadTree',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_reloadDescendants_command'),
+                key:   'context_reloadDescendants',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_unblockAutoplayTree_command'),
+                key:   'context_unblockAutoplayTree',
+                type:  'checkbox',
+                get visible() {
+                  return configs.exposeUnblockAutoplayFeatures;
+                },
+              },
+              {
+                title: browser.i18n.getMessage('context_unblockAutoplayDescendants_command'),
+                key:   'context_unblockAutoplayDescendants',
+                type:  'checkbox',
+                get visible() {
+                  return configs.exposeUnblockAutoplayFeatures;
+                },
+              },
+              {
+                title: browser.i18n.getMessage('context_toggleMuteTree_command'),
+                key:   'context_toggleMuteTree',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_toggleMuteDescendants_command'),
+                key:   'context_toggleMuteDescendants',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_unloadTree_command'),
+                key:   'context_unloadTree',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_unloadDescendants_command'),
+                key:   'context_unloadDescendants',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_closeTree_command'),
+                key:   'context_closeTree',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_closeDescendants_command'),
+                key:   'context_closeDescendants',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_closeOthers_command'),
+                key:   'context_closeOthers',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_collapseTree_command'),
+                key:   'context_collapseTree',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_collapseTreeRecursively_command'),
+                key:   'context_collapseTreeRecursively',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_collapseAll_command'),
+                key:   'context_collapseAll',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_expandTree_command'),
+                key:   'context_expandTree',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_expandTreeRecursively_command'),
+                key:   'context_expandTreeRecursively',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_expandAll_command'),
+                key:   'context_expandAll',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_bookmarkTree_command'),
+                key:   'context_bookmarkTree',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_sendTreeToDevice_command'),
+                key:   'context_sendTreeToDevice',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_copyTreeLinks_command'),
+                key:   'context_copyTreeLinks',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_copyDescendantsLinks_command'),
+                key:   'context_copyDescendantsLinks',
+                type:  'checkbox',
+              },
+            ],
+          },
+          {
+            title: indent() + browser.i18n.getMessage('config_showTreeCommandsInTabsContextMenuGlobally_label'),
+            key:   'showTreeCommandsInTabsContextMenuGlobally',
+            type:  'checkbox',
+          },
+        ],
       },
       {
-        title:  indent() + browser.i18n.getMessage('config_enableMacOSBehaviors_label'),
-        key:    'enableMacOSBehaviors',
-        type:   'checkbox',
-        expert: true,
+        title:    browser.i18n.getMessage('config_bookmarks_caption'),
+        children: [
+          {
+            title:       browser.i18n.getMessage('config_requestPermissions_bookmarks'),
+            type:        'checkbox',
+            permissions: Permissions.BOOKMARKS
+          },
+          { type: 'separator', expert: true },
+          {
+            title:   browser.i18n.getMessage('config_extraItems_bookmarks_caption'),
+            enabled: false,
+            expert:  true,
+          },
+          {
+            title:  indent() + sanitizeAccesskeyMark(browser.i18n.getMessage('context_openAllBookmarksWithStructure_label')),
+            key:    'context_openAllBookmarksWithStructure',
+            type:   'checkbox',
+            expert: true,
+          },
+          {
+            title:  indent() + sanitizeAccesskeyMark(browser.i18n.getMessage('context_openAllBookmarksWithStructureRecursively_label')),
+            key:    'context_openAllBookmarksWithStructureRecursively',
+            type:   'checkbox',
+            expert: true,
+          },
+          {
+            title:  indent() + browser.i18n.getMessage('config_openAllBookmarksWithStructureDiscarded_label'),
+            key:    'openAllBookmarksWithStructureDiscarded',
+            type:   'checkbox',
+            expert: true,
+          },
+          {
+            title:  indent() + browser.i18n.getMessage('config_suppressGroupTabForStructuredTabsFromBookmarks_label'),
+            key:    'suppressGroupTabForStructuredTabsFromBookmarks',
+            type:   'checkbox',
+            expert: true,
+          },
+        ],
       },
       {
-        title:  indent() + browser.i18n.getMessage('config_loggingQueries_label'),
-        key:    'loggingQueries',
-        type:   'checkbox',
-        expert: true,
+        title:    browser.i18n.getMessage('config_addons_caption'),
+        children: [
+          {
+            title: browser.i18n.getMessage('config_APIEnabled_label'),
+            key:   'APIEnabled',
+            type:  'checkbox',
+          },
+        ],
       },
       {
-        title:  indent(2) + browser.i18n.getMessage('config_loggingConnectionMessages_label'),
-        key:    'loggingConnectionMessages',
-        type:   'checkbox',
-        expert: true,
+        title:    browser.i18n.getMessage('config_advanced_caption'),
+        expert:   true,
+        children: [
+          {
+            title: browser.i18n.getMessage('config_useCachedTree_label'),
+            key:   'useCachedTree',
+            type:  'checkbox',
+          },
+          {
+            title: indent() + browser.i18n.getMessage('config_persistCachedTree_label'),
+            key:   'persistCachedTree',
+            type:  'checkbox',
+          },
+          { type: 'separator' },
+          {
+            title: browser.i18n.getMessage('config_showDialogInSidebar_label'),
+            key:   'showDialogInSidebar',
+            type:  'checkbox',
+          },
+        ],
       },
       {
-        title: indent() + browser.i18n.getMessage('config_debug_label'),
-        key:   'debug',
-        type:  'checkbox'
+        title:    browser.i18n.getMessage('config_debug_caption'),
+        children: [
+          {
+            title:  browser.i18n.getMessage('config_enableLinuxBehaviors_label'),
+            key:    'enableLinuxBehaviors',
+            type:   'checkbox',
+            expert: true,
+          },
+          {
+            title:  browser.i18n.getMessage('config_enableMacOSBehaviors_label'),
+            key:    'enableMacOSBehaviors',
+            type:   'checkbox',
+            expert: true,
+          },
+          { type: 'separator', expert: true },
+          {
+            title: browser.i18n.getMessage('config_debug_label'),
+            key:   'debug',
+            type:  'checkbox'
+          },
+          {
+            title:  browser.i18n.getMessage('config_loggingQueries_label'),
+            key:    'loggingQueries',
+            type:   'checkbox',
+            expert: true,
+          },
+          {
+            title:  browser.i18n.getMessage('config_loggingConnectionMessages_label'),
+            key:    'loggingConnectionMessages',
+            type:   'checkbox',
+            expert: true,
+          },
+        ],
       },
       { type: 'separator' },
       {
         title: browser.i18n.getMessage('config_showExpertOptions_label'),
         key:   'showExpertOptions',
         type:  'checkbox'
-      }
-    ]
+      },
+    ],
   }
 ];
 

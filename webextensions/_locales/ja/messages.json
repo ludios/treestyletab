@@ -585,7 +585,6 @@
   "config_newTabPositions_container": { "message": "コンテナー" },
   "config_newTabPositions_description": { "message": "既存のタブから開かれたタブについては、開き元のタブを「現在のタブ」と見なします。\n\nコンテナーを変更する場合、新しいタブを一旦閉じて開き直します。" },
 
-  "config_autoAttachOnOpenedWithOwner_before": { "message": "既存のタブからタブが開かれた場合、" },
   "config_autoAttachOnOpenedWithOwner_noControl": { "message": "(制御せず既定の位置に)" },
   "config_autoAttachOnOpenedWithOwner_independent": { "message": "独立したタブとして" },
   "config_autoAttachOnOpenedWithOwner_childNextToLastRelatedTab": { "message": "親のタブの子として、直近に開いた子タブの隣に" },
@@ -614,8 +613,6 @@
   "config_groupTabTemporaryStateForChildrenOfPinned_label": { "message": "同じピン留めされたタブから開かれたタブをまとめるグループ化用のタブの初期状態:" },
 
 
-  "config_newTab_caption": { "message": "既存のタブ以外から開かれた新しいタブ" },
-
   "config_newTabButton_caption": { "message": "「新しいタブ」ボタンの特殊操作" },
   "config_longPressOnNewTabButton_before":               { "message": "ボタンの長押しで" },
   "config_longPressOnNewTabButton_newTabAction":         { "message": "関係を指定して新しいタブを開く" },
@@ -626,7 +623,6 @@
   "config_showContextualIdentitiesSelector_label":       { "message": "ボタンをポイントした時に、コンテナータブを選択するためのボタンを表示する" },
 
   "config_newTabAction_caption": { "message": "新しい空のタブの基本的な取り扱い" },
-  "config_autoAttachOnNewTabCommand_before": { "message": "新しい空のタブを" },
   "config_autoAttachOnNewTabCommand_noControl": { "message": "(制御せず既定の位置に)" },
   "config_autoAttachOnNewTabCommand_independent": { "message": "独立したタブとして" },
   "config_autoAttachOnNewTabCommand_childTop": { "message": "現在のタブの最初の子として" },
@@ -662,11 +658,8 @@
   "config_autoAttachOnNewTabButtonAccelClick_nextSiblingWithInheritedContainer": { "message": "同階層で隣に、同じコンテナーで" },
   "config_autoAttachOnNewTabButtonAccelClick_after": { "message": "開く" },
 
-  "config_autoAttachWithURL_caption": { "message": "空でない新しいタブ" },
-
   "config_duplicateTabAction_caption": { "message": "複製されたタブ（「再読み込み」ボタンの中クリックなど）" },
 
-  "config_autoAttachOnDuplicated_before": { "message": "複製されたタブを" },
   "config_autoAttachOnDuplicated_noControl": { "message": "(制御せず既定の位置に)" },
   "config_autoAttachOnDuplicated_independent": { "message": "独立したタブとして" },
   "config_autoAttachOnDuplicated_childTop": { "message": "現在のタブの最初の子として" },
@@ -728,9 +721,7 @@
   "config_groupTab_trigger": { "message": "グループ化するタブ" },
   "config_groupTabConditions_caption": { "message": "グループ化するタブの判別" },
 
-  "config_tabBunchesDetectionTimeout_before": { "message": "1つのブックマークフォルダーから" },
   "config_tabBunchesDetectionTimeout_label_before": { "message": "次の時間内に開かれたタブを、同時に開かれたタブと見なす:" },
-  "config_tabBunchesDetectionTimeout_after": { "message": "ミリ秒以内に連続して開かれたタブを検出して、" },
   "config_tabBunchesDetectionTimeout_label_after": { "message": "ミリ秒" },
   "config_autoGroupNewTabsFromBookmarks_label": { "message": "グループ化する（「～など」というタイトルのグループ化用タブが開かれます）" },
   "config_autoGroupNewTabsFromBookmarks_caption": { "message": "ブックマークフォルダーから開かれたタブをグループ化する" },
@@ -1067,7 +1058,6 @@
 
   "config_requestPermissions_bookmarks": { "message": "ブックマークの読み取りと作成を許可する" },
   "config_requestPermissions_bookmarks_description": { "message": "このセクションの他の設定項目に必要です。" },
-  "config_requestPermissions_bookmarks_context": { "message": "ブックマーク用のコンテキストメニューを開くことを許可する" },
 
   "config_requestPermissions_fallbackToToolbarButton_title": { "message": "ツールバーの「ツリー型タブ」ボタンをクリックして下さい" },
   "config_requestPermissions_fallbackToToolbarButton_message": { "message": "ブラウザーのバグのため、権限をこの画面から要求することができません。ツールバー上の「ツリー型タブ」ボタンをクリックして権限を承認して下さい。" },

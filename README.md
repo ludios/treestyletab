@@ -12,6 +12,7 @@ Options page:
 - Related options are next to each other, tables of drop-down lists replace most of the radio buttons, and small trees show what the choices do.
 - The English texts are rewritten to say in plain words what each option does. Notes are below the options instead of in their labels.
 - It has a search field, and a list of sections.
+- The context menu of the toolbar button has the same sections, in the same order.
 - Two options that do nothing are removed.
 
 Bug fixes:

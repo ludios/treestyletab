@@ -1174,9 +1174,6 @@
   "config_newTabWithOwner_caption": {
     "message": "标签页（打开自现有标签页）"
   },
-  "config_autoAttachOnOpenedWithOwner_before": {
-    "message": "当从现有标签页打开标签页时，将其打开为"
-  },
   "config_autoAttachOnOpenedWithOwner_noControl": {
     "message": "(不进行控制)"
   },
@@ -1240,9 +1237,6 @@
   "config_groupTabTemporaryStateForChildrenOfPinned_label": {
     "message": "这些标签页所对应的分组标签页的默认状态："
   },
-  "config_newTab_caption": {
-    "message": "新建标签页（不来自现有标签页）"
-  },
   "config_newTabButton_caption": {
     "message": "“新建标签页” 按钮的特殊操作"
   },
@@ -1269,9 +1263,6 @@
   },
   "config_newTabAction_caption": {
     "message": "新建空白标签页基础控制"
-  },
-  "config_autoAttachOnNewTabCommand_before": {
-    "message": "将新建空白标签页打开为"
   },
   "config_autoAttachOnNewTabCommand_noControl": {
     "message": "（不进行控制）"
@@ -1363,14 +1354,8 @@
   "config_autoAttachOnNewTabButtonAccelClick_after": {
     "message": "\u200b"
   },
-  "config_autoAttachWithURL_caption": {
-    "message": "非空白新建标签页"
-  },
   "config_duplicateTabAction_caption": {
     "message": "复制标签页（中键点击 “刷新” 按钮 等。）"
-  },
-  "config_autoAttachOnDuplicated_before": {
-    "message": "将复制的标签页打开为"
   },
   "config_autoAttachOnDuplicated_noControl": {
     "message": "（不进行控制）"
@@ -1518,12 +1503,6 @@
   },
   "config_groupTab_caption": {
     "message": "标签页自动分组"
-  },
-  "config_tabBunchesDetectionTimeout_before": {
-    "message": "检测在"
-  },
-  "config_tabBunchesDetectionTimeout_after": {
-    "message": "毫秒内打开自同一书签文件夹的多个标签页，然后："
   },
   "config_autoGroupNewTabsFromBookmarks_label": {
     "message": "将它们划分到一个标题类似于 \"... 等多项\" 的分组标签页之下"
@@ -2182,9 +2161,6 @@
   },
   "config_requestPermissions_bookmarks": {
     "message": "允许读取和创建书签项"
-  },
-  "config_requestPermissions_bookmarks_context": {
-    "message": "允许在书签项上打开上下文菜单"
   },
   "config_requestPermissions_fallbackToToolbarButton_title": {
     "message": "点击 \"Tree Style Tab\" 的工具栏按钮"

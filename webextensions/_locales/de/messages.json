@@ -497,7 +497,6 @@
 
   "config_newTabWithOwner_caption": { "message": "Neue Tabs, die von existierenden Tabs geöffnet wurden" },
 
-  "config_autoAttachOnOpenedWithOwner_before": { "message": "Wenn ein neuer Tab von einem existierenden Tab geöffnet wird, öffne ihn als" },
   "config_autoAttachOnOpenedWithOwner_noControl": { "message": "(keine Steuerung)" },
   "config_autoAttachOnOpenedWithOwner_independent": { "message": "Eigenständiger Tab" },
   "config_autoAttachOnOpenedWithOwner_childNextToLastRelatedTab": { "message": "Untergeordneter des übergeordneten Tabs, anschließend an kürzlich geöffneten untergeordneten Tab" },
@@ -520,8 +519,6 @@
   "config_groupTabTemporaryStateForChildrenOfPinned_label": { "message": "Standardzustand der Gruppentabs, welche für Tabs des gleichen angehefteten Tabs geöffnet wurden:" },
 
 
-  "config_newTab_caption": { "message": "Neue Tabs, die nicht von existierenden Tabs geöffnet wurden" },
-
   "config_newTabButton_caption": { "message": "Besondere Aktionen für die \"Neuer Tab\" Schaltfläche" },
   "config_longPressOnNewTabButton_before":               { "message": "Die Schaltfläche \"Neuer Tab\" lang gedrückt halten, um " },
   "config_longPressOnNewTabButton_newTabAction":         { "message": "auszuwählen, wo der neue Tab geöffnet werden soll" },
@@ -532,7 +529,6 @@
   "config_showContextualIdentitiesSelector_label":       { "message": "Auswahl der Tab-Umgebung auf der Schaltfläche \"Neuer Tab\" anzeigen, wenn der Cursor auf die Schaltfläche zeigt" },
 
   "config_newTabAction_caption": { "message": "Grundsätzliche Steuerung für \"Neuer leerer Tab\"" },
-  "config_autoAttachOnNewTabCommand_before": { "message": "Neuen leeren Tab als " },
   "config_autoAttachOnNewTabCommand_noControl": { "message": "(keine Steuerung)" },
   "config_autoAttachOnNewTabCommand_independent": { "message": "eigenständigen Tab" },
   "config_autoAttachOnNewTabCommand_sibling": { "message": "Tab auf der Ebene des aktiven Tab" },
@@ -558,11 +554,8 @@
   "config_autoAttachOnNewTabButtonAccelClick_nextSiblingWithInheritedContainer": { "message": "direkter Nachbar, gleiche Umgebung" },
   "config_autoAttachOnNewTabButtonAccelClick_after": { "message": "\u200b" },
 
-  "config_autoAttachWithURL_caption": { "message": "Nicht-leere neue Tabs" },
-
   "config_duplicateTabAction_caption": { "message": "Tabs duplizieren (Mittelklick auf die \"Neu laden\"-Schaltfläche usw.)" },
 
-  "config_autoAttachOnDuplicated_before": { "message": "Den Tab duplizieren als" },
   "config_autoAttachOnDuplicated_noControl": { "message": "(keine Steuerung)" },
   "config_autoAttachOnDuplicated_independent": { "message": "eigenständigen Tab" },
   "config_autoAttachOnDuplicated_sibling": { "message": "Tab auf der Ebene des aktiven Tab" },
@@ -616,8 +609,6 @@
 
   "config_groupTab_caption": { "message": "Automatische Gruppierung der Tabs" },
 
-  "config_tabBunchesDetectionTimeout_before": { "message": "Tabs automatisch gruppieren, die innerhalb von" },
-  "config_tabBunchesDetectionTimeout_after": { "message": "Millisekunden aus einem Lesezeichen-Ordner geöffnet wurden" },
   "config_autoGroupNewTabsFromBookmarks_label": { "message": "Gruppiere Tabs unter dem Tab mit den Namen wie \"... und weiteren\"" },
   "config_restoreTreeForTabsFromBookmarks_label": { "message": "Baumstruktur wiederherstellen" },
   "config_requireBookmarksPermission_tooltiptext": { "message": "Diese Funktion benötigt Zugriff auf die Lesezeichen. Hier klicken um die zusätzliche Berechtigung zu gewähren." },
@@ -884,7 +875,6 @@
   "config_labelOverflowStyle_crop":    { "message": "Abschneiden mit \"..\" (bessere Leistung)" },
 
   "config_requestPermissions_bookmarks": { "message": "Lesen und Erstellen von Lesezeichen zulassen" },
-  "config_requestPermissions_bookmarks_context": { "message": "Öffnen des Kontextmenüs für Lesezeichen zulassen" },
 
   "config_requestPermissions_fallbackToToolbarButton_title": { "message": "Klicke auf das \"Tree Style Tab\" Symbol in der Symbolleiste" },
   "config_requestPermissions_fallbackToToolbarButton_message": { "message": "Wegen eines Bugs in Firefox, kannst du Berechtigungen nicht in diesem Menü erteilen. Bitte klicke auf das \"Tree Style Tab\" Symbol in der Symbolleiste um Berechtigungen zu erteilen." },

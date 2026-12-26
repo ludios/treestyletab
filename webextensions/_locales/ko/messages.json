@@ -1149,10 +1149,6 @@
         "message": "빈 새 탭에 대한 기본 설정",
         "hash": "477c2a150aecc3473f267d37fd706f59"
     },
-    "config_autoAttachOnNewTabCommand_before": {
-        "message": "빈 새 탭을 ",
-        "hash": "747c61c39b6f945e432226f6d4ab246d"
-    },
     "config_autoAttachOnNewTabCommand_noControl": {
         "message": "(제어하지 않음)",
         "hash": "5cfecc8eb3eb2ea13fbaa6068cdecd01"
@@ -1249,17 +1245,9 @@
         "message": "열기",
         "hash": "aa7906338dbdd2af4993295aa9112e97"
     },
-    "config_autoAttachWithURL_caption": {
-        "message": "비지 않은 새 탭",
-        "hash": "f8ab82dd3d406acfa35073512648f10f"
-    },
     "config_duplicateTabAction_caption": {
         "message": "복제된 탭(새로고침 버튼의 가운데 버튼 클릭 등)",
         "hash": "ef195743a97cbc9a05b7447d9e686d3c"
-    },
-    "config_autoAttachOnDuplicated_before": {
-        "message": "복제된 탭을",
-        "hash": "6316753107fc79e6fc67a90d0911ca5c"
     },
     "config_autoAttachOnDuplicated_noControl": {
         "message": "(제어하지 않음)",
@@ -1497,14 +1485,6 @@
     "config_groupTab_caption": {
         "message": "탭을 자동으로 묶기",
         "hash": "998c6484eb3eccfe367c727c71d482ae"
-    },
-    "config_tabBunchesDetectionTimeout_before": {
-        "message": "하나의 북마크 폴더에서",
-        "hash": "c04deb8d45bc0d72f4bb8223fdddbbc8"
-    },
-    "config_tabBunchesDetectionTimeout_after": {
-        "message": "밀리초 이내에 연속해서 열린 탭을 자동적으로 묶음. (\"~등\"이라는 이름의 묶음 탭이 열립니다.)",
-        "hash": "d2bbc8cf4a5955e5370a08f3f012dfce"
     },
     "config_requireBookmarksPermission_tooltiptext": {
         "message": "이 기능은 북마크에 대한 접근 권한이 필요합니다. 여기를 클릭하여 권한을 부여해주세요.",
@@ -2277,10 +2257,6 @@
     "config_requestPermissions_bookmarks": {
         "message": "북마크 읽기와 쓰기 허가",
         "hash": "7478a48fc3307a59c38920d562baf3b2"
-    },
-    "config_requestPermissions_bookmarks_context": {
-        "message": "북마크용 콘텍스트 메뉴 열기 허가",
-        "hash": "d4a816c21da05576f381fe5709fe4b70"
     },
     "config_requestPermissions_fallbackToToolbarButton_title": {
         "message": "툴바의 \"트리 스타일 탭\" 버튼을 클릭해주세요.",

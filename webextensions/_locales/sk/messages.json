@@ -546,7 +546,6 @@
 
   "config_newTabWithOwner_caption": { "message": "Karty otvorené z existujúcich kariet" },
 
-  "config_autoAttachOnOpenedWithOwner_before": { "message": "Keď je karta otvorená z existujúcej karty, otvoriť ju ako" },
   "config_autoAttachOnOpenedWithOwner_noControl": { "message": "(bez ovládania)" },
   "config_autoAttachOnOpenedWithOwner_independent": { "message": "Nezávislá karta" },
   "config_autoAttachOnOpenedWithOwner_childNextToLastRelatedTab": { "message": "Podradená karta nadradenej karty, hneď za nedávno otvorenou podradenou kartou" },
@@ -575,8 +574,6 @@
   "config_groupTabTemporaryStateForChildrenOfPinned_label": { "message": "Predvolený stav skupinových kariet pre karty otvorené z rovnakej pripnutej karty:" },
 
 
-  "config_newTab_caption": { "message": "Nové karty nie z existujúcich kariet" },
-
   "config_newTabButton_caption": { "message": "Špeciálne akcie na tlačidle \"Nová karta\"" },
   "config_longPressOnNewTabButton_before":               { "message": "Dlhé podržanie tlačidla \"Nová karta\" na " },
   "config_longPressOnNewTabButton_newTabAction":         { "message": "určenie, kde sa nová karta otvorí" },
@@ -587,7 +584,6 @@
   "config_showContextualIdentitiesSelector_label":       { "message": "Zobrazovať výberové tlačidlo kontajnera na tlačidle \"Nová karta\" pri jeho ukázaní" },
 
   "config_newTabAction_caption": { "message": "Základné ovládanie nových prázdnych kariet" },
-  "config_autoAttachOnNewTabCommand_before": { "message": "Otvoriť novú prázdnu kartu ako" },
   "config_autoAttachOnNewTabCommand_noControl": { "message": "(bez ovládania)" },
   "config_autoAttachOnNewTabCommand_independent": { "message": "Nezávislá karta" },
   "config_autoAttachOnNewTabCommand_childTop": { "message": "Prvá podradená karta aktuálnej karty" },
@@ -622,11 +618,8 @@
   "config_autoAttachOnNewTabButtonAccelClick_nextSiblingWithInheritedContainer": { "message": "Nasledujúca súrodenecká karta, rovnaký kontajner" },
   "config_autoAttachOnNewTabButtonAccelClick_after": { "message": "\u200b" },
 
-  "config_autoAttachWithURL_caption": { "message": "Neprázdne nové karty" },
-
   "config_duplicateTabAction_caption": { "message": "Duplikovanie kariet (kliknutie stredným tlačidlom na tlačidlo \"Obnoviť\" atď.)" },
 
-  "config_autoAttachOnDuplicated_before": { "message": "Duplikovať kartu ako" },
   "config_autoAttachOnDuplicated_noControl": { "message": "(bez ovládania)" },
   "config_autoAttachOnDuplicated_independent": { "message": "Nezávislá karta" },
   "config_autoAttachOnDuplicated_childTop": { "message": "Prvá podradená karta aktuálnej karty" },
@@ -682,8 +675,6 @@
 
   "config_groupTab_caption": { "message": "Automatické zoskupovanie kariet" },
 
-  "config_tabBunchesDetectionTimeout_before": { "message": "Rozpoznať karty otvorené z priečinka záložiek do" },
-  "config_tabBunchesDetectionTimeout_after": { "message": "ms a:" },
   "config_autoGroupNewTabsFromBookmarks_label": { "message": "Zoskupiť karty pod kartu s názvom ako \"... a ďalšie\"" },
   "config_restoreTreeForTabsFromBookmarks_label": { "message": "Obnoviť štruktúru stromu" },
   "config_requireBookmarksPermission_tooltiptext": { "message": "Táto funkcia vyžaduje oprávnenie na prístup k záložkám. Kliknutím sem požiadate o potrebné oprávnenie." },
@@ -969,7 +960,6 @@
   "config_labelOverflowStyle_crop":    { "message": "Skrátiť s \"..\" (lepší výkon)" },
 
   "config_requestPermissions_bookmarks": { "message": "Umožniť čítanie a vytváranie záložiek" },
-  "config_requestPermissions_bookmarks_context": { "message": "Umožniť otváranie kontextovej ponuky na záložkách" },
 
   "config_requestPermissions_fallbackToToolbarButton_title": { "message": "Kliknite na tlačidlo \"Tree Style Tab\" na paneli s nástrojmi" },
   "config_requestPermissions_fallbackToToolbarButton_message": { "message": "Kvôli chybe v prehliadači nie je možné požiadať o oprávnenie z tejto obrazovky. Kliknite na tlačidlo \"Tree Style Tab\" na paneli s nástrojmi na udelenie oprávnení." },
