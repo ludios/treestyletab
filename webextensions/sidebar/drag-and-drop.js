@@ -733,7 +733,7 @@ function isDraggingAllActiveTabs(tab) {
 
 function collapseAutoExpandedItemsWhileDragging() {
   if (mLongHoverExpandedItems.size > 0 &&
-      configs.autoExpandOnLongHoverRestoreIniitalState) {
+      configs.autoExpandOnLongHoverRestoreInitialState) {
     for (const [id, type] of mLongHoverExpandedItems.entries()) {
       switch (type) {
         case TreeItem.TYPE_GROUP:

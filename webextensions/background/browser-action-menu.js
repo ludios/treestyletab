@@ -2249,7 +2249,7 @@ const mItems = [
       },
       {
         title:  indent(2) + browser.i18n.getMessage('config_autoExpandOnLongHoverRestoreIniitalState_label'),
-        key:    'autoExpandOnLongHoverRestoreIniitalState',
+        key:    'autoExpandOnLongHoverRestoreInitialState',
         type:   'checkbox',
         expert: true,
       },
