@@ -712,7 +712,7 @@ async function onTabContextMenuShown(info, tab) {
       newEnabled = grouped;
     }
     else if (item.requireNormal) {
-      newEnabled = tab?.pinned;
+      newEnabled = tab && !tab.pinned;
     }
     else if (item.requreUnloadableTab) {
       newEnabled = hasUnloadableTab;
