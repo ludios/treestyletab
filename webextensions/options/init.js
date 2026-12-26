@@ -284,8 +284,11 @@ function updateDragBehavior(key) {
   what.value = value == Constants.kDRAG_BEHAVIOR_NONE ? 'none' :
     value & Constants.kDRAG_BEHAVIOR_ENTIRE_TREE ? 'tree' :
       'tab';
-  // Creation of links has priority over detaching, if both are set.
-  outside.value = value & Constants.kDRAG_BEHAVIOR_ALLOW_BOOKMARK || value & Constants.kDRAG_BEHAVIOR_TEAR_OFF;
+  // The choice for drops outside is kept while tabs can't be dragged.
+  if (value != Constants.kDRAG_BEHAVIOR_NONE) {
+    // Creation of links has priority over detaching, if both are set.
+    outside.value = value & Constants.kDRAG_BEHAVIOR_ALLOW_BOOKMARK || value & Constants.kDRAG_BEHAVIOR_TEAR_OFF;
+  }
   what.disabled = locked;
   outside.disabled = locked || value == Constants.kDRAG_BEHAVIOR_NONE;
 }
