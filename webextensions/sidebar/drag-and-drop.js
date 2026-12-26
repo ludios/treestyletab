@@ -1525,6 +1525,12 @@ function onDrop(event) {
     return;
   }
 
+  // Don't collapse the tree or the group which gets the dropped items.
+  mLongHoverExpandedItems.delete(dropActionInfo.groupId);
+  for (const item of [dropActionInfo.parent, ...(dropActionInfo.parent?.$TST.ancestors || [])]) {
+    mLongHoverExpandedItems.delete(item?.id);
+  }
+
   const dt = event.dataTransfer;
   if (dt.dropEffect != 'link' &&
       dt.dropEffect != 'move' &&

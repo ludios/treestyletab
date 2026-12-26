@@ -65,6 +65,60 @@ export async function testDropTabOnItsDescendant(t) {
   `);
 }
 
+// Trees and groups expanded by staying on them while dragging are collapsed again
+// after that, except the one which gets the dragged tab.
+export async function testDropAfterExpandingByHovering(t, { hover, to, at, expanded }) {
+  await t.configure({
+    autoExpandIntelligently:                  false,
+    autoExpandOnLongHoverRestoreInitialState: true,
+    autoCollapseExpandSubtreeOnAttach:        true,
+    autoCollapseExpandSubtreeOnSelect:        false,
+  });
+  await t.openTabs(`
+    P
+      Q
+    R
+      S
+    G1
+    G2
+    X
+    Y
+  `);
+  const groupId = await t.api('tabs.group', { tabIds: t.idsOf(['G1', 'G2']), createProperties: { windowId: t.windowId } });
+  await t.api('tabs.update', t.id('X'), { active: true });
+  await t.collapse('P');
+  await t.api('tabGroups.update', groupId, { collapsed: true });
+  await t.sleep(500);
+
+  const getExpanded = async () => {
+    const tabs = await t.tabs();
+    return [
+      ...['P', 'R'].filter(name => !tabs.find(tab => tab.id == t.id(name)).states.split(' ').includes('subtree-collapsed')),
+      ...((await t.api('tabGroups.get', groupId)).collapsed ? [] : ['G']),
+    ].join(' ');
+  };
+  assert.strictEqual(await getExpanded(), 'R', 'before dragging');
+
+  const selector = name => name == 'G' ? `#group-${groupId} tab-item-substance` : substance(t, name);
+  await drop(t, {
+    from:  substance(t, 'X'),
+    hover: { to: selector(hover), at: 0.5, duration: 1500 },
+    to:    selector(to),
+    at,
+  });
+  await t.sleep(1000);
+
+  assert.strictEqual(await getExpanded(), expanded);
+  assert.strictEqual((await t.tabs()).find(tab => tab.active).id, t.id('X'));
+}
+testDropAfterExpandingByHovering.params = {
+  'a tree, dropped out of it':  { hover: 'P', to: 'Y', at: 0.9, expanded: 'R' },
+  'a tree, dropped on it':      { hover: 'P', to: 'P', at: 0.5, expanded: 'P R' },
+  'a tree, dropped in it':      { hover: 'P', to: 'Q', at: 0.9, expanded: 'P R' },
+  'a group, dropped out of it': { hover: 'G', to: 'Y', at: 0.9, expanded: 'R' },
+  'a group, dropped in it':     { hover: 'G', to: 'G2', at: 0.1, expanded: 'R G' },
+};
+
 // Firefox gives "copy" as the drop effect while the accel key is pressed.
 export async function testDropTabToCopy(t) {
   const count = (await t.tabs()).length;
