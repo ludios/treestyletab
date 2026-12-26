@@ -449,10 +449,10 @@
   "config_recommended_choice": { "message": "（推奨）" },
   "config_firefoxCompatible_choice": { "message": "（ブラウザー既定の挙動の再現）" },
 
-  "config_showExpertOptions_label": { "message": "上級者向けの設定をアンロック" },
+  "config_showExpertOptions_label": { "message": "すべての設定を表示" },
   "config_contents_all": { "message": "すべて" },
   "config_search_placeholder": { "message": "設定項目を検索" },
-  "config_search_expertMatches": { "message": "検索条件に一致する非表示の上級者向け設定: $COUNT$件",
+  "config_search_expertMatches": { "message": "検索条件に一致する非表示の設定: $COUNT$件",
     "placeholders": {
       "count": { "content": "$1", "example": "1" }
     }},

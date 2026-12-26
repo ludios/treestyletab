@@ -328,7 +328,7 @@ Please remind that some existing features or options may violate this policy due
   </details>
 * <details id="feature-requests-controlling-where-new-tabs-are-opened-from-links-or-bookmarks"><summary>Controlling where new tabs are opened from <a href="https://github.com/piroor/treestyletab/issues/1052">links</a> or <a href="https://github.com/piroor/treestyletab/issues/263">bookmarks</a></summary>
   
-  Available with TST 3.7.0 and later, as an expert option: "Any other new tab" under "New tabs" => "Where new tabs open".
+  Available with TST 3.7.0 and later, as "Any other new tab" under "New tabs" => "Where new tabs open", if "Show all options" is checked.
   [We cannot control the behavior for each detailed case, due to limitations of the WebExtensions API.](https://github.com/piroor/treestyletab/issues/2391#issuecomment-542302281)
   </details>
 * <details id="feature-requests-context-menu-to-reach-tree-style-tab-options"><summary>Context menu to reach Tree Style Tab options</summary>

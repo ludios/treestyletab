@@ -453,10 +453,10 @@
   "config_recommended_choice": { "message": "(default)" },
   "config_firefoxCompatible_choice": { "message": "(as in Firefox)" },
 
-  "config_showExpertOptions_label": { "message": "Show expert options" },
+  "config_showExpertOptions_label": { "message": "Show all options" },
   "config_contents_all": { "message": "All" },
   "config_search_placeholder": { "message": "Search options" },
-  "config_search_expertMatches": { "message": "Hidden expert options that match: $COUNT$",
+  "config_search_expertMatches": { "message": "Hidden options that match: $COUNT$",
     "placeholders": {
       "count": { "content": "$1", "example": "1" }
     }},
