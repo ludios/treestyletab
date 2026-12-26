@@ -724,7 +724,6 @@
 
   "config_tabBunchesDetectionTimeout_label_before": { "message": "Tabs count as opened at the same time if they open within" },
   "config_tabBunchesDetectionTimeout_label_after": { "message": "ms of each other" },
-  "config_autoGroupNewTabsFromBookmarks_label": { "message": "Group tabs opened from a bookmark folder" },
   "config_autoGroupNewTabsFromBookmarks_caption": { "message": "Group tabs opened from a bookmark folder" },
   "config_restoreTreeForTabsFromBookmarks_label": { "message": "Restore the tree of tabs opened from a bookmark folder" },
   "config_requireBookmarksPermission_tooltiptext": { "message": "This feature needs permission to access bookmarks. Click here to request the required permission." },

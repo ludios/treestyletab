@@ -477,12 +477,12 @@
   "config_syncDeviceInfo_name_label": { "message": "Название и значок этого устройства:" },
   "config_syncDeviceInfo_name_description_before": { "message": "TST не может определить имя устройства, из-за ограничений API WebExtensions. Установите имя(id) для этого устройства вручную. (Рекомендуется копировать " },
   "config_syncDeviceInfo_name_description_link": { "message": "имя устройства из Firefox Sync" },
+  "config_syncDeviceInfo_name_description_after": { "message": ".)" },
   "config_syncDeviceInfo_name_description_href": { "message": "https://accounts.firefox.com/settings/clients" },
   "config_syncDeviceExpirationDays_label_before": { "message": "Автоисключение неиспользуемых устройств, если они не подключались более " },
   "config_syncDeviceExpirationDays_label_after": { "message": " дней" },
   "config_syncDeviceExpirationDays_description": { "message": "\"0\" - \"не исключать\"." },
   "config_syncUnsendableUrlPattern_label": { "message": "Правило соответствия для неотправляемых URL вкладок" },
-  "config_syncUnsendableUrlPattern_description": { "message": "Это должно быть синхронизировано с параметром \"services.sync.engine.tabs.filteredUrls\" Firefox." },
   "config_otherDevices_caption": { "message": "Активные другие устройства:" },
   "config_removeDeviceButton_label": { "message": "Удалить" },
   "config_removeDeviceButton_tooltip": { "message": "Удалить это устройство из списка" },
@@ -625,7 +625,6 @@
 
   "config_groupTab_caption": { "message": "Автогруппировка вкладок" },
 
-  "config_autoGroupNewTabsFromBookmarks_label": { "message": "Группировать вкладки с заголовком типа \"... и т. п.\"" },
   "config_restoreTreeForTabsFromBookmarks_label": { "message": "Восстановить структуру дерева" },
   "config_requireBookmarksPermission_tooltiptext": { "message": "Эта функция требует права доступа к закладкам. Нажмите здесь, чтобы запросить необходимое разрешение." },
   "config_requestPermissions_bookmarks_autoGroupNewTabs_before": { "message": "(" },
@@ -641,7 +640,7 @@
   "config_renderTreeInGroupTabs_label": { "message": "Отрисовывать дерево во вкладке группы" },
 
   "config_groupTabTemporaryState_caption": { "message": "Состояние (по умолчанию) группы вкладок для разных контекстов" },
-  "config_groupTabTemporaryState_option_default": { "message": "Не проверять" },
+  "config_groupTabTemporaryState_option_default": { "message": "Не закрывать автоматически" },
   "config_groupTabTemporaryState_option_noChild": { "message": "Закрыть эту вкладку, когда не останется дочерних вкладок" },
   "config_groupTabTemporaryState_option_oneChild": { "message": "Закрыть эту вкладку, когда дочерних вкладок нету или одна" },
   "config_groupTabTemporaryStateForNewTabsFromBookmarks_label": { "message": "Для открытых из закладок:" },

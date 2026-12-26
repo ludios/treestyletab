@@ -1007,14 +1007,14 @@
     "hash": "a96a75f86e5c45870efe35b9ad0947f1"
   },
   "config_fixupTreeOnTabVisibilityChanged_fix_description": {
-    "message": "Recommendé si vous utilisez une autre extension pour changer de groupe d'onglets."
+    "message": "Recommandé si vous utilisez une autre extension pour changer de groupe d'onglets."
   },
   "config_fixupTreeOnTabVisibilityChanged_keep": {
     "message": "Garder l'arbre en incluant les onglets masqués",
     "hash": "3e0aaa42f20727fc10a01ac1d3a40cdb"
   },
   "config_fixupTreeOnTabVisibilityChanged_keep_description": {
-    "message": "Recommendé si vous utilisez une autre extension qui change temporairement la visibilité des onglets."
+    "message": "Recommandé si vous utilisez une autre extension qui change temporairement la visibilité des onglets."
   },
   "config_autoCollapseExpandSubtreeOnAttach_label": {
     "message": "Quand un nouvel arbre est créé, replier les autres automatiquement",

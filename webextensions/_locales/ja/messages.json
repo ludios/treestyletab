@@ -449,7 +449,7 @@
   "config_recommended_choice": { "message": "（推奨）" },
   "config_firefoxCompatible_choice": { "message": "（ブラウザー既定の挙動の再現）" },
 
-  "config_showExpertOptions_label": { "message": "すべての設定を表示" },
+  "config_showExpertOptions_label": { "message": "すべての設定項目を表示" },
   "config_contents_all": { "message": "すべて" },
   "config_search_placeholder": { "message": "設定項目を検索" },
   "config_search_expertMatches": { "message": "検索条件に一致する非表示の設定: $COUNT$件",
@@ -557,15 +557,15 @@
   "config_syncDeviceInfo_name_description_after": { "message": "に設定することを推奨します）" },
   "config_syncDeviceExpirationDays_label_before": { "message": "\u200b" },
   "config_syncRules_caption": { "message": "送信のルール" },
-  "config_syncDeviceExpirationDays_label_after": { "message": "日以上接続接続していない端末は自動的に端末一覧から削除する" },
+  "config_syncDeviceExpirationDays_label_after": { "message": "日以上接続していない端末は自動的に端末一覧から削除する" },
   "config_syncDeviceExpirationDays_description": { "message": "\"0\"=自動削除しない。" },
   "config_syncUnsendableUrlPattern_label": { "message": "送信できないタブを識別するためのマッチングルール" },
-  "config_syncUnsendableUrlPattern_description": { "message": "ブラウザー自身の \"services.sync.engine.tabs.filteredUrls\" と同じ内容を設定してください。" },
+  "config_syncUnsendableUrlPattern_description": { "message": "正規表現で指定します。" },
   "config_otherDevices_caption": { "message": "使用可能な他の端末:" },
   "config_removeDeviceButton_label": { "message": "削除" },
   "config_removeDeviceButton_tooltip": { "message": "この端末を一覧から削除する" },
 
-  "config_autoAttachOnContextNewTabCommand_before": { "message": "コンテキストメニューの「新しいタブ」コマンドで、新しい空のタブを" },
+  "config_autoAttachOnContextNewTabCommand_before": { "message": "タブのコンテキストメニューの「新しいタブ」" },
   "config_autoAttachOnContextNewTabCommand_noControl": { "message": "(制御せず既定の位置に)" },
   "config_autoAttachOnContextNewTabCommand_independent": { "message": "独立したタブとして" },
   "config_autoAttachOnContextNewTabCommand_childTop": { "message": "現在のタブの最初の子として" },
@@ -635,7 +635,7 @@
   "config_guessNewOrphanTabAsOpenedByNewTabCommandUrl_before": { "message": "のいずれか、またはFirefoxの「新しいタブ」の名前に一致するか、URLが" },
   "config_guessNewOrphanTabAsOpenedByNewTabCommandUrl_after": { "message": "のいずれかに一致するタブが開かれた場合、新しい空のタブが開かれたとみなす（※「|」で区切って複数の値を列挙可能）" },
 
-  "config_autoAttachOnNewTabButtonMiddleClick_before": { "message": "中クリックした時、新しい空のタブを" },
+  "config_autoAttachOnNewTabButtonMiddleClick_before": { "message": "「新しいタブ」ボタンの中クリック" },
   "config_autoAttachOnNewTabButtonMiddleClick_noControl": { "message": "(制御せず既定の位置に)" },
   "config_autoAttachOnNewTabButtonMiddleClick_independent": { "message": "独立したタブとして" },
   "config_autoAttachOnNewTabButtonMiddleClick_childTop": { "message": "現在のタブの最初の子として" },
@@ -648,7 +648,7 @@
   "config_middleClickPasteURLOnNewTabButton_label": { "message": "新しいタブをクリップボード内のURLで開く" },
   "config_middleClickPasteURLOnNewTabButton_description": { "message": "ブラウザー組み込みの機能である\"browser.tabs.searchclipboardfor.middleclick\"=\"true\"の再現：\"dom.events.asyncClipboard.clipboardItem\"の有効化が必要。" },
 
-  "config_autoAttachOnNewTabButtonAccelClick_before": { "message": "Ctrl/⌘-クリックした時、新しい空のタブを" },
+  "config_autoAttachOnNewTabButtonAccelClick_before": { "message": "「新しいタブ」ボタンのCtrl/⌘-クリック" },
   "config_autoAttachOnNewTabButtonAccelClick_noControl": { "message": "(制御せず既定の位置に)" },
   "config_autoAttachOnNewTabButtonAccelClick_independent": { "message": "独立したタブとして" },
   "config_autoAttachOnNewTabButtonAccelClick_childTop": { "message": "現在のタブの最初の子として" },
@@ -720,7 +720,6 @@
 
   "config_tabBunchesDetectionTimeout_label_before": { "message": "次の時間内に開かれたタブを、同時に開かれたタブと見なす:" },
   "config_tabBunchesDetectionTimeout_label_after": { "message": "ミリ秒" },
-  "config_autoGroupNewTabsFromBookmarks_label": { "message": "グループ化する（「～など」というタイトルのグループ化用タブが開かれます）" },
   "config_autoGroupNewTabsFromBookmarks_caption": { "message": "ブックマークフォルダーから開かれたタブをグループ化する" },
   "config_restoreTreeForTabsFromBookmarks_label": { "message": "ツリー構造を復元する" },
   "config_requireBookmarksPermission_tooltiptext": { "message": "この機能はブックマークへのアクセス権を必要とします。ここをクリックして必要な権限を与えてください。" },
@@ -738,7 +737,7 @@
 
   "config_groupTabTemporaryState_caption": { "message": "場合ごとのグループ化用のタブの初期状態" },
   "config_groupTabTemporaryState_description": { "message": "新しいグループ化用のタブの初期状態です。タブのページ上で後から変更できます。" },
-  "config_groupTabTemporaryState_option_default": { "message": "何もチェックしない" },
+  "config_groupTabTemporaryState_option_default": { "message": "自動では閉じない" },
   "config_groupTabTemporaryState_option_noChild": { "message": "子タブがすべてなくなったら閉じる" },
   "config_groupTabTemporaryState_option_oneChild": { "message": "子タブが1つ以下になったら閉じる" },
   "config_groupTabTemporaryStateForNewTabsFromBookmarks_label": { "message": "ブックマークから開かれたタブをグループ化した場合:" },

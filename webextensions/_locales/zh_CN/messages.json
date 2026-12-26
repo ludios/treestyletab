@@ -1135,9 +1135,6 @@
   "config_syncUnsendableUrlPattern_label": {
     "message": "用来处理标签页中不可发送的网址的匹配规则："
   },
-  "config_syncUnsendableUrlPattern_description": {
-    "message": "此项必须被同步到 Firefox 本身的  \"services.sync.engine.tabs.filteredUrls\" 条目之中。"
-  },
   "config_otherDevices_caption": {
     "message": "活动的其它设备："
   },
@@ -1214,7 +1211,7 @@
     "message": "对打开自 Firefox View 的多个标签页进行自动分组（将会打开一个标题类似于 \"来自 ... 的标签页\" 的新建标签页用来分组）"
   },
   "config_groupTabTemporaryStateForChildrenOfFirefoxView_label": {
-    "message": "这些标签页所对应的分组标签页的默认状态："
+    "message": "用于对 打开自 Firefox View 的标签页 进行分组时："
   },
   "config_insertNewTabFromPinnedTabAt_caption": {
     "message": "来自固定标签页的新建子标签页（将会作为根标签页）的插入位置"
@@ -1235,7 +1232,7 @@
     "message": "对打开自同一个固定标签页的多个标签页进行自动分组（将会打开一个标题类似于 \"来自 ... 的标签页\" 的新建标签页用来分组）"
   },
   "config_groupTabTemporaryStateForChildrenOfPinned_label": {
-    "message": "这些标签页所对应的分组标签页的默认状态："
+    "message": "用于对 打开自同一个固定标签页的标签页 进行分组时："
   },
   "config_newTabButton_caption": {
     "message": "“新建标签页” 按钮的特殊操作"
@@ -1495,9 +1492,6 @@
   "config_groupTab_caption": {
     "message": "标签页自动分组"
   },
-  "config_autoGroupNewTabsFromBookmarks_label": {
-    "message": "将它们划分到一个标题类似于 \"... 等多项\" 的分组标签页之下"
-  },
   "config_restoreTreeForTabsFromBookmarks_label": {
     "message": "还原标签树的结构"
   },
@@ -1538,7 +1532,7 @@
     "message": "下列每种上下文中分组标签页的默认状态"
   },
   "config_groupTabTemporaryState_option_default": {
-    "message": "不勾选任何条目"
+    "message": "不自动关闭"
   },
   "config_groupTabTemporaryState_option_noChild": {
     "message": "当此标签页没有更多子项时将其关闭"

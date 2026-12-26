@@ -1340,6 +1340,10 @@
     "message": "de apparaatnaam zoals getoond in Firefox Sync",
     "hash": "18b67aade4b4ff98b4523073fab4f775"
   },
+  "config_syncDeviceInfo_name_description_after": {
+    "message": ".)",
+    "hash": "13b5f38218d1ebdd99cd929f5092c99b"
+  },
   "config_syncDeviceInfo_name_description_href": {
     "message": "https://accounts.firefox.com/settings/clients",
     "hash": "b97aa4c6f62b551a6b74e7768370513c"
@@ -1358,9 +1362,6 @@
   "config_syncUnsendableUrlPattern_label": {
     "message": "Een overeenkomende regel die de url van tabbladen die niet verstuurbaar zijn behandelt:",
     "hash": "0726435aa1d1acaa7602e45c83156d91"
-  },
-  "config_syncUnsendableUrlPattern_description": {
-    "message": "Hiervoor dis synchronisatie via services.sync.engine.tabs.filteredUrls benodigd."
   },
   "config_otherDevices_caption": {
     "message": "In gebruik zijnde apparaten:",
@@ -1471,7 +1472,7 @@
     "hash": "e3586b5fa910a5090b014d087c834ed6"
   },
   "config_groupTabTemporaryStateForChildrenOfFirefoxView_label": {
-    "message": "Standaardstatus van gegroepeerde tabbladen:",
+    "message": "Standaardstatus van gegroepeerde tabbladen vanuit het overzicht:",
     "hash": "a3466dbe58b222818f61eebb1f117556"
   },
   "config_insertNewTabFromPinnedTabAt_caption": {
@@ -1499,7 +1500,7 @@
     "hash": "73c8ab8287681c2d6185c5de3e5a2c6d"
   },
   "config_groupTabTemporaryStateForChildrenOfPinned_label": {
-    "message": "Standaardstatus van gegroepeerde tabbladen:",
+    "message": "Standaardstatus van gegroepeerde tabbladen vanuit vastgemaakte:",
     "hash": "d20bbe4d61ff937af06cc3f7694d160d"
   },
   "config_newTabButton_caption": {
@@ -1844,10 +1845,6 @@
   "config_groupTab_caption": {
     "message": "Tabbladen automatisch groeperen",
     "hash": "998c6484eb3eccfe367c727c71d482ae"
-  },
-  "config_autoGroupNewTabsFromBookmarks_label": {
-    "message": "Tabbladen groeperen met titel ‘… en meer’",
-    "hash": "6974effe3cad921c03be527e7a0595cd"
   },
   "config_restoreTreeForTabsFromBookmarks_label": {
     "message": "Boomstructuur herstellen",

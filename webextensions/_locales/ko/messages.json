@@ -1094,9 +1094,6 @@
         "message": "보낼 수 없는 탭을 식별하기 위한 매칭 규칙",
         "hash": "bca0cf0069a7e1e51131dc06c0208ce3"
     },
-    "config_syncUnsendableUrlPattern_description": {
-        "message": "Firefox의 \"services.sync.engine.tabs.filteredUrls\"과 같은 내용으로 설정해주세요."
-    },
     "config_otherDevices_caption": {
         "message": "사용 가능한 다른 기기:",
         "hash": "733a7c8ec33fa1a2593a1afc26896657"
@@ -1108,10 +1105,6 @@
     "config_removeDeviceButton_tooltip": {
         "message": "이 기기를 목록에서 삭제",
         "hash": "915ab3b46ce271eb2878f602b12920e6"
-    },
-    "config_newTab_caption_TRANSLATION_NEED_UPDATED": {
-        "message": "새 탭을 실행",
-        "hash": "b22c55cb6f60c72fdf0cbaa5133d5b46"
     },
     "config_newTabButton_caption": {
         "message": "\"새 탭\" 버튼의 특수 기능",
@@ -1222,7 +1215,7 @@
         "hash": "5cfecc8eb3eb2ea13fbaa6068cdecd01"
     },
     "config_autoAttachOnNewTabButtonAccelClick_independent": {
-        "message": "새 창으로",
+        "message": "독립된 탭으로 ",
         "hash": "d3308eb1f9ade09839b5b0ee7a54d1fa"
     },
     "config_autoAttachOnNewTabButtonAccelClick_child": {
@@ -1527,7 +1520,7 @@
         "hash": "65e45a8b5a3c55ecdbfd90fa276dfec5"
     },
     "config_groupTabTemporaryState_option_default": {
-        "message": "아무것도 확인하지 않음",
+        "message": "자동으로 닫지 않음",
         "hash": "1adc1df283830f9f0dd2ceb7dc668308"
     },
     "config_groupTabTemporaryState_option_noChild": {

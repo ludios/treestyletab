@@ -523,12 +523,12 @@
   "config_syncDeviceInfo_name_label": { "message": "Názov a ikona tohto zariadenia:" },
   "config_syncDeviceInfo_name_description_before": { "message": "TST nedokáže zistiť názov tohto zariadenia, ktorý ste nastavili pre Firefox Sync, kvôli obmedzeniam API rozšírení. Nastavte tomuto zariadeniu rozpoznateľný názov manuálne. (Odporúča sa skopírovať " },
   "config_syncDeviceInfo_name_description_link": { "message": "názov zariadenia pre Firefox Sync" },
+  "config_syncDeviceInfo_name_description_after": { "message": ".)" },
   "config_syncDeviceInfo_name_description_href": { "message": "https://accounts.firefox.com/settings/clients" },
   "config_syncDeviceExpirationDays_label_before": { "message": "Automaticky vypršať platnosť nepoužívaných zariadení, keď nie sú pripojené dlhšie ako " },
   "config_syncDeviceExpirationDays_label_after": { "message": " dní" },
   "config_syncDeviceExpirationDays_description": { "message": "\"0\" znamená \"bez vypršania\"." },
   "config_syncUnsendableUrlPattern_label": { "message": "Pravidlo na určenie neodosielateľných URL adries kariet:" },
-  "config_syncUnsendableUrlPattern_description": { "message": "Musí byť synchronizované s nastavením \"services.sync.engine.tabs.filteredUrls\" samotného prehliadača." },
   "config_otherDevices_caption": { "message": "Aktívne ostatné zariadenia:" },
   "config_removeDeviceButton_label": { "message": "Odstrániť" },
   "config_removeDeviceButton_tooltip": { "message": "Odstrániť toto zariadenie zo zoznamu" },
@@ -672,7 +672,6 @@
 
   "config_groupTab_caption": { "message": "Automatické zoskupovanie kariet" },
 
-  "config_autoGroupNewTabsFromBookmarks_label": { "message": "Zoskupiť karty pod kartu s názvom ako \"... a ďalšie\"" },
   "config_restoreTreeForTabsFromBookmarks_label": { "message": "Obnoviť štruktúru stromu" },
   "config_requireBookmarksPermission_tooltiptext": { "message": "Táto funkcia vyžaduje oprávnenie na prístup k záložkám. Kliknutím sem požiadate o potrebné oprávnenie." },
   "config_requestPermissions_bookmarks_autoGroupNewTabs_before": { "message": "(" },
@@ -688,7 +687,7 @@
   "config_renderTreeInGroupTabs_label": { "message": "Vykresľovať strom v skupinových kartách" },
 
   "config_groupTabTemporaryState_caption": { "message": "Predvolený stav skupinových kariet pre jednotlivé kontexty" },
-  "config_groupTabTemporaryState_option_default": { "message": "Nezaškrtávať nič" },
+  "config_groupTabTemporaryState_option_default": { "message": "Nezatvárať automaticky" },
   "config_groupTabTemporaryState_option_noChild": { "message": "Zavrieť túto kartu, keď nebude mať žiadne ďalšie podradené karty" },
   "config_groupTabTemporaryState_option_oneChild": { "message": "Zavrieť túto kartu, keď bude mať jednu alebo menej podradených kariet" },
   "config_groupTabTemporaryStateForNewTabsFromBookmarks_label": { "message": "Pre karty otvorené zo záložiek:" },
@@ -774,7 +773,6 @@
   "config_moveParentBehavior_detach":                       { "message": "Uvoľniť všetky podradené karty zo stromu" },
 
   "config_warnOnCloseTabs_label": { "message": "Upozorniť ma pri pokuse zavrieť viacero kariet" },
-  "config_warnOnCloseTabsThreshold_before": { "message": "Neupozorňovať, ak je počet zatváraných kariet menší ako " },
   "config_warnOnCloseTabsByClosebox_label": { "message": "Upozorniť ma pri pokuse zavrieť viacero kariet bežným kliknutím na tlačidlo zatvorenia" },
   "config_warnOnCloseTabsWithListing_label": { "message": "Zobraziť zoznam zatváraných kariet v potvrdzovacom dialógovom okne" },
 

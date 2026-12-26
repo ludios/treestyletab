@@ -480,7 +480,6 @@
   "config_syncDeviceExpirationDays_label_after": { "message": " Tage nicht verwendet wurden" },
   "config_syncDeviceExpirationDays_description": { "message": "\"0\" bedeutet \"kein Ablaufen\"." },
   "config_syncUnsendableUrlPattern_label": { "message": "Regel zum Erkennen von Tabs, die nicht gesendet werden sollen:" },
-  "config_syncUnsendableUrlPattern_description": { "message": "Dies muss mit der Einstellung \"services.sync.engine.tabs.filteredUrls\" von Firefox synchronisiert sein." },
   "config_otherDevices_caption": { "message": "Andere aktive Geräte:" },
   "config_removeDeviceButton_label": { "message": "Löschen" },
   "config_removeDeviceButton_tooltip": { "message": "Dieses Gerät von der Liste löschen" },
@@ -606,7 +605,6 @@
 
   "config_groupTab_caption": { "message": "Automatische Gruppierung der Tabs" },
 
-  "config_autoGroupNewTabsFromBookmarks_label": { "message": "Gruppiere Tabs unter dem Tab mit den Namen wie \"... und weiteren\"" },
   "config_restoreTreeForTabsFromBookmarks_label": { "message": "Baumstruktur wiederherstellen" },
   "config_requireBookmarksPermission_tooltiptext": { "message": "Diese Funktion benötigt Zugriff auf die Lesezeichen. Hier klicken um die zusätzliche Berechtigung zu gewähren." },
   "config_requestPermissions_bookmarks_autoGroupNewTabs_before": { "message": "(" },
@@ -622,7 +620,7 @@
   "config_renderTreeInGroupTabs_label": { "message": "Zeige Baum in Gruppen-Tab" },
 
   "config_groupTabTemporaryState_caption": { "message": "Standardzustand von Gruppen-Tabs für jede Situation" },
-  "config_groupTabTemporaryState_option_default": { "message": "Keine Option auswählen" },
+  "config_groupTabTemporaryState_option_default": { "message": "Nicht automatisch schließen" },
   "config_groupTabTemporaryState_option_noChild": { "message": "Diesen Tab schließen, wenn keine untergeordneten Tabs mehr existieren" },
   "config_groupTabTemporaryState_option_oneChild": { "message": "Diesen Tab schließen, wenn nicht mehr als ein untergeordneter Tab existiert" },
   "config_groupTabTemporaryStateForNewTabsFromBookmarks_label": { "message": "Für Tabs, die aus Lesezeichen geöffnet wurden:" },
