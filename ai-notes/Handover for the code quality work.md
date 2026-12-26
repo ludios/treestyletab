@@ -8,18 +8,14 @@ Working todo and handover for the code quality work that the user asked for on 2
 
 # Todo
 
-- [x] Dropped links (0e99c6b18), re-collapsing after a drag (3b9a3a640, 690a21c07). Checked in Firefox with synthetic drag events: scripts in `/tmp/tst-quality/ff/` (`frame.sh FILE` runs a script in the sidebar, `chrome.sh FILE` in browser chrome, `drop5.js`, `hover.js`).
-- [x] The other bugs aren't worth fixing here: see `Upstream bugs found but not fixed.md`.
-- [ ] oxlint instead of ESLint, in `webextensions/` and `tests/`, with AGENTS.md, Makefiles, package.json, package-lock.json.
-- [ ] Rules that find bugs, turned on.
-- [ ] `make typecheck` with `// @ts-check` on the files that are clean.
-- [ ] Run all the tests, `review-commits`, update README.md's list of changes.
+- [x] Everything up to 39ef0631605d, its test run (only the known failure) and its reviews; the fixes for what the reviews found, up to 0a4c5e4ad5ce.
+- [ ] All the tests on 88b331629cca, in `/tmp/tst-quality/test3` (`tabs.log`, `sync.log`, `api.log`; started through `rejoin`). Later commits only change docs and comments.
+- [ ] Put the results into AGENTS.md ("Run all the tests after any change"), delete this file, tell the user.
 
 # How to work
 
 - `/tmp/tst-quality/commit.sh MSGFILE FILE...` commits the given files' changes through the index with the trailers (the message file has only the subject and body).
-- The fork's rule: a commit that changes code gets `review-commits`; do it once at the end for the whole range (start: 6fb5bcc90).
-- `/tmp/tst-quality/ox/` has the npm oxlint 1.99 and @stylistic/eslint-plugin 6.1. The `oxlint` on PATH (1.94, from Nix) is native only: no JS plugins.
+- The fork's rule: a commit that changes code gets `review-commits`; do it once at the end for the whole range (start: 6fb5bcc907fc).
 
 # Findings
 
