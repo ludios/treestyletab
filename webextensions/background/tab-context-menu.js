@@ -1485,12 +1485,6 @@ async function onClick(info, contextTab) {
     case 'context_sendTabsToDevice:manage':
       Sync.manageDevices(windowId);
       break;
-    case 'context_topLevel_sendTreeToDevice:all':
-      // Don't pass sendableMultiselectedTabs here: unsendable tabs must be kept
-      // until the method collects descendants, to preserve the tree structure.
-      // They are filtered out by the method itself.
-      Sync.sendTabsToAllDevices(multiselectedTabs || [contextTab], { recursively: true });
-      break;
     case 'context_selectAllTabs': {
       const tabs = await browser.tabs.query({ windowId }).catch(ApiTabs.createErrorHandler());
       TabsInternalOperation.highlightTabs(
@@ -1647,14 +1641,6 @@ async function onClick(info, contextTab) {
         Sync.sendTabsToDevice(
           multiselectedTabs || [contextTab],
           { to: sendTabsToDeviceMatch[1] }
-        );
-      const sendTreeToDeviceMatch = info.menuItemId.match(/^context_topLevel_sendTreeToDevice:device:(.+)$/);
-      if (contextTab &&
-          sendTreeToDeviceMatch)
-        Sync.sendTabsToDevice(
-          multiselectedTabs || [contextTab],
-          { to:          sendTreeToDeviceMatch[1],
-            recursively: true }
         );
 
       if (EXTERNAL_TOP_LEVEL_ITEM_MATCHER.test(info.menuItemId)) {

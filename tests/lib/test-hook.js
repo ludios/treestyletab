@@ -9,6 +9,7 @@
 import { configs } from '/common/common.js';
 import * as Sync from '/common/sync.js';
 import { Tab } from '/common/TreeItem.js';
+import * as TabContextMenu from './tab-context-menu.js';
 import * as Tree from './tree.js';
 import * as Migration from './migration.js';
 import { commands as treeCommands } from './test-tree-hook.js';
@@ -42,7 +43,7 @@ const commands = {
         await browser.contextualIdentities.remove(identity.cookieStoreId);
     }
   },
-  async send({ urls, to, tree, pad }) {
+  async send({ urls, to, tree, pad, menuItemId }) {
     if (pad) // long URLs are built here, to keep the command itself small
       urls = urls.map(url => `${url}?${'x'.repeat(pad)}`);
     const win = await browser.windows.getCurrent();
@@ -58,7 +59,11 @@ const commands = {
       }
     }
     await wait(1500); // wait until URLs are tracked
-    if (to)
+    if (menuItemId) {
+      TabContextMenu.onTSTItemClick.dispatch({ menuItemId, button: 0 }, items[0].$TST.sanitized);
+      await wait(1500);
+    }
+    else if (to)
       await Sync.sendTabsToDevice([items[0]], { to, recursively: !!tree });
     else
       await Sync.sendTabsToAllDevices([items[0]], { recursively: !!tree });

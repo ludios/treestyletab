@@ -617,7 +617,7 @@ function onTabItemClick(info, tab) {
     }; break;
 
     default: {
-      const sendToDeviceMatch = info.menuItemId.match(/^sendTreeToDevice:device:(.+)$/);
+      const sendToDeviceMatch = itemId.match(/^sendTreeToDevice:device:(.+)$/);
       if (contextTab &&
           sendToDeviceMatch)
         Sync.sendTabsToDevice(

@@ -60,6 +60,19 @@ export async function testSendToAllDevices(t) {
   assert.deepStrictEqual((await t.received()).map(tab => tab.url), [t.url('all')]);
 }
 
+// "Send this Tree to Device" can be in the menu itself and in the submenu.
+export async function testMenuItemsSendTreeOnce(t) {
+  const to = await idOf(t, t.B);
+  for (const parentId of ['context_topLevel_sendTreeToDevice', 'grouped:sendTreeToDevice']) {
+    for (const target of ['all', `device:${to}`]) {
+      const menuItemId = `${parentId}:${target}`;
+      const keys = Object.keys(await t.send({ urls: [t.url('parent'), t.url('child')], tree: true, menuItemId }));
+      assert.strictEqual(keys.length, 1, menuItemId);
+      await t.A.remove(keys);
+    }
+  }
+}
+
 export async function testQuotaExceeded(t) {
   const to = await idOf(t, t.B);
   const before = await t.send({ urls: [t.url('queued')], to });
