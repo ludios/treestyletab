@@ -809,7 +809,7 @@ async function getDroppedLinksOnTabBehavior() {
   if (behavior != Constants.kDROPLINK_ASK)
     return behavior;
 
-  const confirm = new RichConfirm({
+  const result = await RichConfirm.show({
     message: browser.i18n.getMessage('dropLinksOnTabBehavior_message'),
     buttons: [
       browser.i18n.getMessage('dropLinksOnTabBehavior_load'),
@@ -817,7 +817,6 @@ async function getDroppedLinksOnTabBehavior() {
     ],
     checkMessage: browser.i18n.getMessage('dropLinksOnTabBehavior_save')
   });
-  const result = await confirm.show();
   switch (result.buttonIndex) {
     case 0:
       behavior = Constants.kDROPLINK_LOAD;
