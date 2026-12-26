@@ -1,4 +1,4 @@
-Found by reviewers of the 2026-12-25 commits about the selection in the sidebar, and confirmed only by reading the code. Upstream's `trunk` (9515c639c643) has them too.
+Found by reviewers of the 2026-12-25 commits about the selection in the sidebar, and confirmed only by reading the code. Upstream's `trunk` (68c05f8f01f3, 4.5.3) has them too.
 
 - `setupPendingUpdate()` in `sidebar/sidebar-items.js`: an attribute that is removed and then added again before the sidebar tracks its tab ends up removed. The loop meant to cancel the removal goes over `Object.keys(update.removedAttributes)`, which is always empty for a `Set`; it should go over `update.addedAttributes`.
 - The same function keeps `soundStateChanged` for a tab not tracked yet, but not `sharingStateChanged`.
@@ -20,5 +20,5 @@ Found by reviewers of those commits, and confirmed only by reading the code:
 - `setExtraContentsToContainer()` in `sidebar/tst-api-frontend.js`: with the id `*`, it passes no params on, so the contents that add-ons put above and below tabs aren't inserted again when an element is reused for another tab. Passing them needs care: the contents are kept by add-on, not by place.
 - Sidebars that are already open don't learn that an add-on's checkbox or radio item was toggled in another window (`kCOMMAND_NOTIFY_CONTEXT_ITEM_CHECKED_STATUS_CHANGED` in `background/tab-context-menu.js`). Calling `reserveNotifyUpdated()` there would open the menu again if it is still closing.
 - A link dragged from a web page over a collapsed tab group, and then out of the sidebar, leaves the group expanded until the next drag in the sidebar ends.
-- The config for collapsing trees after a drag was saved under its old name from July 2026 (4.4) until 3b9a3a64070f, after the migration of the name had run. Who turned it off then has to do it again.
+- The config for collapsing trees after a drag was saved under its old name from July 2026 (4.4) until 76ac627e8099, after the migration of the name had run. Who turned it off then has to do it again.
 - `$setHover()` in `submodules/webextensions-lib-menu-ui/MenuUI.js`: the variable of the loop has the name of the parameter, so `item != item` is never true, and `hover` isn't removed from other items.

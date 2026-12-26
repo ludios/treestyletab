@@ -4,4 +4,11 @@ The 2026-11-21 rebase dropped the fork's 5da323327f2d and 008fab811635 (sidebar 
 
 The 2026-12-25 rebase (onto 9515c639c643) dropped three of the fork's commits because upstream had made the same changes: 091cbf50bb26 and d26e5c5e79d5 (check only the attributes that a query constrains) for upstream's 667aac94f45e, and 871aae934f08 (don't preload the tree cache) for 85a02d595a9b. It also rewrote fff7f6731de3, which made ordered queries walk `win.order` in generators: upstream's 6b8ea2fc25d8 had made them iterate arrays of ids, which is faster for queries that return many tabs, so the fork now only makes those arrays cheaper to get (`positionInOrder()`, `sliceOrder()`). Upstream tried walking the order without a copy (9bc2e325f60b) and reverted it (462cfaf2fcde) as too complex for its gain, and because `win.order` must then not change while an iterator is consumed, so don't propose that again without a measurement of a whole operation. Upstream's 1183b8128551 also raised the tree cache's `kCONTENTS_VERSION` to 6, so caches from before this rebase aren't used, unlike what the message of "Cache only what restoring the tree reads" says of old caches.
 
+The 2026-12-26 rebase (onto 68c05f8f01f3, 4.5.3) dropped the fork's 88b331629cca (a tab closed while a tree was reloaded kept others from being reloaded), because upstream's bf3a5f3c0822 fixes the same with nearly the same test.
+
+What a rebase can break without a conflict:
+
+- `make lint` checks upstream's new code with the fork's rules. Upstream's new scripts for tests that run in the add-on's pages must be added to `.oxlintrc.json` (oxlint ignores `/* global window */`), and new functions with options in files with `// @ts-check` need `@param`s, for all of their parameters. Put such fixes into the fork's commits that add the rules, so that each commit passes its own checks.
+- Messages of the fork's commits refer to other commits of the fork by ID. Replace the IDs before moving `prime`, and look for them in the `.md` files too.
+
 After a rebase, check the list of changes at the top of `README.md` against `git diff origin/trunk...prime`: remove what upstream has made too, and measure again what upstream has changed (its numbers were compared with 9515c639c643).

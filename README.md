@@ -15,7 +15,6 @@ Bug fixes:
 - Dropping a tab onto a pinned tab that has a group tab adds it to that group, even if the pinned tab had no favicon. Previously, the dropped tab was pinned instead.
 - Dropping a link onto a tab asks whether to load it there or in a new tab, which is the default. In upstream's TST since April 2026, nothing happens.
 - Tab groups expanded by staying on them while dragging are collapsed again after the drop, except the one that gets the tabs. So are trees, if "Collapse other trees when collapsed tree is auto-expanded" is off.
-- "Reload this Tree" no longer stops working after three tabs were closed while they were waiting or being reloaded.
 - In the options for parent tabs closed or moved via the browser's own tab bar, "Promote the First Child" no longer stays selected after choosing another one.
 - The menu of a tab group shown in a web page also closes on clicks that the page handles itself.
 - Items with a check mark that other add-ons put in the context menu keep it when the sidebar is reopened.
