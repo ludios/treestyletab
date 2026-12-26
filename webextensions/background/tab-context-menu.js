@@ -1788,7 +1788,7 @@ function onMessage(message, _sender) {
 
     case Constants.kCOMMAND_NOTIFY_CONTEXT_ITEM_CHECKED_STATUS_CHANGED:
       for (const itemData of mExtraItems.get(message.ownerId)) {
-        if (!itemData.id != message.id)
+        if (itemData.id != message.id)
           continue;
         itemData.checked = message.checked;
         break;
