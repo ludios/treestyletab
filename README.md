@@ -3,7 +3,7 @@ A personal fork of [Tree Style Tab](https://github.com/piroor/treestyletab), for
 Performance improvements:
 
 - Saving the tree structure, which TST does after every tab opened, closed or moved, blocks it for 3 ms instead of 27 with 4000 tabs.
-- Smooth scrolling no longer goes through all tabs again on every frame, which took 2 to 3 ms per frame with 4000 tabs. Finding where to scroll to also does so less often.
+- Smooth scrolling no longer goes through all tabs again on every frame, which took 2 to 3 ms per frame with 4000 tabs. Looking up where to scroll to reuses its list of all tabs until something changes, instead of making it again for each position.
 - The cache that restores trees quickly at startup no longer includes favicons, which nothing read: 0.6 MB instead of 37 MB with 7000 tabs that have 5 KB favicons. TST also writes it after every tab opened, closed or moved.
 - Opening and closing tabs no longer makes Firefox remove session data that only TST 3.5.22 and older saved. It is removed once instead.
 
@@ -13,7 +13,7 @@ Options page:
 - The English texts are rewritten to say in plain words what each option does. Notes are below the options instead of in their labels. Some errors in other languages are corrected too.
 - It has a search field, and a list of sections.
 - "Show all options" ("Unlock Expert Options" in upstream's TST) is needed for only about half as many options.
-- The text is at least as large as that of about:addons around it.
+- The main text is at least as large as that of about:addons around it.
 - The context menu of the toolbar button has the same sections in the same order, except "Sending tabs to other devices".
 - Two options that do nothing are removed.
 
@@ -31,7 +31,7 @@ Bug fixes:
 - "Send this Tree to Device" also works in the submenu if a single device is chosen, and "Send to All Devices" no longer sends the tree twice from the menu itself.
 - Pinned tabs shown as icons no longer change when one of their limits is set, e.g. to 0 icons per row.
 - `%MILLISECONDS%` in the names of bookmark folders is no longer the seconds.
-- The menu of the toolbar button has the items for "Play this Tree" and "Play Descendants" if these commands are enabled, and "Container" for "Any other new tab" is no longer always disabled.
+- The context menu of the toolbar button has the choices for "Play this Tree" and "Play Descendants" if `exposeUnblockAutoplayFeatures` is turned on in "All configs", and "Container" for "Any other new tab" is no longer always disabled.
 
 For development:
 
@@ -51,9 +51,9 @@ Builds:
 - The XPI is unsigned, so the release version of Firefox can load it only [until it is restarted](#development-builds).
 - It has the same add-on ID as upstream's TST, so it replaces an installed one. If you install it permanently (e.g. in Nightly), turn off automatic updates for it, or upstream's next release can replace it.
 
-With thousands of tabs, most of the time to open one is Firefox laying out its own tab strip, so this fork opens tabs about as fast as upstream. If you hide the horizontal strip in `userChrome.css`, use `#TabsToolbar { display: none !important; }`, because `visibility: collapse` doesn't make it noticeably faster. See [the measurements](doc/perf/2026-08-tab-open-close-latency-at-4000-tabs.md) and [the harness](doc/perf/harness/) that made them.
+With thousands of tabs, this fork opens and closes them about as fast as upstream, because most of the time to open one is Firefox laying out its own tab strip. If you hide the horizontal strip in `userChrome.css`, use `#TabsToolbar { display: none !important; }`, because `visibility: collapse` doesn't make it noticeably faster. See [the measurements](doc/perf/2026-08-tab-open-close-latency-at-4000-tabs.md) and [the harness](doc/perf/harness/) that made them.
 
-The rest of this README is upstream's; its builds and build steps are of upstream's TST, without these changes.
+The rest of this README is upstream's, but with this fork's names of options; its builds and build steps are of upstream's TST, without these changes.
 
 # Tree Style Tab (aka TST)
 
