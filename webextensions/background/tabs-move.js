@@ -238,7 +238,7 @@ async function moveTabsInternallyAfter(tabs, referenceTab, options = {}) {
   if (referenceTab.type == TreeItem.TYPE_GROUP) {
     if (!referenceTab.collapsed) {
       log('  => move before the first member tab of the reference group');
-      return moveTabsInternallyBefore(tabs, referenceTab.$TST?.firstMember, options = {});
+      return moveTabsInternallyBefore(tabs, referenceTab.$TST?.firstMember, options);
     }
     referenceTab = referenceTab.$TST?.lastMember;
     if (!TabsStore.ensureLivingItem(referenceTab)) {
