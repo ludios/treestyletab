@@ -629,7 +629,6 @@
   "config_autoAttachOnDuplicated_after": { "message": "\u200b" },
 
   "config_fromExternal_caption": { "message": "Nová karta z iných aplikácií" },
-  "config_autoAttachOnOpenedFromExternal_before": { "message": "Otvoriť ako" },
   "config_autoAttachOnOpenedFromExternal_noControl": { "message": "(bez ovládania)" },
   "config_autoAttachOnOpenedFromExternal_independent": { "message": "Nezávislá karta" },
   "config_autoAttachOnOpenedFromExternal_childTop": { "message": "Prvá podradená karta aktuálnej karty" },
@@ -643,7 +642,6 @@
   "config_inheritContextualIdentityToTabsFromExternalMode_lastActive": { "message": "Zdediť z aktuálnej karty" },
 
   "config_sameSiteOrphan_caption": { "message": "Nová karta s rovnakou webovou stránkou ako aktuálna karta z panela s adresou, záložiek, histórie alebo iných prípadov" },
-  "config_autoAttachSameSiteOrphan_before": { "message": "Otvoriť ako" },
   "config_autoAttachSameSiteOrphan_noControl": { "message": "(bez ovládania)" },
   "config_autoAttachSameSiteOrphan_independent": { "message": "Nezávislá karta" },
   "config_autoAttachSameSiteOrphan_childTop": { "message": "Prvá podradená karta aktuálnej karty" },
@@ -657,7 +655,6 @@
   "config_inheritContextualIdentityToSameSiteOrphanMode_lastActive": { "message": "Zdediť z aktuálnej karty" },
 
   "config_anyOtherTrigger_caption": { "message": "Karty z akéhokoľvek iného spúšťača" },
-  "config_autoAttachOnAnyOtherTrigger_before": { "message": "Otvoriť ako" },
   "config_autoAttachOnAnyOtherTrigger_noControl": { "message": "(bez ovládania)" },
   "config_autoAttachOnAnyOtherTrigger_independent": { "message": "Nezávislá karta" },
   "config_autoAttachOnAnyOtherTrigger_childTop": { "message": "Prvá podradená karta aktuálnej karty" },
@@ -692,8 +689,6 @@
 
   "config_groupTabTemporaryState_caption": { "message": "Predvolený stav skupinových kariet pre jednotlivé kontexty" },
   "config_groupTabTemporaryState_option_default": { "message": "Nezaškrtávať nič" },
-  "config_groupTabTemporaryState_option_checked_before": { "message": "Zaškrtnúť \"" },
-  "config_groupTabTemporaryState_option_checked_after": { "message": "\"" },
   "config_groupTabTemporaryState_option_noChild": { "message": "Zavrieť túto kartu, keď nebude mať žiadne ďalšie podradené karty" },
   "config_groupTabTemporaryState_option_oneChild": { "message": "Zavrieť túto kartu, keď bude mať jednu alebo menej podradených kariet" },
   "config_groupTabTemporaryStateForNewTabsFromBookmarks_label": { "message": "Pre karty otvorené zo záložiek:" },

@@ -1381,9 +1381,6 @@
   "config_fromExternal_caption": {
     "message": "对于打开自其它应用的新建标签页"
   },
-  "config_autoAttachOnOpenedFromExternal_before": {
-    "message": "将其打开为"
-  },
   "config_autoAttachOnOpenedFromExternal_noControl": {
     "message": "（不进行控制）"
   },
@@ -1420,9 +1417,6 @@
   "config_sameSiteOrphan_caption": {
     "message": "对于打开自地址栏、书签、历史或其它情况的新建标签页，当其与当前标签页的域名相同时"
   },
-  "config_autoAttachSameSiteOrphan_before": {
-    "message": "将其打开为"
-  },
   "config_autoAttachSameSiteOrphan_noControl": {
     "message": "（不进行控制）"
   },
@@ -1458,9 +1452,6 @@
   },
   "config_anyOtherTrigger_caption": {
     "message": "来自其余任意打开方式的标签页"
-  },
-  "config_autoAttachOnAnyOtherTrigger_before": {
-    "message": "将其打开为"
   },
   "config_autoAttachOnAnyOtherTrigger_noControl": {
     "message": "（不进行控制）"
@@ -1548,12 +1539,6 @@
   },
   "config_groupTabTemporaryState_option_default": {
     "message": "不勾选任何条目"
-  },
-  "config_groupTabTemporaryState_option_checked_before": {
-    "message": "勾选 \""
-  },
-  "config_groupTabTemporaryState_option_checked_after": {
-    "message": "\" 条目"
   },
   "config_groupTabTemporaryState_option_noChild": {
     "message": "当此标签页没有更多子项时将其关闭"

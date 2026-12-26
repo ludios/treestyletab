@@ -874,10 +874,6 @@
     "message": "Nouvel onglet du en dehors de Firefox",
     "hash": "68b7be2c2199f59cd4010c0413d33846"
   },
-  "config_autoAttachOnOpenedFromExternal_before": {
-    "message": "Ouvrir comme",
-    "hash": "a2eb05501ce03de7aecfcb3e7eb7e5f3"
-  },
   "config_autoAttachOnOpenedFromExternal_noControl": {
     "message": "(aucun contrôle)",
     "hash": "5cfecc8eb3eb2ea13fbaa6068cdecd01"
@@ -906,10 +902,6 @@
     "message": "Nouvel onglet du même site que l'onglet courant depuis la barre d'adresse",
     "hash": "6d9400686c5fd159966123e8c7d73bf2"
   },
-  "config_autoAttachSameSiteOrphan_before": {
-    "message": "Ouvrir comme",
-    "hash": "a2eb05501ce03de7aecfcb3e7eb7e5f3"
-  },
   "config_autoAttachSameSiteOrphan_noControl": {
     "message": "(aucun contrôle)",
     "hash": "5cfecc8eb3eb2ea13fbaa6068cdecd01"
@@ -933,10 +925,6 @@
   "config_autoAttachSameSiteOrphan_after": {
     "message": "\u200b",
     "hash": "aa7906338dbdd2af4993295aa9112e97"
-  },
-  "config_autoAttachOnAnyOtherTrigger_before": {
-    "message": "Ouvrir comme",
-    "hash": "a2eb05501ce03de7aecfcb3e7eb7e5f3"
   },
   "config_autoAttachOnAnyOtherTrigger_noControl": {
     "message": "(aucun contrôle)",

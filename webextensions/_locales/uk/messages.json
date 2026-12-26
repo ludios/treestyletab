@@ -949,10 +949,6 @@
     "message": "\u200b",
     "hash": "aa7906338dbdd2af4993295aa9112e97"
   },
-  "config_autoAttachOnOpenedFromExternal_before": {
-    "message": "Відкрити як",
-    "hash": "a2eb05501ce03de7aecfcb3e7eb7e5f3"
-  },
   "config_autoAttachOnOpenedFromExternal_independent": {
     "message": "окрему вкладку",
     "hash": "6506c7b1fb551e12982be2d1b3413d2d"
@@ -969,10 +965,6 @@
     "message": "\u200b",
     "hash": "aa7906338dbdd2af4993295aa9112e97"
   },
-  "config_autoAttachSameSiteOrphan_before": {
-    "message": "Відкрити як",
-    "hash": "a2eb05501ce03de7aecfcb3e7eb7e5f3"
-  },
   "config_autoAttachSameSiteOrphan_independent": {
     "message": "окрему вкладку",
     "hash": "6506c7b1fb551e12982be2d1b3413d2d"
@@ -988,10 +980,6 @@
   "config_autoAttachSameSiteOrphan_after": {
     "message": "\u200b",
     "hash": "aa7906338dbdd2af4993295aa9112e97"
-  },
-  "config_autoAttachOnAnyOtherTrigger_before": {
-    "message": "Відкрити як",
-    "hash": "a2eb05501ce03de7aecfcb3e7eb7e5f3"
   },
   "config_autoAttachOnAnyOtherTrigger_independent": {
     "message": "окрему вкладку",

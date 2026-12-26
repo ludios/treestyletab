@@ -563,7 +563,6 @@
   "config_autoAttachOnDuplicated_after": { "message": "\u200b" },
 
   "config_fromExternal_caption": { "message": "Neuer Tab außerhalb von Firefox" },
-  "config_autoAttachOnOpenedFromExternal_before": { "message": "Öffnen als" },
   "config_autoAttachOnOpenedFromExternal_noControl": { "message": "(keine Steuerung)" },
   "config_autoAttachOnOpenedFromExternal_independent": { "message": "unabhängigen Tab" },
   "config_autoAttachOnOpenedFromExternal_childTop": { "message": "Erster Untergeordneter des jetztigen Tabs" },
@@ -577,7 +576,6 @@
   "config_inheritContextualIdentityToTabsFromExternalMode_lastActive": { "message": "Vom aktuellen Tab erben" },
 
   "config_sameSiteOrphan_caption": { "message": "Neuer Tab mit der gleichen Webseite wie der aktuelle Tab über die Adressleiste, Lesezeichen, Verlauf oder anderes" },
-  "config_autoAttachSameSiteOrphan_before": { "message": "Öffnen als" },
   "config_autoAttachSameSiteOrphan_noControl": { "message": "(keine Steuerung)" },
   "config_autoAttachSameSiteOrphan_independent": { "message": "unabhängigen Tab" },
   "config_autoAttachSameSiteOrphan_childTop": { "message": "Erster Untergeordneter des jetztigen Tabs" },
@@ -591,7 +589,6 @@
   "config_inheritContextualIdentityToSameSiteOrphanMode_lastActive": { "message": "Vom aktuellen Tab erben" },
 
   "config_anyOtherTrigger_caption": { "message": "Tabs aus einem anderen Grund" },
-  "config_autoAttachOnAnyOtherTrigger_before": { "message": "Öffnen als" },
   "config_autoAttachOnAnyOtherTrigger_noControl": { "message": "(keine Steuerung)" },
   "config_autoAttachOnAnyOtherTrigger_independent": { "message": "unabhängigen Tab" },
   "config_autoAttachOnAnyOtherTrigger_childTop": { "message": "Erster Untergeordneter des jetztigen Tabs" },
@@ -626,8 +623,6 @@
 
   "config_groupTabTemporaryState_caption": { "message": "Standardzustand von Gruppen-Tabs für jede Situation" },
   "config_groupTabTemporaryState_option_default": { "message": "Keine Option auswählen" },
-  "config_groupTabTemporaryState_option_checked_before": { "message": "Option \"" },
-  "config_groupTabTemporaryState_option_checked_after": { "message": "\" auswählen" },
   "config_groupTabTemporaryState_option_noChild": { "message": "Diesen Tab schließen, wenn keine untergeordneten Tabs mehr existieren" },
   "config_groupTabTemporaryState_option_oneChild": { "message": "Diesen Tab schließen, wenn nicht mehr als ein untergeordneter Tab existiert" },
   "config_groupTabTemporaryStateForNewTabsFromBookmarks_label": { "message": "Für Tabs, die aus Lesezeichen geöffnet wurden:" },

@@ -755,37 +755,37 @@ const mItems = [
         expert:   true,
         children: [
           {
-            title: browser.i18n.getMessage('config_autoAttachSameSiteOrphan_before') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_noControl') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_after'),
+            title: browser.i18n.getMessage('config_autoAttachSameSiteOrphan_noControl') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_after'),
             key:   'autoAttachSameSiteOrphan',
             value: Constants.kNEWTAB_DO_NOTHING,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachSameSiteOrphan_before') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_independent') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_after'),
+            title: browser.i18n.getMessage('config_autoAttachSameSiteOrphan_independent') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_after'),
             key:   'autoAttachSameSiteOrphan',
             value: Constants.kNEWTAB_OPEN_AS_ORPHAN,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachSameSiteOrphan_before') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_childTop') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_after'),
+            title: browser.i18n.getMessage('config_autoAttachSameSiteOrphan_childTop') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_after'),
             key:   'autoAttachSameSiteOrphan',
             value: Constants.kNEWTAB_OPEN_AS_CHILD_TOP,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachSameSiteOrphan_before') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_childEnd') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_after') + ' ' + browser.i18n.getMessage('config_recommended_choice'),
+            title: browser.i18n.getMessage('config_autoAttachSameSiteOrphan_childEnd') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_after') + ' ' + browser.i18n.getMessage('config_recommended_choice'),
             key:   'autoAttachSameSiteOrphan',
             value: Constants.kNEWTAB_OPEN_AS_CHILD_END,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachSameSiteOrphan_before') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_sibling') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_after'),
+            title: browser.i18n.getMessage('config_autoAttachSameSiteOrphan_sibling') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_after'),
             key:   'autoAttachSameSiteOrphan',
             value: Constants.kNEWTAB_OPEN_AS_SIBLING,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachSameSiteOrphan_before') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_nextSibling') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_after'),
+            title: browser.i18n.getMessage('config_autoAttachSameSiteOrphan_nextSibling') + delimiter + browser.i18n.getMessage('config_autoAttachSameSiteOrphan_after'),
             key:   'autoAttachSameSiteOrphan',
             value: Constants.kNEWTAB_OPEN_AS_NEXT_SIBLING,
             type:  'radio'
@@ -821,37 +821,37 @@ const mItems = [
         expert:   true,
         children: [
           {
-            title: browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_before') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_noControl') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_after') + ' ' + browser.i18n.getMessage('config_recommended_choice'),
+            title: browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_noControl') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_after') + ' ' + browser.i18n.getMessage('config_recommended_choice'),
             key:   'autoAttachOnOpenedFromExternal',
             value: Constants.kNEWTAB_DO_NOTHING,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_before') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_independent') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_after'),
+            title: browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_independent') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_after'),
             key:   'autoAttachOnOpenedFromExternal',
             value: Constants.kNEWTAB_OPEN_AS_ORPHAN,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_before') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_childTop') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_after'),
+            title: browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_childTop') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_after'),
             key:   'autoAttachOnOpenedFromExternal',
             value: Constants.kNEWTAB_OPEN_AS_CHILD_TOP,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_before') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_childEnd') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_after'),
+            title: browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_childEnd') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_after'),
             key:   'autoAttachOnOpenedFromExternal',
             value: Constants.kNEWTAB_OPEN_AS_CHILD_END,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_before') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_sibling') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_after'),
+            title: browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_sibling') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_after'),
             key:   'autoAttachOnOpenedFromExternal',
             value: Constants.kNEWTAB_OPEN_AS_SIBLING,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_before') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_nextSibling') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_after'),
+            title: browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_nextSibling') + delimiter + browser.i18n.getMessage('config_autoAttachOnOpenedFromExternal_after'),
             key:   'autoAttachOnOpenedFromExternal',
             value: Constants.kNEWTAB_OPEN_AS_NEXT_SIBLING,
             type:  'radio'
@@ -887,37 +887,37 @@ const mItems = [
         expert:   true,
         children: [
           {
-            title: browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_before') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_noControl') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_after') + ' ' + browser.i18n.getMessage('config_recommended_choice'),
+            title: browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_noControl') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_after') + ' ' + browser.i18n.getMessage('config_recommended_choice'),
             key:   'autoAttachOnAnyOtherTrigger',
             value: Constants.kNEWTAB_DO_NOTHING,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_before') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_independent') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_after'),
+            title: browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_independent') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_after'),
             key:   'autoAttachOnAnyOtherTrigger',
             value: Constants.kNEWTAB_OPEN_AS_ORPHAN,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_before') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_childTop') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_after'),
+            title: browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_childTop') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_after'),
             key:   'autoAttachOnAnyOtherTrigger',
             value: Constants.kNEWTAB_OPEN_AS_CHILD_TOP,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_before') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_childEnd') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_after'),
+            title: browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_childEnd') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_after'),
             key:   'autoAttachOnAnyOtherTrigger',
             value: Constants.kNEWTAB_OPEN_AS_CHILD_END,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_before') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_sibling') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_after'),
+            title: browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_sibling') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_after'),
             key:   'autoAttachOnAnyOtherTrigger',
             value: Constants.kNEWTAB_OPEN_AS_SIBLING,
             type:  'radio'
           },
           {
-            title: browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_before') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_nextSibling') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_after'),
+            title: browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_nextSibling') + delimiter + browser.i18n.getMessage('config_autoAttachOnAnyOtherTrigger_after'),
             key:   'autoAttachOnAnyOtherTrigger',
             value: Constants.kNEWTAB_OPEN_AS_NEXT_SIBLING,
             type:  'radio'
@@ -1644,13 +1644,13 @@ const mItems = [
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_noChild'),
             key:   'groupTabTemporaryStateForChildrenOfPinned',
             value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_oneChild'),
             key:   'groupTabTemporaryStateForChildrenOfPinned',
             value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
             type:  'radio'
@@ -1667,13 +1667,13 @@ const mItems = [
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_noChild'),
             key:   'groupTabTemporaryStateForChildrenOfFirefoxView',
             value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_oneChild'),
             key:   'groupTabTemporaryStateForChildrenOfFirefoxView',
             value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
             type:  'radio'
@@ -1690,13 +1690,13 @@ const mItems = [
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_noChild'),
             key:   'groupTabTemporaryStateForNewTabsFromBookmarks',
             value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_oneChild'),
             key:   'groupTabTemporaryStateForNewTabsFromBookmarks',
             value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
             type:  'radio'
@@ -1713,13 +1713,13 @@ const mItems = [
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_noChild'),
             key:   'groupTabTemporaryStateForNewTabsFromOthers',
             value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_oneChild'),
             key:   'groupTabTemporaryStateForNewTabsFromOthers',
             value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
             type:  'radio'
@@ -1736,13 +1736,13 @@ const mItems = [
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_noChild'),
             key:   'groupTabTemporaryStateForOrphanedTabs',
             value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_oneChild'),
             key:   'groupTabTemporaryStateForOrphanedTabs',
             value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
             type:  'radio'
@@ -1759,13 +1759,13 @@ const mItems = [
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporary_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_noChild'),
             key:   'groupTabTemporaryStateForAPI',
             value: Constants.kGROUP_TAB_TEMPORARY_STATE_PASSIVE,
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_before')}${browser.i18n.getMessage('groupTab_temporaryAggressive_label')}${browser.i18n.getMessage('config_groupTabTemporaryState_option_checked_after')}`,
+            title: browser.i18n.getMessage('config_groupTabTemporaryState_option_oneChild'),
             key:   'groupTabTemporaryStateForAPI',
             value: Constants.kGROUP_TAB_TEMPORARY_STATE_AGGRESSIVE,
             type:  'radio'

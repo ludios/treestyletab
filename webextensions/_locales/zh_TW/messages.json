@@ -468,7 +468,6 @@
     "config_autoAttachOnDuplicated_after": { "message": "\u200b" },
   
     "config_fromExternal_caption": { "message": "Firefox 之外開啟的分頁" },
-    "config_autoAttachOnOpenedFromExternal_before": { "message": "開啟為" },
     "config_autoAttachOnOpenedFromExternal_noControl": { "message": "(不控制)" },
     "config_autoAttachOnOpenedFromExternal_independent": { "message": "獨立分頁" },
     "config_autoAttachOnOpenedFromExternal_child": { "message": "目前分頁之子分頁" },
@@ -480,7 +479,6 @@
     "config_inheritContextualIdentityToTabsFromExternalMode_lastActive": { "message": "從目前分頁繼承" },
   
     "config_sameSiteOrphan_caption": { "message": "和目前分頁網站相同，並由網址列或 Firefox 外部產生的分頁" },
-    "config_autoAttachSameSiteOrphan_before": { "message": "開啟為" },
     "config_autoAttachSameSiteOrphan_noControl": { "message": "(不控制)" },
     "config_autoAttachSameSiteOrphan_independent": { "message": "獨立分頁" },
     "config_autoAttachSameSiteOrphan_child": { "message": "目前分頁之子分頁" },
@@ -491,7 +489,6 @@
     "config_inheritContextualIdentityToSameSiteOrphanMode_default": { "message": "(不控制)" },
     "config_inheritContextualIdentityToSameSiteOrphanMode_lastActive": { "message": "從目前分頁繼承" },
   
-    "config_autoAttachOnAnyOtherTrigger_before": { "message": "開啟為" },
     "config_autoAttachOnAnyOtherTrigger_noControl": { "message": "(不控制)" },
     "config_autoAttachOnAnyOtherTrigger_independent": { "message": "獨立分頁" },
     "config_autoAttachOnAnyOtherTrigger_child": { "message": "目前分頁之子分頁" },
@@ -526,7 +523,6 @@
     "config_autoGroupNewTabsFromPinned_label": { "message": "同個釘選分頁開啟的分頁自動聚合" },
     "config_renderTreeInGroupTabs_label": { "message": "在群組分頁顯示樹" },
 
-    "config_groupTabTemporaryState_option_checked_after": { "message": "\"" },
     "config_groupTabTemporaryState_option_noChild": { "message": "無子分頁時自動關閉" },
     "config_groupTabTemporaryState_option_oneChild": { "message": "剩餘 1 個子分頁時關閉此分頁" },
     "config_groupTabTemporaryStateForChildrenOfPinned_label_TRANSLATION_NEED_UPDATED": { "message": "For tabs opened from same pinned tab:" },

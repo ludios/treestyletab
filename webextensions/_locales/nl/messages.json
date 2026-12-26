@@ -1693,10 +1693,6 @@
     "message": "Nieuwe tabbladen uit ander programma's",
     "hash": "d8d1df5870979133363d451aa86dfefc"
   },
-  "config_autoAttachOnOpenedFromExternal_before": {
-    "message": "Openen als",
-    "hash": "a2eb05501ce03de7aecfcb3e7eb7e5f3"
-  },
   "config_autoAttachOnOpenedFromExternal_noControl": {
     "message": "(ongewijzigd)",
     "hash": "5cfecc8eb3eb2ea13fbaa6068cdecd01"
@@ -1745,10 +1741,6 @@
     "message": "Nieuw tabblad met dezelfde website als het huidige met de adres-, bladwijzer- en geschiedenisbalk",
     "hash": "6d9400686c5fd159966123e8c7d73bf2"
   },
-  "config_autoAttachSameSiteOrphan_before": {
-    "message": "Openen als",
-    "hash": "a2eb05501ce03de7aecfcb3e7eb7e5f3"
-  },
   "config_autoAttachSameSiteOrphan_noControl": {
     "message": "(ongewijzigd)",
     "hash": "5cfecc8eb3eb2ea13fbaa6068cdecd01"
@@ -1796,10 +1788,6 @@
   "config_anyOtherTrigger_caption": {
     "message": "Tabbladen door andere acties",
     "hash": "b365c004a995a75d37a421d5377b5681"
-  },
-  "config_autoAttachOnAnyOtherTrigger_before": {
-    "message": "Openen als",
-    "hash": "a2eb05501ce03de7aecfcb3e7eb7e5f3"
   },
   "config_autoAttachOnAnyOtherTrigger_noControl": {
     "message": "(ongewijzigd)",
@@ -1916,14 +1904,6 @@
   "config_groupTabTemporaryState_option_default": {
     "message": "Niets doen",
     "hash": "1adc1df283830f9f0dd2ceb7dc668308"
-  },
-  "config_groupTabTemporaryState_option_checked_before": {
-    "message": "“",
-    "hash": "8bda8d4d8e299bee15f0a8bee89e4258"
-  },
-  "config_groupTabTemporaryState_option_checked_after": {
-    "message": "” doen",
-    "hash": "0c8a2b004f157ea2a2551fd814bc66c5"
   },
   "config_groupTabTemporaryState_option_noChild": {
     "message": "Tabblad sluiten als er geen onderliggende meer zijn"

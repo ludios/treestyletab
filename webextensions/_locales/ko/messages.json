@@ -1277,10 +1277,6 @@
         "message": "Firefox 밖에서 열린 탭",
         "hash": "68b7be2c2199f59cd4010c0413d33846"
     },
-    "config_autoAttachOnOpenedFromExternal_before": {
-        "message": "\u200b",
-        "hash": "a2eb05501ce03de7aecfcb3e7eb7e5f3"
-    },
     "config_autoAttachOnOpenedFromExternal_noControl": {
         "message": "(제어하지 않음)",
         "hash": "5cfecc8eb3eb2ea13fbaa6068cdecd01"
@@ -1325,10 +1321,6 @@
         "message": "로케이션 바, 북마크, 방문 기록 및 기타 방법으로 열린 현재의 탭과 같은 웹 사이트 탭",
         "hash": "6d9400686c5fd159966123e8c7d73bf2"
     },
-    "config_autoAttachSameSiteOrphan_before": {
-        "message": "\u200b",
-        "hash": "a2eb05501ce03de7aecfcb3e7eb7e5f3"
-    },
     "config_autoAttachSameSiteOrphan_noControl": {
         "message": "(제어하지 않음)",
         "hash": "5cfecc8eb3eb2ea13fbaa6068cdecd01"
@@ -1372,10 +1364,6 @@
     "config_anyOtherTrigger_caption": {
         "message": "이 외의 이유로 열린 탭",
         "hash": "b365c004a995a75d37a421d5377b5681"
-    },
-    "config_autoAttachOnAnyOtherTrigger_before": {
-        "message": "\u200b",
-        "hash": "a2eb05501ce03de7aecfcb3e7eb7e5f3"
     },
     "config_autoAttachOnAnyOtherTrigger_noControl": {
         "message": "(제어하지 않음)",
@@ -1541,14 +1529,6 @@
     "config_groupTabTemporaryState_option_default": {
         "message": "아무것도 확인하지 않음",
         "hash": "1adc1df283830f9f0dd2ceb7dc668308"
-    },
-    "config_groupTabTemporaryState_option_checked_before": {
-        "message": "\"",
-        "hash": "8bda8d4d8e299bee15f0a8bee89e4258"
-    },
-    "config_groupTabTemporaryState_option_checked_after": {
-        "message": "\"을 확인함",
-        "hash": "0c8a2b004f157ea2a2551fd814bc66c5"
     },
     "config_groupTabTemporaryState_option_noChild": {
         "message": "하위 항목이 더 이상 없을 때 이 탭 닫기"

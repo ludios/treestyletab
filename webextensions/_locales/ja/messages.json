@@ -669,7 +669,6 @@
   "config_autoAttachOnDuplicated_after": { "message": "開く" },
 
   "config_fromExternal_caption": { "message": "他のアプリケーションから開かれたタブ" },
-  "config_autoAttachOnOpenedFromExternal_before": { "message": "\u200b" },
   "config_autoAttachOnOpenedFromExternal_noControl": { "message": "(制御せず既定の位置に)" },
   "config_autoAttachOnOpenedFromExternal_independent": { "message": "独立したタブとして" },
   "config_autoAttachOnOpenedFromExternal_childTop": { "message": "現在のタブの最初の子として" },
@@ -684,7 +683,6 @@
 
   "config_sameSiteOrphan_caption": { "message": "現在のタブと同じWebサイトのタブ" },
   "config_sameSiteOrphan_description": { "message": "ロケーションバー、ブックマーク、履歴などから開かれた場合。" },
-  "config_autoAttachSameSiteOrphan_before": { "message": "\u200b" },
   "config_autoAttachSameSiteOrphan_noControl": { "message": "(制御せず既定の位置に)" },
   "config_autoAttachSameSiteOrphan_independent": { "message": "独立したタブとして" },
   "config_autoAttachSameSiteOrphan_childTop": { "message": "現在のタブの最初の子として" },
@@ -698,7 +696,6 @@
   "config_inheritContextualIdentityToSameSiteOrphanMode_lastActive": { "message": "現在のタブから継承" },
 
   "config_anyOtherTrigger_caption": { "message": "それ以外の契機で開かれたタブ" },
-  "config_autoAttachOnAnyOtherTrigger_before": { "message": "\u200b" },
   "config_autoAttachOnAnyOtherTrigger_noControl": { "message": "(制御せず既定の位置に)" },
   "config_autoAttachOnAnyOtherTrigger_independent": { "message": "独立したタブとして" },
   "config_autoAttachOnAnyOtherTrigger_childTop": { "message": "現在のタブの最初の子として" },
@@ -742,8 +739,6 @@
   "config_groupTabTemporaryState_caption": { "message": "場合ごとのグループ化用のタブの初期状態" },
   "config_groupTabTemporaryState_description": { "message": "新しいグループ化用のタブの初期状態です。タブのページ上で後から変更できます。" },
   "config_groupTabTemporaryState_option_default": { "message": "何もチェックしない" },
-  "config_groupTabTemporaryState_option_checked_before": { "message": "「" },
-  "config_groupTabTemporaryState_option_checked_after": { "message": "」をチェック済みにする" },
   "config_groupTabTemporaryState_option_noChild": { "message": "子タブがすべてなくなったら閉じる" },
   "config_groupTabTemporaryState_option_oneChild": { "message": "子タブが1つ以下になったら閉じる" },
   "config_groupTabTemporaryStateForNewTabsFromBookmarks_label": { "message": "ブックマークから開かれたタブをグループ化した場合:" },

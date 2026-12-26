@@ -582,7 +582,6 @@
   "config_autoAttachOnDuplicated_after": { "message": "\u200b" },
 
   "config_fromExternal_caption": { "message": "Новая вкладка передается извне Firefox" },
-  "config_autoAttachOnOpenedFromExternal_before": { "message": "Открыть как" },
   "config_autoAttachOnOpenedFromExternal_noControl": { "message": "(не контролируется)" },
   "config_autoAttachOnOpenedFromExternal_independent": { "message": "независимую вкладку" },
   "config_autoAttachOnOpenedFromExternal_childTop": { "message": "Первая дочерняя текущей вкладки" },
@@ -596,7 +595,6 @@
   "config_inheritContextualIdentityToTabsFromExternalMode_lastActive": { "message": "Наследовать от текущей вкладки" },
 
   "config_sameSiteOrphan_caption": { "message": "Если новая вкладка открывается с сайтом, как в текущей вкладке -" },
-  "config_autoAttachSameSiteOrphan_before": { "message": "Открыть ее как " },
   "config_autoAttachSameSiteOrphan_noControl": { "message": "(не контролируется)" },
   "config_autoAttachSameSiteOrphan_independent": { "message": "независимую вкладку" },
   "config_autoAttachSameSiteOrphan_childTop": { "message": "Первая дочерняя текущей вкладки" },
@@ -610,7 +608,6 @@
   "config_inheritContextualIdentityToSameSiteOrphanMode_lastActive": { "message": "Наследовать от текущей вкладки" },
 
   "config_anyOtherTrigger_caption": { "message": "Вкладки из любого другого триггера" },
-  "config_autoAttachOnAnyOtherTrigger_before": { "message": "Открыть как" },
   "config_autoAttachOnAnyOtherTrigger_noControl": { "message": "(не контролируется)" },
   "config_autoAttachOnAnyOtherTrigger_independent": { "message": "независимую вкладку" },
   "config_autoAttachOnAnyOtherTrigger_childTop": { "message": "Первая дочерняя текущей вкладки" },
@@ -645,8 +642,6 @@
 
   "config_groupTabTemporaryState_caption": { "message": "Состояние (по умолчанию) группы вкладок для разных контекстов" },
   "config_groupTabTemporaryState_option_default": { "message": "Не проверять" },
-  "config_groupTabTemporaryState_option_checked_before": { "message": "Проверять \"" },
-  "config_groupTabTemporaryState_option_checked_after": { "message": "\"" },
   "config_groupTabTemporaryState_option_noChild": { "message": "Закрыть эту вкладку, когда не останется дочерних вкладок" },
   "config_groupTabTemporaryState_option_oneChild": { "message": "Закрыть эту вкладку, когда дочерних вкладок нету или одна" },
   "config_groupTabTemporaryStateForNewTabsFromBookmarks_label": { "message": "Для открытых из закладок:" },

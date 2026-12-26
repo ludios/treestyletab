@@ -673,7 +673,6 @@
   "config_autoAttachOnDuplicated_after": { "message": "\u200b" },
 
   "config_fromExternal_caption": { "message": "From another application" },
-  "config_autoAttachOnOpenedFromExternal_before": { "message": "Open as" },
   "config_autoAttachOnOpenedFromExternal_noControl": { "message": "Don't move it" },
   "config_autoAttachOnOpenedFromExternal_independent": { "message": "Root tab at the end" },
   "config_autoAttachOnOpenedFromExternal_childTop": { "message": "First child" },
@@ -688,7 +687,6 @@
 
   "config_sameSiteOrphan_caption": { "message": "Same website as the current tab" },
   "config_sameSiteOrphan_description": { "message": "Opened from the address bar, a bookmark or the history, for example." },
-  "config_autoAttachSameSiteOrphan_before": { "message": "Open as" },
   "config_autoAttachSameSiteOrphan_noControl": { "message": "Don't move it" },
   "config_autoAttachSameSiteOrphan_independent": { "message": "Root tab at the end" },
   "config_autoAttachSameSiteOrphan_childTop": { "message": "First child" },
@@ -702,7 +700,6 @@
   "config_inheritContextualIdentityToSameSiteOrphanMode_lastActive": { "message": "Same as current tab" },
 
   "config_anyOtherTrigger_caption": { "message": "Any other new tab" },
-  "config_autoAttachOnAnyOtherTrigger_before": { "message": "Open as" },
   "config_autoAttachOnAnyOtherTrigger_noControl": { "message": "Don't move it" },
   "config_autoAttachOnAnyOtherTrigger_independent": { "message": "Root tab at the end" },
   "config_autoAttachOnAnyOtherTrigger_childTop": { "message": "First child" },
@@ -746,8 +743,6 @@
   "config_groupTabTemporaryState_caption": { "message": "Close the group tab" },
   "config_groupTabTemporaryState_description": { "message": "Used for new group tabs. You can change it on the page of each group tab." },
   "config_groupTabTemporaryState_option_default": { "message": "Never" },
-  "config_groupTabTemporaryState_option_checked_before": { "message": "\"" },
-  "config_groupTabTemporaryState_option_checked_after": { "message": "\"" },
   "config_groupTabTemporaryState_option_noChild": { "message": "When it has no children" },
   "config_groupTabTemporaryState_option_oneChild": { "message": "When it has one child or none" },
   "config_groupTabTemporaryStateForNewTabsFromBookmarks_label": { "message": "Group tab for tabs opened from a bookmark folder" },
