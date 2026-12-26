@@ -669,7 +669,7 @@ async function onContextMenu(event) {
 
   const openedByKeyboardOperation = (
     event.button == 0 &&
-    !event.aleKey &&
+    !event.altKey &&
     !event.ctrlKey &&
     !event.shiftKey &&
     !event.metaKey
