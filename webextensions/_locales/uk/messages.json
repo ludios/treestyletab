@@ -1061,10 +1061,6 @@
     "message": "Закрити вкладку",
     "hash": "d1f1cd1622da31c005a894c0637d041f"
   },
-  "config_treeDoubleClickBehavior_close_note": {
-    "message": " (*симулює вбудовану у оглядач поведінку при \"browser.tabs.closeTabByDblclick\"=\"true\")",
-    "hash": "d8b64880b17c20688559a94ed2ff9d3e"
-  },
   "config_treeDoubleClickBehavior_none": {
     "message": "Нічого",
     "hash": "a0a28b9a09a44d3e69599b6500e47a0e"
@@ -1085,23 +1081,31 @@
     "message": "Рек. набір налаштувань, з використанням Узгоджених Поведінок Вкладок, контрольованих TST.",
     "hash": "df4df688560663ae563026750f91d228"
   },
-  "config_parentTabOperationBehavior_entireTree": {
+  "config_closeParentBehavior_entireTree": {
     "message": "Також закрити дочірні вкладки",
     "hash": "5cca2c7e00509b533ac27480faa107b2"
   },
-  "config_parentTabOperationBehavior_replaceWithGroupTab": {
+  "config_closeParentBehavior_replaceWithGroupTab": {
     "message": "Замінити закриту батьківську вкладку порожньою і зберегти дерево",
     "hash": "bae77603511129041f997446ae38e264"
   },
-  "config_parentTabOperationBehavior_promoteFirst": {
+  "config_closeParentBehavior_promoteFirst": {
     "message": "Назначити першу дочірню вкладку новою батьківською",
     "hash": "7d9ef7ce8af303e8a33caa8574317a7b"
   },
-  "config_parentTabOperationBehavior_promoteAll": {
+  "config_moveParentBehavior_promoteFirst": {
+    "message": "Назначити першу дочірню вкладку новою батьківською",
+    "hash": "7d9ef7ce8af303e8a33caa8574317a7b"
+  },
+  "config_closeParentBehavior_promoteAll": {
     "message": "Назначити всі дочірні вкладки на рівень закритої батьківської вкладки",
     "hash": "d0446f256bfee09412a5d4c7d3f25069"
   },
-  "config_parentTabOperationBehavior_detach": {
+  "config_closeParentBehavior_detach": {
+    "message": "Звільнити дочірні вкладки з дерева",
+    "hash": "aca2455af4600f6f16dcbd352c3fcb12"
+  },
+  "config_moveParentBehavior_detach": {
     "message": "Звільнити дочірні вкладки з дерева",
     "hash": "aca2455af4600f6f16dcbd352c3fcb12"
   },

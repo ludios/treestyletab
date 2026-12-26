@@ -24,6 +24,24 @@ function indent(level = 1) {
   return '\u00A0\u00A0\u00A0'.repeat(level);
 }
 
+// The choices for a closed or moved parent tab, in the order of the options page
+function createParentTabOperationItems(key) {
+  const prefix = `config_${key.split('_')[0]}_`; // "config_closeParentBehavior_" or "config_moveParentBehavior_"
+  return [
+    ['promoteFirst',         Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_FIRST_CHILD],
+    ['promoteAll',           Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_ALL_CHILDREN],
+    ['promoteIntelligently', Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_INTELLIGENTLY],
+    ['detach',               Constants.kPARENT_TAB_OPERATION_BEHAVIOR_DETACH_ALL_CHILDREN],
+    ['replaceWithGroupTab',  Constants.kPARENT_TAB_OPERATION_BEHAVIOR_REPLACE_WITH_GROUP_TAB],
+    ['entireTree',           Constants.kPARENT_TAB_OPERATION_BEHAVIOR_ENTIRE_TREE],
+  ].map(([name, value]) => ({
+    title: browser.i18n.getMessage(`${prefix}${name}`),
+    key,
+    value,
+    type:  'radio',
+  }));
+}
+
 const mItems = [
   {
     title:    browser.i18n.getMessage('config_appearance_caption'),
@@ -101,6 +119,12 @@ const mItems = [
         title:    browser.i18n.getMessage('config_sidebarPosition_caption'),
         children: [
           {
+            title: browser.i18n.getMessage('config_sidebarPosition_auto'),
+            key:   'sidebarPosition',
+            value: Constants.kTABBAR_POSITION_AUTO,
+            type:  'radio'
+          },
+          {
             title: browser.i18n.getMessage('config_sidebarPosition_regular'),
             key:   'sidebarPosition',
             value: Constants.kTABBAR_POSITION_REGULAR,
@@ -110,12 +134,6 @@ const mItems = [
             title: browser.i18n.getMessage('config_sidebarPosition_inverted'),
             key:   'sidebarPosition',
             value: Constants.kTABBAR_POSITION_INVERTED,
-            type:  'radio'
-          },
-          {
-            title: browser.i18n.getMessage('config_sidebarPosition_auto'),
-            key:   'sidebarPosition',
-            value: Constants.kTABBAR_POSITION_AUTO,
             type:  'radio'
           },
         ]
@@ -337,6 +355,12 @@ const mItems = [
         title:    browser.i18n.getMessage('config_treeDoubleClickBehavior_caption'),
         children: [
           {
+            title: browser.i18n.getMessage('config_treeDoubleClickBehavior_none'),
+            key:   'treeDoubleClickBehavior',
+            value: Constants.kTREE_DOUBLE_CLICK_BEHAVIOR_NONE,
+            type:  'radio'
+          },
+          {
             title: browser.i18n.getMessage('config_treeDoubleClickBehavior_toggleCollapsed'),
             key:   'treeDoubleClickBehavior',
             value: Constants.kTREE_DOUBLE_CLICK_BEHAVIOR_TOGGLE_COLLAPSED,
@@ -349,34 +373,28 @@ const mItems = [
             type:  'radio'
           },
           {
-            title: `${browser.i18n.getMessage('config_treeDoubleClickBehavior_close')}${browser.i18n.getMessage('config_treeDoubleClickBehavior_close_note')}`,
+            title: browser.i18n.getMessage('config_treeDoubleClickBehavior_close'),
             key:   'treeDoubleClickBehavior',
             value: Constants.kTREE_DOUBLE_CLICK_BEHAVIOR_CLOSE,
             type:  'radio'
           },
-          {
-            title: browser.i18n.getMessage('config_treeDoubleClickBehavior_none'),
-            key:   'treeDoubleClickBehavior',
-            value: Constants.kTREE_DOUBLE_CLICK_BEHAVIOR_NONE,
-            type:  'radio'
-          }
         ]
       },
       {
         title:    browser.i18n.getMessage('config_fixupTreeOnTabVisibilityChanged_caption'),
         children: [
           {
+            title: browser.i18n.getMessage('config_fixupTreeOnTabVisibilityChanged_keep'),
+            key:   'fixupTreeOnTabVisibilityChanged',
+            value: false,
+            type:  'radio'
+          },
+          {
             title: browser.i18n.getMessage('config_fixupTreeOnTabVisibilityChanged_fix'),
             key:   'fixupTreeOnTabVisibilityChanged',
             value: true,
             type:  'radio'
           },
-          {
-            title: browser.i18n.getMessage('config_fixupTreeOnTabVisibilityChanged_keep'),
-            key:   'fixupTreeOnTabVisibilityChanged',
-            value: false,
-            type:  'radio'
-          }
         ]
       },
     ],
@@ -1051,61 +1069,15 @@ const mItems = [
           },
           {
             title:    indent() + browser.i18n.getMessage('config_closeParentBehavior_insideSidebar'),
-            children: [
-              {
-                title: browser.i18n.getMessage('config_parentTabOperationBehavior_replaceWithGroupTab'),
-                key:   'closeParentBehavior_insideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_REPLACE_WITH_GROUP_TAB,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_parentTabOperationBehavior_promoteFirst'),
-                key:   'closeParentBehavior_insideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_FIRST_CHILD,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_parentTabOperationBehavior_promoteAll'),
-                key:   'closeParentBehavior_insideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_ALL_CHILDREN,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_parentTabOperationBehavior_promoteIntelligently'),
-                key:   'closeParentBehavior_insideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_INTELLIGENTLY,
-                type:  'radio'
-              }
-            ]
+            children: createParentTabOperationItems('closeParentBehavior_insideSidebar_expanded')
           },
           {
             title:    indent() + browser.i18n.getMessage('config_closeParentBehavior_outsideSidebar'),
-            children: [
-              {
-                title: browser.i18n.getMessage('config_parentTabOperationBehavior_replaceWithGroupTab'),
-                key:   'closeParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_REPLACE_WITH_GROUP_TAB,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_parentTabOperationBehavior_promoteFirst'),
-                key:   'closeParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_FIRST_CHILD,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_parentTabOperationBehavior_promoteAll'),
-                key:   'closeParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_ALL_CHILDREN,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_parentTabOperationBehavior_promoteIntelligently'),
-                key:   'closeParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_INTELLIGENTLY,
-                type:  'radio'
-              }
-            ]
+            children: createParentTabOperationItems('closeParentBehavior_outsideSidebar_expanded')
+          },
+          {
+            title:    indent() + browser.i18n.getMessage('config_parentTabOperation_movedElsewhere'),
+            children: createParentTabOperationItems('moveParentBehavior_outsideSidebar_expanded')
           },
           { type: 'separator' },
           {
@@ -1116,32 +1088,7 @@ const mItems = [
           },
           {
             title:    indent() + browser.i18n.getMessage('config_parentTabOperationBehaviorMode_consistent_caption'),
-            children: [
-              {
-                title: browser.i18n.getMessage('config_parentTabOperationBehavior_replaceWithGroupTab'),
-                key:   'closeParentBehavior_insideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_REPLACE_WITH_GROUP_TAB,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_parentTabOperationBehavior_promoteFirst'),
-                key:   'closeParentBehavior_insideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_FIRST_CHILD,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_parentTabOperationBehavior_promoteAll'),
-                key:   'closeParentBehavior_insideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_ALL_CHILDREN,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_parentTabOperationBehavior_promoteIntelligently'),
-                key:   'closeParentBehavior_insideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_INTELLIGENTLY,
-                type:  'radio'
-              }
-            ]
+            children: createParentTabOperationItems('closeParentBehavior_insideSidebar_expanded')
           },
           { type:   'separator',
             expert: true, },
@@ -1155,381 +1102,48 @@ const mItems = [
           {
             title:    indent() + browser.i18n.getMessage('config_closeParentBehavior_insideSidebar_expanded_caption'),
             expert:   true,
-            children: [
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_entireTree'),
-                key:   'closeParentBehavior_insideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_ENTIRE_TREE,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_replaceWithGroupTab'),
-                key:   'closeParentBehavior_insideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_REPLACE_WITH_GROUP_TAB,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteFirst'),
-                key:   'closeParentBehavior_insideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_FIRST_CHILD,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteAll'),
-                key:   'closeParentBehavior_insideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_ALL_CHILDREN,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteIntelligently'),
-                key:   'closeParentBehavior_insideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_INTELLIGENTLY,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_detach'),
-                key:   'closeParentBehavior_insideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_DETACH_ALL_CHILDREN,
-                type:  'radio'
-              }
-            ]
-          },
-          {
-            title:    indent() + browser.i18n.getMessage('config_closeParentBehavior_outsideSidebar_collapsed_caption'),
-            expert:   true,
-            children: [
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_entireTree'),
-                key:   'closeParentBehavior_outsideSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_ENTIRE_TREE,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_replaceWithGroupTab'),
-                key:   'closeParentBehavior_outsideSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_REPLACE_WITH_GROUP_TAB,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteFirst'),
-                key:   'closeParentBehavior_outsideSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_FIRST_CHILD,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteAll'),
-                key:   'closeParentBehavior_outsideSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_ALL_CHILDREN,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteIntelligently'),
-                key:   'closeParentBehavior_outsideSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_INTELLIGENTLY,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_detach'),
-                key:   'closeParentBehavior_outsideSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_DETACH_ALL_CHILDREN,
-                type:  'radio'
-              }
-            ]
-          },
-          {
-            title:    indent(2) + browser.i18n.getMessage('config_closeParentBehavior_noSidebar_collapsed_caption'),
-            expert:   true,
-            children: [
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_entireTree'),
-                key:   'closeParentBehavior_noSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_ENTIRE_TREE,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_replaceWithGroupTab'),
-                key:   'closeParentBehavior_noSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_REPLACE_WITH_GROUP_TAB,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteFirst'),
-                key:   'closeParentBehavior_noSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_FIRST_CHILD,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteAll'),
-                key:   'closeParentBehavior_noSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_ALL_CHILDREN,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteIntelligently'),
-                key:   'closeParentBehavior_noSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_INTELLIGENTLY,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_detach'),
-                key:   'closeParentBehavior_noSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_DETACH_ALL_CHILDREN,
-                type:  'radio'
-              }
-            ]
+            children: createParentTabOperationItems('closeParentBehavior_insideSidebar_expanded')
           },
           {
             title:    indent() + browser.i18n.getMessage('config_closeParentBehavior_outsideSidebar_expanded_caption'),
             expert:   true,
-            children: [
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_entireTree'),
-                key:   'closeParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_ENTIRE_TREE,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_replaceWithGroupTab'),
-                key:   'closeParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_REPLACE_WITH_GROUP_TAB,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteFirst'),
-                key:   'closeParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_FIRST_CHILD,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteAll'),
-                key:   'closeParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_ALL_CHILDREN,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteIntelligently'),
-                key:   'closeParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_INTELLIGENTLY,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_detach'),
-                key:   'closeParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_DETACH_ALL_CHILDREN,
-                type:  'radio'
-              }
-            ]
+            children: createParentTabOperationItems('closeParentBehavior_outsideSidebar_expanded')
           },
           {
             title:    indent(2) + browser.i18n.getMessage('config_closeParentBehavior_noSidebar_expanded_caption'),
             expert:   true,
-            children: [
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_entireTree'),
-                key:   'closeParentBehavior_noSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_ENTIRE_TREE,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_replaceWithGroupTab'),
-                key:   'closeParentBehavior_noSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_REPLACE_WITH_GROUP_TAB,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteFirst'),
-                key:   'closeParentBehavior_noSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_FIRST_CHILD,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteAll'),
-                key:   'closeParentBehavior_noSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_ALL_CHILDREN,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_promoteIntelligently'),
-                key:   'closeParentBehavior_noSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_INTELLIGENTLY,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_closeParentBehavior_detach'),
-                key:   'closeParentBehavior_noSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_DETACH_ALL_CHILDREN,
-                type:  'radio'
-              }
-            ]
+            children: createParentTabOperationItems('closeParentBehavior_noSidebar_expanded')
           },
           {
-            title:    indent() + browser.i18n.getMessage('config_moveParentBehavior_outsideSidebar_collapsed_caption'),
+            title:    indent() + browser.i18n.getMessage('config_closeParentBehavior_outsideSidebar_collapsed_caption'),
             expert:   true,
-            children: [
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_entireTree'),
-                key:   'moveParentBehavior_outsideSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_ENTIRE_TREE,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_replaceWithGroupTab'),
-                key:   'moveParentBehavior_outsideSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_REPLACE_WITH_GROUP_TAB,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_promoteFirst'),
-                key:   'moveParentBehavior_outsideSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_FIRST_CHILD,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_promoteAll'),
-                key:   'moveParentBehavior_outsideSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_ALL_CHILDREN,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_promoteIntelligently'),
-                key:   'moveParentBehavior_outsideSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_INTELLIGENTLY,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_detach'),
-                key:   'moveParentBehavior_outsideSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_DETACH_ALL_CHILDREN,
-                type:  'radio'
-              }
-            ]
+            children: createParentTabOperationItems('closeParentBehavior_outsideSidebar_collapsed')
           },
           {
-            title:    indent(2) + browser.i18n.getMessage('config_moveParentBehavior_noSidebar_collapsed_caption'),
+            title:    indent(2) + browser.i18n.getMessage('config_closeParentBehavior_noSidebar_collapsed_caption'),
             expert:   true,
-            children: [
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_entireTree'),
-                key:   'moveParentBehavior_noSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_ENTIRE_TREE,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_replaceWithGroupTab'),
-                key:   'moveParentBehavior_noSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_REPLACE_WITH_GROUP_TAB,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_promoteFirst'),
-                key:   'moveParentBehavior_noSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_FIRST_CHILD,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_promoteAll'),
-                key:   'moveParentBehavior_noSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_ALL_CHILDREN,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_promoteIntelligently'),
-                key:   'moveParentBehavior_noSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_INTELLIGENTLY,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_detach'),
-                key:   'moveParentBehavior_noSidebar_collapsed',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_DETACH_ALL_CHILDREN,
-                type:  'radio'
-              }
-            ]
+            children: createParentTabOperationItems('closeParentBehavior_noSidebar_collapsed')
           },
           {
             title:    indent() + browser.i18n.getMessage('config_moveParentBehavior_outsideSidebar_expanded_caption'),
             expert:   true,
-            children: [
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_entireTree'),
-                key:   'moveParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_ENTIRE_TREE,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_replaceWithGroupTab'),
-                key:   'moveParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_REPLACE_WITH_GROUP_TAB,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_promoteFirst'),
-                key:   'moveParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_FIRST_CHILD,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_promoteAll'),
-                key:   'moveParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_ALL_CHILDREN,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_promoteIntelligently'),
-                key:   'moveParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_INTELLIGENTLY,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_detach'),
-                key:   'moveParentBehavior_outsideSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_DETACH_ALL_CHILDREN,
-                type:  'radio'
-              }
-            ]
+            children: createParentTabOperationItems('moveParentBehavior_outsideSidebar_expanded')
           },
           {
             title:    indent(2) + browser.i18n.getMessage('config_moveParentBehavior_noSidebar_expanded_caption'),
             expert:   true,
-            children: [
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_entireTree'),
-                key:   'moveParentBehavior_noSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_ENTIRE_TREE,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_replaceWithGroupTab'),
-                key:   'moveParentBehavior_noSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_REPLACE_WITH_GROUP_TAB,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_promoteFirst'),
-                key:   'moveParentBehavior_noSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_FIRST_CHILD,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_promoteAll'),
-                key:   'moveParentBehavior_noSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_ALL_CHILDREN,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_promoteIntelligently'),
-                key:   'moveParentBehavior_noSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_PROMOTE_INTELLIGENTLY,
-                type:  'radio'
-              },
-              {
-                title: browser.i18n.getMessage('config_moveParentBehavior_detach'),
-                key:   'moveParentBehavior_noSidebar_expanded',
-                value: Constants.kPARENT_TAB_OPERATION_BEHAVIOR_DETACH_ALL_CHILDREN,
-                type:  'radio'
-              }
-            ]
-          }
+            children: createParentTabOperationItems('moveParentBehavior_noSidebar_expanded')
+          },
+          {
+            title:    indent() + browser.i18n.getMessage('config_moveParentBehavior_outsideSidebar_collapsed_caption'),
+            expert:   true,
+            children: createParentTabOperationItems('moveParentBehavior_outsideSidebar_collapsed')
+          },
+          {
+            title:    indent(2) + browser.i18n.getMessage('config_moveParentBehavior_noSidebar_collapsed_caption'),
+            expert:   true,
+            children: createParentTabOperationItems('moveParentBehavior_noSidebar_collapsed')
+          },
         ]
       },
       { type: 'separator' },
@@ -1626,11 +1240,6 @@ const mItems = [
       {
         title: indent() + browser.i18n.getMessage('config_autoGroupNewTabsFromOthers_label'),
         key:   'autoGroupNewTabsFromOthers',
-        type:  'checkbox',
-      },
-      {
-        title: indent() + browser.i18n.getMessage('config_renderTreeInGroupTabs_label'),
-        key:   'renderTreeInGroupTabs',
         type:  'checkbox',
       },
       { type: 'separator' },
@@ -1775,6 +1384,12 @@ const mItems = [
             type:  'radio'
           },
         ],
+      },
+      { type: 'separator' },
+      {
+        title: browser.i18n.getMessage('config_renderTreeInGroupTabs_label'),
+        key:   'renderTreeInGroupTabs',
+        type:  'checkbox',
       },
       { type: 'separator', expert: true },
       {
@@ -1974,11 +1589,6 @@ const mItems = [
             title:    indent() + browser.i18n.getMessage('config_extraItems_tabs_topLevel'),
             children: [
               {
-                title: browser.i18n.getMessage('context_toggleSticky_command'),
-                key:   'context_topLevel_toggleSticky',
-                type:  'checkbox',
-              },
-              {
                 title: browser.i18n.getMessage('context_reloadTree_command'),
                 key:   'context_topLevel_reloadTree',
                 type:  'checkbox',
@@ -2035,8 +1645,13 @@ const mItems = [
                 type:  'checkbox',
               },
               {
-                title: browser.i18n.getMessage('context_closeOthers_command'),
-                key:   'context_topLevel_closeOthers',
+                title: browser.i18n.getMessage('context_copyTreeLinks_command'),
+                key:   'context_topLevel_copyTreeLinks',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_copyDescendantsLinks_command'),
+                key:   'context_topLevel_copyDescendantsLinks',
                 type:  'checkbox',
               },
               {
@@ -2050,11 +1665,6 @@ const mItems = [
                 type:  'checkbox',
               },
               {
-                title: browser.i18n.getMessage('context_collapseAll_command'),
-                key:   'context_topLevel_collapseAll',
-                type:  'checkbox',
-              },
-              {
                 title: browser.i18n.getMessage('context_expandTree_command'),
                 key:   'context_topLevel_expandTree',
                 type:  'checkbox',
@@ -2065,8 +1675,18 @@ const mItems = [
                 type:  'checkbox',
               },
               {
+                title: browser.i18n.getMessage('context_collapseAll_command'),
+                key:   'context_topLevel_collapseAll',
+                type:  'checkbox',
+              },
+              {
                 title: browser.i18n.getMessage('context_expandAll_command'),
                 key:   'context_topLevel_expandAll',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_closeOthers_command'),
+                key:   'context_topLevel_closeOthers',
                 type:  'checkbox',
               },
               {
@@ -2080,13 +1700,8 @@ const mItems = [
                 type:  'checkbox',
               },
               {
-                title: browser.i18n.getMessage('context_copyTreeLinks_command'),
-                key:   'context_topLevel_copyTreeLinks',
-                type:  'checkbox',
-              },
-              {
-                title: browser.i18n.getMessage('context_copyDescendantsLinks_command'),
-                key:   'context_topLevel_copyDescendantsLinks',
+                title: browser.i18n.getMessage('context_toggleSticky_command'),
+                key:   'context_topLevel_toggleSticky',
                 type:  'checkbox',
               },
             ],
@@ -2094,11 +1709,6 @@ const mItems = [
           {
             title:    indent() + browser.i18n.getMessage('config_extraItems_tabs_subMenu'),
             children: [
-              {
-                title: browser.i18n.getMessage('context_toggleSticky_command'),
-                key:   'context_toggleSticky',
-                type:  'checkbox',
-              },
               {
                 title: browser.i18n.getMessage('context_reloadTree_command'),
                 key:   'context_reloadTree',
@@ -2156,8 +1766,13 @@ const mItems = [
                 type:  'checkbox',
               },
               {
-                title: browser.i18n.getMessage('context_closeOthers_command'),
-                key:   'context_closeOthers',
+                title: browser.i18n.getMessage('context_copyTreeLinks_command'),
+                key:   'context_copyTreeLinks',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_copyDescendantsLinks_command'),
+                key:   'context_copyDescendantsLinks',
                 type:  'checkbox',
               },
               {
@@ -2171,11 +1786,6 @@ const mItems = [
                 type:  'checkbox',
               },
               {
-                title: browser.i18n.getMessage('context_collapseAll_command'),
-                key:   'context_collapseAll',
-                type:  'checkbox',
-              },
-              {
                 title: browser.i18n.getMessage('context_expandTree_command'),
                 key:   'context_expandTree',
                 type:  'checkbox',
@@ -2186,8 +1796,18 @@ const mItems = [
                 type:  'checkbox',
               },
               {
+                title: browser.i18n.getMessage('context_collapseAll_command'),
+                key:   'context_collapseAll',
+                type:  'checkbox',
+              },
+              {
                 title: browser.i18n.getMessage('context_expandAll_command'),
                 key:   'context_expandAll',
+                type:  'checkbox',
+              },
+              {
+                title: browser.i18n.getMessage('context_closeOthers_command'),
+                key:   'context_closeOthers',
                 type:  'checkbox',
               },
               {
@@ -2201,13 +1821,8 @@ const mItems = [
                 type:  'checkbox',
               },
               {
-                title: browser.i18n.getMessage('context_copyTreeLinks_command'),
-                key:   'context_copyTreeLinks',
-                type:  'checkbox',
-              },
-              {
-                title: browser.i18n.getMessage('context_copyDescendantsLinks_command'),
-                key:   'context_copyDescendantsLinks',
+                title: browser.i18n.getMessage('context_toggleSticky_command'),
+                key:   'context_toggleSticky',
                 type:  'checkbox',
               },
             ],

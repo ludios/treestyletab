@@ -1076,10 +1076,6 @@
     "message": "si la barre latérale est fermée,",
     "hash": "04048d7d2cb0e5b7b226483683babbb9"
   },
-  "config_parentTabOperationBehavior_entireTree": {
-    "message": "Fermer également les descendants",
-    "hash": "5cca2c7e00509b533ac27480faa107b2"
-  },
   "config_closeParentBehavior_entireTree": {
     "message": "Fermer tout l'arbre",
     "hash": "1d55090de466314823ee70319c0dcf49"
@@ -1088,23 +1084,43 @@
     "message": "Déplacer l'arbre entier",
     "hash": "4e4d80e740ebfa8c2f6b86d352d3fa57"
   },
-  "config_parentTabOperationBehavior_replaceWithGroupTab": {
+  "config_closeParentBehavior_replaceWithGroupTab": {
     "message": "Remplacer l'onglet parent par un onglet factice et garder l'arbre",
     "hash": "bae77603511129041f997446ae38e264"
   },
-  "config_parentTabOperationBehavior_promoteFirst": {
+  "config_moveParentBehavior_replaceWithGroupTab": {
+    "message": "Remplacer l'onglet parent par un onglet factice et garder l'arbre",
+    "hash": "bae77603511129041f997446ae38e264"
+  },
+  "config_closeParentBehavior_promoteFirst": {
     "message": "Le premier onglet enfant devient le nouveau parent",
     "hash": "7d9ef7ce8af303e8a33caa8574317a7b"
   },
-  "config_parentTabOperationBehavior_promoteAll": {
+  "config_moveParentBehavior_promoteFirst": {
+    "message": "Le premier onglet enfant devient le nouveau parent",
+    "hash": "7d9ef7ce8af303e8a33caa8574317a7b"
+  },
+  "config_closeParentBehavior_promoteAll": {
     "message": "Tous les onglets enfants passent au même niveau que l'onglet parent",
     "hash": "d0446f256bfee09412a5d4c7d3f25069"
   },
-  "config_parentTabOperationBehavior_promoteIntelligently": {
+  "config_moveParentBehavior_promoteAll": {
+    "message": "Tous les onglets enfants passent au même niveau que l'onglet parent",
+    "hash": "d0446f256bfee09412a5d4c7d3f25069"
+  },
+  "config_closeParentBehavior_promoteIntelligently": {
     "message": "Le premier onglet enfant devient le nouveau parent si l'onglet fermé n'avait pas de parent, sinon tous les enfants passent au même niveau que l'onglet fermé",
     "hash": "9a59795e6532eb8426657263a2213f9e"
   },
-  "config_parentTabOperationBehavior_detach": {
+  "config_moveParentBehavior_promoteIntelligently": {
+    "message": "Le premier onglet enfant devient le nouveau parent si l'onglet fermé n'avait pas de parent, sinon tous les enfants passent au même niveau que l'onglet fermé",
+    "hash": "9a59795e6532eb8426657263a2213f9e"
+  },
+  "config_closeParentBehavior_detach": {
+    "message": "Libère les onglets enfants de l'arbre",
+    "hash": "aca2455af4600f6f16dcbd352c3fcb12"
+  },
+  "config_moveParentBehavior_detach": {
     "message": "Libère les onglets enfants de l'arbre",
     "hash": "aca2455af4600f6f16dcbd352c3fcb12"
   },

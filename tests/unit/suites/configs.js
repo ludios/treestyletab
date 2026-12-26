@@ -43,7 +43,7 @@ export function testRadioButtonsInOptionsAreGrouped() {
 }
 
 export function testItemsOfBrowserActionMenu() {
-  const keys = Array.from(read('background/browser-action-menu.js').matchAll(/\bkey: +'([^']+)'/g), ([, key]) => key);
+  const keys = Array.from(read('background/browser-action-menu.js').matchAll(/\b(?:key: +|createParentTabOperationItems\()'([^']+)'/g), ([, key]) => key);
   assert.ok(keys.length > 100);
   assert.deepStrictEqual(keys.filter(key => !isAvailable(key)), []);
 }

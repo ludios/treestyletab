@@ -2026,10 +2026,6 @@
     "message": "Tabblad sluiten",
     "hash": "d1f1cd1622da31c005a894c0637d041f"
   },
-  "config_treeDoubleClickBehavior_close_note": {
-    "message": " (*bootst het gedrag van \"browser.tabs.closeTabByDblclick\"=\"true\" na)",
-    "hash": "d8b64880b17c20688559a94ed2ff9d3e"
-  },
   "config_treeDoubleClickBehavior_none": {
     "message": "Niets doen",
     "hash": "a0a28b9a09a44d3e69599b6500e47a0e"
@@ -2098,10 +2094,6 @@
     "message": "als de zijbalk wordt gesloten,",
     "hash": "04048d7d2cb0e5b7b226483683babbb9"
   },
-  "config_parentTabOperationBehavior_entireTree": {
-    "message": "Gehele boom sluiten/verplaatsen",
-    "hash": "5cca2c7e00509b533ac27480faa107b2"
-  },
   "config_closeParentBehavior_entireTree": {
     "message": "Gehele boom sluiten",
     "hash": "1d55090de466314823ee70319c0dcf49"
@@ -2109,10 +2101,6 @@
   "config_moveParentBehavior_entireTree": {
     "message": "Gehele boom verplaatsen",
     "hash": "4e4d80e740ebfa8c2f6b86d352d3fa57"
-  },
-  "config_parentTabOperationBehavior_replaceWithGroupTab": {
-    "message": "Bovenliggend gesloten/verplaatst tabblad vervangen door tabbladgroep",
-    "hash": "bae77603511129041f997446ae38e264"
   },
   "config_closeParentBehavior_replaceWithGroupTab": {
     "message": "Bovenliggend gesloten tabblad vervangen door tabbladgroep",
@@ -2122,10 +2110,6 @@
     "message": "Bovenliggend verplaatst tabblad vervangen door tabbladgroep",
     "hash": "cd926504b8c839344344914291c5ad99"
   },
-  "config_parentTabOperationBehavior_promoteFirst": {
-    "message": "Bovenliggend tabblad vervangen door eerste onderliggend tabblad",
-    "hash": "7d9ef7ce8af303e8a33caa8574317a7b"
-  },
   "config_closeParentBehavior_promoteFirst": {
     "message": "Bovenliggend tabblad vervangen door eerste onderliggend tabblad",
     "hash": "7d9ef7ce8af303e8a33caa8574317a7b"
@@ -2133,10 +2117,6 @@
   "config_moveParentBehavior_promoteFirst": {
     "message": "Bovenliggend tabblad vervangen door eerste onderliggend tabblad",
     "hash": "7d9ef7ce8af303e8a33caa8574317a7b"
-  },
-  "config_parentTabOperationBehavior_promoteAll": {
-    "message": "Bovenliggend tabblad vervangen door alle onderliggende tabbladen",
-    "hash": "d0446f256bfee09412a5d4c7d3f25069"
   },
   "config_closeParentBehavior_promoteAll": {
     "message": "Bovenliggend tabblad vervangen door alle onderliggende tabbladen",
@@ -2146,10 +2126,6 @@
     "message": "Bovenliggend tabblad vervangen door alle onderliggende tabbladen",
     "hash": "d0446f256bfee09412a5d4c7d3f25069"
   },
-  "config_parentTabOperationBehavior_promoteIntelligently": {
-    "message": "Bovenliggend tabblad vervangen door eerste onderliggende tabblad, anders door alle onderliggende tabbladen",
-    "hash": "9a59795e6532eb8426657263a2213f9e"
-  },
   "config_closeParentBehavior_promoteIntelligently": {
     "message": "Bovenliggend tabblad vervangen door eerste onderliggende tabblad, anders door alle onderliggende tabbladen",
     "hash": "9a59795e6532eb8426657263a2213f9e"
@@ -2157,10 +2133,6 @@
   "config_moveParentBehavior_promoteIntelligently": {
     "message": "Bovenliggend tabblad vervangen door eerste onderliggende tabblad, anders door alle onderliggende tabbladen",
     "hash": "9a59795e6532eb8426657263a2213f9e"
-  },
-  "config_parentTabOperationBehavior_detach": {
-    "message": "Alle onderliggende tabbladen uit boom halen",
-    "hash": "aca2455af4600f6f16dcbd352c3fcb12"
   },
   "config_closeParentBehavior_detach": {
     "message": "Alle onderliggende tabbladen uit boom halen",

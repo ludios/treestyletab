@@ -1628,9 +1628,6 @@
   "config_treeDoubleClickBehavior_close": {
     "message": "关闭标签页（ * 模拟 Firefox 中对应 \"browser.tabs.closeTabByDblclick\"=\"true\" 的内置行为）"
   },
-  "config_treeDoubleClickBehavior_close_note": {
-    "message": "（ * 模拟浏览器中对应于 \"browser.tabs.closeTabByDblclick\"=\"true\" 的内置行为）"
-  },
   "config_treeDoubleClickBehavior_none": {
     "message": "什么都不做"
   },
@@ -1682,17 +1679,11 @@
   "config_moveParentBehavior_noSidebar_expanded_caption": {
     "message": "如果侧栏被关闭，"
   },
-  "config_parentTabOperationBehavior_entireTree": {
-    "message": "关闭/移动 整个标签树"
-  },
   "config_closeParentBehavior_entireTree": {
     "message": "关闭整个标签树"
   },
   "config_moveParentBehavior_entireTree": {
     "message": "移动整个标签树"
-  },
-  "config_parentTabOperationBehavior_replaceWithGroupTab": {
-    "message": "用一个分组标签页替代被 关闭/移动 的父项"
   },
   "config_closeParentBehavior_replaceWithGroupTab": {
     "message": "用一个分组标签页替代被关闭的父项"
@@ -1700,17 +1691,11 @@
   "config_moveParentBehavior_replaceWithGroupTab": {
     "message": "用一个分组标签页替代被移动的父项"
   },
-  "config_parentTabOperationBehavior_promoteFirst": {
-    "message": "总是将首序子项提升为新的父项"
-  },
   "config_closeParentBehavior_promoteFirst": {
     "message": "总是将首序子项提升为新的父项"
   },
   "config_moveParentBehavior_promoteFirst": {
     "message": "总是将首序子项提升为新的父项"
-  },
-  "config_parentTabOperationBehavior_promoteAll": {
-    "message": "总是将所有子项提升到父项级别"
   },
   "config_closeParentBehavior_promoteAll": {
     "message": "总是将所有子项提升到父项级别"
@@ -1718,17 +1703,11 @@
   "config_moveParentBehavior_promoteAll": {
     "message": "总是将所有子项提升到父项级别"
   },
-  "config_parentTabOperationBehavior_promoteIntelligently": {
-    "message": "如果是根项级别则仅提升首序子项，否则就提升所有子项"
-  },
   "config_closeParentBehavior_promoteIntelligently": {
     "message": "如果是根项级别则仅提升首序子项，否则就提升所有子项"
   },
   "config_moveParentBehavior_promoteIntelligently": {
     "message": "如果是根项级别则仅提升首序子项，否则就提升所有子项"
-  },
-  "config_parentTabOperationBehavior_detach": {
-    "message": "释放来自该标签树的所有子项"
   },
   "config_closeParentBehavior_detach": {
     "message": "释放来自该标签树的所有子项"
