@@ -466,7 +466,6 @@
   "config_style_none_info": { "message": " (*Prosím, prispôsobte si všetko sami cez \"Rozšírené\" => \"Vlastný štýl\")" },
 
   "config_colorScheme_caption": { "message": "Farebná schéma:" },
-  "config_colorScheme_photon": { "message": "Photon" },
   "config_colorScheme_systemColor": { "message": "Systémová farba" },
 
   "config_maxTreeLevel_before": { "message": "Odsadzovať karty do úrovne" },
@@ -487,7 +486,6 @@
   "config_animationForce_label": { "message": "Povoliť animácie bez ohľadu na systémové nastavenie \"obmedziť animácie\"" },
   "config_tabPreviewTooltip_label": { "message": "Zobrazovať náhľad karty pri prejdení myšou nad kartou namiesto klasickej bubliny" },
   "config_tabPreviewTooltip_description": { "message": "Je potrebné povoliť spúšťanie skriptov na webových stránkach." },
-  "config_tabPreviewTooltipRenderIn_label_before": { "message": "\u200b" },
   "config_tabPreviewTooltipRenderIn_content": { "message": "v oblasti obsahu (a nezobrazovať nič, ak to nie je možné)" },
   "config_tabPreviewTooltipRenderIn_sidebar": { "message": "vždy v bočnom paneli" },
   "config_tabPreviewTooltipRenderIn_anywhere": { "message": "v oblasti obsahu, ak je to možné, inak v bočnom paneli" },
@@ -526,7 +524,6 @@
   "config_syncDeviceInfo_name_description_before": { "message": "TST nedokáže zistiť názov tohto zariadenia, ktorý ste nastavili pre Firefox Sync, kvôli obmedzeniam API rozšírení. Nastavte tomuto zariadeniu rozpoznateľný názov manuálne. (Odporúča sa skopírovať " },
   "config_syncDeviceInfo_name_description_link": { "message": "názov zariadenia pre Firefox Sync" },
   "config_syncDeviceInfo_name_description_href": { "message": "https://accounts.firefox.com/settings/clients" },
-  "config_syncDeviceInfo_name_description_after": { "message": ".)" },
   "config_syncDeviceExpirationDays_label_before": { "message": "Automaticky vypršať platnosť nepoužívaných zariadení, keď nie sú pripojené dlhšie ako " },
   "config_syncDeviceExpirationDays_label_after": { "message": " dní" },
   "config_syncDeviceExpirationDays_description": { "message": "\"0\" znamená \"bez vypršania\"." },
@@ -791,8 +788,7 @@
   "config_moveParentBehavior_detach":                       { "message": "Uvoľniť všetky podradené karty zo stromu" },
 
   "config_warnOnCloseTabs_label": { "message": "Upozorniť ma pri pokuse zavrieť viacero kariet" },
-  "config_warnOnCloseTabsThreshold_before": { "message": "Neupozorňovať, ak je počet zatváraných kariet najviac " },
-  "config_warnOnCloseTabsThreshold_after": { "message": "\u200b" },
+  "config_warnOnCloseTabsThreshold_before": { "message": "Neupozorňovať, ak je počet zatváraných kariet menší ako " },
   "config_warnOnCloseTabsByClosebox_label": { "message": "Upozorniť ma pri pokuse zavrieť viacero kariet bežným kliknutím na tlačidlo zatvorenia" },
   "config_warnOnCloseTabsWithListing_label": { "message": "Zobraziť zoznam zatváraných kariet v potvrdzovacom dialógovom okne" },
 

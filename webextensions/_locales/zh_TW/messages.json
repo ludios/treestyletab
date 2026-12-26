@@ -369,7 +369,6 @@
     "config_title": { "message": "Tree Style Tab 設定" },
 
     "config_showExpertOptions_label": { "message": "解鎖專家選項" },
-    "config_openOptionsInTab_label": { "message": "Open this options page in more wide space" },
   
     "config_appearance_caption": { "message": "外觀" },
   
@@ -388,7 +387,6 @@
     "config_style_none_info": { "message": "(※在「進階設定」=>「User Style Sheet」中自行裝飾)" },
   
     "config_colorScheme_caption": { "message": "配色:" },
-    "config_colorScheme_photon": { "message": "Photon" },
     "config_colorScheme_systemColor": { "message": "系統配色" },
   
     "config_maxTreeLevel_before": { "message": "最多縮進" },
@@ -399,15 +397,10 @@
     "config_maxFaviconizedPinnedTabsInOneRow_label_before": { "message": "一列最多顯示" },
     "config_maxFaviconizedPinnedTabsInOneRow_label_after": { "message": "個分頁" },
     "config_maxFaviconizedPinnedTabsInOneRow_description": { "message": "0 以下表自動計算。" },
-    "config_maxPinnedTabsRowsAreaPercentage_label_before": { "message": "Maximum height of the area for pinned tabs:" },
     "config_maxPinnedTabsRowsAreaPercentage_label_after":  { "message": "% of the sidebar" },
     "config_animation_label": { "message": "啟用動畫效果" },
-    "config_animationForce_label": { "message": "Enable animations regardless \"reduce animations\" platform settings" },
     "config_showCollapsedDescendantsByTooltip_label": { "message": "分頁提示顯示收合子分頁情報" },
-    "config_suppressGapFromShownOrHiddenToolbar_caption": { "message": "Suppress visual gap of the sidebar contents produced by temporarily shown/hidden toolbars on following cases" },
     "config_suppressGapFromShownOrHiddenToolbarOnFullScreen_label": { "message": "全螢幕視窗" },
-    "config_suppressGapFromShownOrHiddenToolbarOnNewTab_label": { "message": "Blank new tabs on Firefox 85 and later" },
-    "config_suppressGapFromShownOrHiddenToolbarOnlyOnMouseOperation_label": { "message": "Only when triggered by a mouse operation in the sidebar" },
     "config_showDialogInSidebar_label": { "message": "Show dialogs in the sidebar if possible" },
   
 
@@ -416,23 +409,12 @@
     "config_extraItems_tabs_caption": { "message": "額外快捷選單項" },
     "config_extraItems_tabs_topLevel": { "message": "頂層" },
     "config_extraItems_tabs_subMenu": { "message": "子選單" },
-    "config_extraItems_tabs_middleClick": { "message": "Action on Middle Click" },
-    "config_extraItems_bookmarks_caption": { "message": "Additional Bookmarks Context Menu Items" },
-    "config_openAllBookmarksWithStructureDiscarded_label": { "message": "Keep tabs pended until they become active" },
   
-    "config_sendTabsToDevice_caption": { "message": "Send Tabs to Other Devices with the context menu via Firefox Sync" },
     "config_syncRequirements_description": { "message": "This feature depends on Firefox Sync, and tabs can be sent only to devices with TST installed. Please activate Firefox Sync with Firefox's options at first, and install TST to other devices also." },
     "config_syncDeviceInfo_name_label": { "message": "此裝置的名稱及圖示：" },
-    "config_syncDeviceInfo_name_description_before": { "message": "TST cannot detect the name of this device you configured for Firefox Sync, due to restrictions of WebExtensions API. Please set an identifiable name for this device manually. (It is recommended to copy " },
-    "config_syncDeviceInfo_name_description_link": { "message": "the device name for Firefox Sync" },
     "config_syncDeviceInfo_name_description_href": { "message": "https://accounts.firefox.com/settings/clients" },
-    "config_syncDeviceInfo_name_description_after": { "message": ".)" },
-    "config_syncDeviceExpirationDays_label_before": { "message": "Expire unused devices automatically when they are not connected over " },
-    "config_syncDeviceExpirationDays_label_after": { "message": " days" },
-    "config_syncDeviceExpirationDays_description": { "message": "\"0\" means \"no expiration\"." },
     "config_syncUnsendableUrlPattern_label": { "message": "Matching rule to treat unsendable URL of tabs:" },
     "config_syncUnsendableUrlPattern_description": { "message": "This must be synchronized to the \"services.sync.engine.tabs.filteredUrls\" of Firefox itself." },
-    "config_otherDevices_caption": { "message": "Active other devices:" },
     "config_removeDeviceButton_label": { "message": "刪除" },
     "config_removeDeviceButton_tooltip": { "message": "從列表中刪除此裝置" },
   
@@ -468,7 +450,6 @@
     "config_autoAttachOnNewTabButtonMiddleClick_nextSiblingWithInheritedContainer": { "message": "與 Ctrl-click 相同 (next sibling, same container)" },
     "config_autoAttachOnNewTabButtonMiddleClick_after": { "message": "\u200b" },
   
-    "config_autoAttachOnNewTabButtonAccelClick_before": { "message": "For Ctrl/⌘-click, open new blank tab as" },
     "config_autoAttachOnNewTabButtonAccelClick_noControl": { "message": "(不控制)" },
     "config_autoAttachOnNewTabButtonAccelClick_independent": { "message": "獨立分頁" },
     "config_autoAttachOnNewTabButtonAccelClick_child": { "message": "目前分頁之子分頁" },
@@ -499,7 +480,6 @@
     "config_autoAttachOnOpenedFromExternal_after": { "message": "\u200b" },
     "config_inheritContextualIdentityToTabsFromExternal_label": { "message": "繼承目前分頁之容器" },
     "config_inheritContextualIdentityToTabsFromExternalMode_default": { "message": "(不控制)" },
-    "config_inheritContextualIdentityToTabsFromExternalMode_parent": { "message": "Inherit from the parent tab on the tree" },
     "config_inheritContextualIdentityToTabsFromExternalMode_lastActive": { "message": "從目前分頁繼承" },
   
     "config_sameSiteOrphan_caption": { "message": "和目前分頁網站相同，並由網址列或 Firefox 外部產生的分頁" },
@@ -512,10 +492,8 @@
     "config_autoAttachSameSiteOrphan_after": { "message": "\u200b" },
     "config_inheritContextualIdentityToSameSiteOrphanMode_label": { "message": "Container:" },
     "config_inheritContextualIdentityToSameSiteOrphanMode_default": { "message": "(不控制)" },
-    "config_inheritContextualIdentityToSameSiteOrphanMode_parent": { "message": "Inherit from the parent tab on the tree" },
     "config_inheritContextualIdentityToSameSiteOrphanMode_lastActive": { "message": "從目前分頁繼承" },
   
-    "config_anyOtherTrigger_caption": { "message": "Tabs from any other trigger" },
     "config_autoAttachOnAnyOtherTrigger_before": { "message": "開啟為" },
     "config_autoAttachOnAnyOtherTrigger_noControl": { "message": "(不控制)" },
     "config_autoAttachOnAnyOtherTrigger_independent": { "message": "獨立分頁" },
@@ -526,25 +504,18 @@
     "config_autoAttachOnAnyOtherTrigger_caution": { "message": "*警告: This option has a risk breaking behavior of other addons." },
     "config_inheritContextualIdentityToTabsFromAnyOtherTriggerMode_label": { "message": "Container:" },
     "config_inheritContextualIdentityToTabsFromAnyOtherTriggerMode_default": { "message": "(不控制)" },
-    "config_inheritContextualIdentityToTabsFromAnyOtherTriggerMode_parent": { "message": "Inherit from the parent tab on the tree" },
     "config_inheritContextualIdentityToTabsFromAnyOtherTriggerMode_lastActive": { "message": "從目前分頁繼承" },
   
     "config_insertNewChildAt_caption": { "message": "新子分頁開啟於" },
     "config_insertNewChildAt_noControl": { "message": "不控制(由 Firefox 或其他附加元件決定)" },
-    "config_insertNewChildAt_nextToLastRelatedTab": { "message": "Next to the recently opened child, or next to the parent" },
     "config_insertNewChildAt_top": { "message": "樹的前端" },
     "config_insertNewChildAt_end": { "message": "樹的末尾" },
   
     "config_insertNewTabFromPinnedTabAt_caption": { "message": "由釘選分開啟的新分頁開啟於" },
     "config_insertNewTabFromPinnedTabAt_noControl": { "message": "不控制(由 Firefox 或其他附加元件決定)" },
-    "config_insertNewTabFromPinnedTabAt_nextToLastRelatedTab": { "message": "Next to the recently opened child, or near the opener" },
     "config_insertNewTabFromPinnedTabAt_top": { "message": "樹的前端" },
     "config_insertNewTabFromPinnedTabAt_end": { "message": "樹的末尾" },
   
-    "config_insertDroppedTabsAt_caption": { "message": "Insertion position of children dropped onto a parent" },
-    "config_insertDroppedTabsAt_inherit": { "message": "Treat same as new children opened from the parent" },
-    "config_insertDroppedTabsAt_first": { "message": "The top of the tree (next to the parent)" },
-    "config_insertDroppedTabsAt_end": { "message": "The end of the tree" },      
 
     "config_groupTab_caption": { "message": "自動聚合分頁" },
   
@@ -553,36 +524,24 @@
     "config_requireBookmarksPermission_tooltiptext": { "message": "This feature needs a right to access bookmarks. Click here to request an required permission." },
     "config_requestPermissions_bookmarks_autoGroupNewTabs_before": { "message": "(" },
     "config_requestPermissions_bookmarks_autoGroupNewTabs_after": { "message": "Allow to detect bookmarks corresponding to tabs)" },
-    "config_tabsFromSameFolderMinThresholdPercentage_before": { "message": "Treat all new tabs as opened from one bookmark folder, if over " },
-    "config_tabsFromSameFolderMinThresholdPercentage_after": { "message":  "% tabs have corresponding bookmark in common bookmark folder" },
-    "config_autoGroupNewTabsFromOthers_label": { "message": "Auto-group tabs opened at a time from non-bookmark triggers also" },
     "config_tabBunchesDetectionDelayOnNewWindow_before": { "message": "但開新視窗時，在" },
     "config_tabBunchesDetectionDelayOnNewWindow_after": { "message": "亳秒內開啟的分頁視為「首頁」而不自動聚合" },
     "config_warnOnAutoGroupNewTabs_label": { "message": "自動聚合前確認" },
-    "config_warnOnAutoGroupNewTabsWithListing_label": { "message": "List tabs to be grouped in the confirmation dialog" },
   
     "config_autoGroupNewTabsFromPinned_label": { "message": "同個釘選分頁開啟的分頁自動聚合" },
     "config_renderTreeInGroupTabs_label": { "message": "在群組分頁顯示樹" },
 
-    "config_groupTabTemporaryState_caption": { "message": "Default state of group tabs for each context" },
-    "config_groupTabTemporaryState_option_default": { "message": "Check to nothing" },
-    "config_groupTabTemporaryState_option_checked_before": { "message": "Check to the \"" },
     "config_groupTabTemporaryState_option_checked_after": { "message": "\"" },
     "config_groupTabTemporaryState_option_noChild": { "message": "無子分頁時自動關閉" },
     "config_groupTabTemporaryState_option_oneChild": { "message": "剩餘 1 個子分頁時關閉此分頁" },
-    "config_groupTabTemporaryStateForNewTabsFromBookmarks_label": { "message": "For tabs opened from bookmarks:" },
-    "config_groupTabTemporaryStateForNewTabsFromOthers_label": { "message": "For tabs opened at a time from non-bookmark triggers:" },
     "config_groupTabTemporaryStateForChildrenOfPinned_label_TRANSLATION_NEED_UPDATED": { "message": "For tabs opened from same pinned tab:" },
-    "config_groupTabTemporaryStateForOrphanedTabs_label": { "message": "Opened to replace a closed parent tab:" },
   
     "config_inheritContextualIdentityToNewTabMode_label": { "message": "Container:" },
     "config_inheritContextualIdentityToNewTabMode_default": { "message": "(不控制)" },
-    "config_inheritContextualIdentityToNewTabMode_parent": { "message": "Inherit from the parent tab on the tree" },
     "config_inheritContextualIdentityToNewTabMode_lastActive": { "message": "從目前分頁繼承" },
     "config_inheritContextualIdentityToNewTabMode_choose_inContainerManager": { "message": "選擇要分別使用哪個容器來開啟分頁 (&S)" },
   
 
-    "config_treeBehavior_caption": { "message": "Tree Behavior" },
 
     "config_successorTabControlLevel_caption": { "message": "關閉目前分頁時，若為最後一個子分頁則" },
     "config_successorTabControlLevel_inTree": { "message": "切換到上一個分頁" },
@@ -600,9 +559,7 @@
     "config_autoCollapseExpandSubtreeOnAttach_label": { "message": "創建新樹時自動折疊其他樹" },
     "config_autoCollapseExpandSubtreeOnSelect_label": { "message": "切換分頁時，自動展開該樹並折疊其他樹" },
     "config_autoCollapseExpandSubtreeOnSelectExceptActiveTabRemove_label": { "message": "不包含關閉目前分頁造成的切換" },
-    "config_unfocusableCollapsedTab_label": { "message": "When a tab under a collapsed tree gets focus, expand its tree automatically" },
     "config_autoDiscardTabForUnexpectedFocus_label": { "message": "Keep tabs pending (unloaded) when tabs are accidentaly focused and the focus is redirected immediately" },
-    "config_avoidDiscardedTabToBeActivatedIfPossible_label": { "message": "Avoid pending (unloaded) tabs to be activated accidentally on current tab closes or tree collapsing" },
   
     "config_treeDoubleClickBehavior_caption":             { "message": "雙擊分頁" },
     "config_treeDoubleClickBehavior_toggleCollapsed":     { "message": "開關該樹" },
@@ -612,7 +569,6 @@
     "config_parentTabOperationBehaviorMode_caption":           { "message": "單獨關閉或移動父分頁時" },
 
     "config_parentTabOperationBehaviorMode_parallel":    { "message": "和 Firefox 內建的分頁列共用時" },
-    "config_closeParentBehavior_insideSidebar":       { "message": "When a parent tab with Expanded Tree is Closed via the sidebar," },
     "config_closeParentBehavior_outsideSidebar":      { "message": "當父分頁 (不論其樹為展開或收起狀態) 透過 Firebox 的原生分頁列、鍵盤快捷鍵、或是被其他附加元件關閉時，" },
 
     "config_parentTabOperationBehaviorMode_consistent": { "message": "不使用 Firefox 內建的分頁列時" },
@@ -622,12 +578,8 @@
     "config_closeParentBehavior_insideSidebar_expanded_caption":   { "message": "關閉: When a parent tab with Expanded Tree is Closed via the sidebar," },
     "config_closeParentBehavior_outsideSidebar_collapsed_caption": { "message": "關閉: When a parent tab with Collapsed Tree is Closed via Firefox's native tab bar, keyboard shortcuts or other addons," },
     "config_closeParentBehavior_outsideSidebar_expanded_caption":  { "message": "關閉: When a parent tab with Expanded Tree is Closed via Firefox's native tab bar, keyboard shortcuts or other addons," },
-    "config_closeParentBehavior_noSidebar_collapsed_caption":      { "message": "if the sidebar is closed," },
-    "config_closeParentBehavior_noSidebar_expanded_caption":       { "message": "if the sidebar is closed," },
     "config_moveParentBehavior_outsideSidebar_collapsed_caption":  { "message": "Move: When a parent tab with Collapsed Tree is Moved via Firefox's native tab bar, keyboard shortcuts or other addons," },
     "config_moveParentBehavior_outsideSidebar_expanded_caption":   { "message": "Move: When a parent tab with Expanded Tree is Moved via Firefox's native tab bar, keyboard shortcuts or other addons," },
-    "config_moveParentBehavior_noSidebar_collapsed_caption":       { "message": "if the sidebar is closed," },
-    "config_moveParentBehavior_noSidebar_expanded_caption":        { "message": "if the sidebar is closed," },
 
     "config_parentTabOperationBehavior_entireTree":                { "message": "一併關閉子孫分頁" },
     "config_closeParentBehavior_entireTree":                  { "message": "關閉整棵樹" },
@@ -649,7 +601,6 @@
     "config_moveParentBehavior_detach":                       { "message": "獨立全部子分頁" },
 
     "config_warnOnCloseTabs_label": { "message": "關閉多個分頁時警告" },
-    "config_warnOnCloseTabsByClosebox_label": { "message": "Warn me when I attempt to close multiple tabs by a normal click on a closebox" },
     "config_warnOnCloseTabsWithListing_label": { "message": "在確認對話框中列出將被關閉的分頁" },
   
 
@@ -659,7 +610,6 @@
     "config_tabDragBehavior_description":   { "message": "由於 Firefox 的限制，在分頁欄位放置時的行為取決於開始拖曳時的操作。" },
     "config_tabDragBehavior_label":         { "message": "拖曳" },
     "config_tabDragBehaviorShift_label":    { "message": "Shift + 拖曳" },
-    "config_tabDragBehavior_label_behaviorOutsideSidebar": { "message": "Behavior for Dropping Outside Sidebar" },
     "config_tabDragBehavior_doNothing":                    { "message": "無動作" },
     "config_tabDragBehavior_noteForDragstartOutsideSidebar": { "message": "When a parent tabs is dragged from Firefox's native tab bar, it will behave according to the section \"When a parent tab is Closed or Moved\"." },
     "config_showTabDragBehaviorNotification_label": { "message": "拖曳分頁到分頁欄外期間顯示說明" },
@@ -669,12 +619,6 @@
     "config_dropLinksOnTabBehavior_load":    { "message": "開啟於此分頁" },
     "config_dropLinksOnTabBehavior_newtab":  { "message": "開啟於新子分頁" },
 
-    "config_autoExpandOnLongHoverDelay_before":  { "message": "Expand collapsed tree with hovering over " },
-    "config_autoExpandOnLongHoverDelay_after":  { "message": "msec while dragging" },
-    "config_autoExpandOnLongHoverRestoreIniitalState_label":  { "message": "Collapse such trees automatically after a drag action is finished" },
-    "config_autoExpandIntelligently_label":  { "message": "Collapse other trees when collapsed tree is auto-expanded" },
-    "config_ignoreTabDropNearSidebarArea_label":  { "message": "Don't detach tab from window if it is dropped near the sidebar area" },
-    "config_ignoreTabDropNearSidebarArea_description": { "message": "Recommended to uncheck this if you use \"privacy.resistFingerprinting\"=\"true\"." },
 
 
     "config_more_caption": { "message": "更多..." },
@@ -683,10 +627,7 @@
 
     "config_requestPermissions_allUrls_ctrlTabTracking":   { "message": "Don't expand collapsed tree and skip collapsed descendants, while switching focus of tabs via keyboard shortcuts" },
     "config_requestPermissions_allUrls_ctrlTabTracking_description": { "message": "You need to allow executing scripts on webpages." },
-    "config_autoExpandOnTabSwitchingShortcutsDelay_before": { "message": "Expand active collapsed tree when the Tab key is pressed over " },
     "config_autoExpandOnTabSwitchingShortcutsDelay_after": { "message": "毫秒" },
-    "config_accelKey_label":   { "message": "Accelerator key for keyboard shortcuts:" },
-    "config_accelKey_description": { "message": "You need to match this to the config \"ui.key.accelKey\"." },
     "config_accelKey_auto":    { "message": "預設 (macOS=⌘, 其餘=Ctrl)" },
     "config_accelKey_alt":     { "message": "Alt" },
     "config_accelKey_control": { "message": "Ctrl/Control" },
@@ -703,10 +644,7 @@
     "config_defaultBookmarkParentId_label_before":  { "message": "加入新書籤到" },
     "config_defaultBookmarkParentId_label_after":   { "message": "中" },
   
-    "config_undoMultipleTabsClose_label": { "message": "Restore the set of tabs most recently closed, when one of them is restored via the \"Reopen Closed Tab\" command" },
   
-    "config_scrollLines_label_before": { "message": "Scroll up or down " },
-    "config_scrollLines_label_after":  { "message": "lines via \"Scroll Tabs Up/Down by Lines\" shortcut commands" },
 
     "config_tryRecoverTreeStructure_caption": { "message": "還原樹狀結構" },
     "config_tryRecoverTreeStructure_description": { "message": "若重新啟動瀏覽器時樹狀結構意外遺失，或許可以從殘留的資訊還原樹狀結構。" },
@@ -723,14 +661,12 @@
     "config_userStyleRules_description_after": { "message": "。" },
     "config_userStyleRules_description_link_uri": { "message": "https://github.com/piroor/treestyletab/wiki/Code-snippets-for-custom-style-rules#for-version-2x" },
     "config_userStyleRules_themeRules_description": { "message": "除現有的瀏覽器佈景主題外，也可以「var()」使用以下的自訂屬性：" },
-    "config_userStyleRules_themeRules_description_alphaVariations": { "message": "You can change the opacity of the color with a number suffix like \"--theme-colors-tab_background_text-30\" per 10% (for example, this case means 30% opacity.)" },
     "config_userStyleRules_import": { "message": "自檔案載入" },
     "config_userStyleRules_export": { "message": "儲存成檔案" },
     "config_userStyleRules_overwrite_title":     { "message": "要取代目前的主題規則嗎？" },
     "config_userStyleRules_overwrite_message":   { "message": "Do you want the current style rules to be replaced with the loaded file completely?" },
     "config_userStyleRules_overwrite_overwrite": { "message": "全部取代" },
     "config_userStyleRules_overwrite_append":    { "message": "Append to the last" },
-    "config_tooLargeUserStyleRulesCaution": { "message": "Too long style rules! Please shorten more." },
     "config_userStyleRulesTheme_label":     { "message": "主題:" },
     "config_userStyleRulesTheme_auto":      { "message": "自動" },
     "config_userStyleRulesTheme_separator": { "message": "-----------------" },
@@ -765,10 +701,7 @@
   
     "config_link_startupPage_label": { "message": "初次啟動頁面" },
     "config_link_groupPage_label":   { "message": "群組分頁頁面" },
-    "config_link_tabbarPage_label":   { "message": "Page for Tab Bar" },
   
-    "config_enableLinuxBehaviors_label": { "message": "Activate Linux specific behaviors" },
-    "config_enableMacOSBehaviors_label": { "message": "Activate macOS specific behaviors" },
     "config_debug_label": { "message": "除錯模式" },
     "config_log_caption":               { "message": "詳細記錄" },
     "config_logTimestamp_label": { "message": "記錄時間戳記" },
@@ -786,9 +719,6 @@
     "config_useCachedTree_description": { "message": "※快取不一致導致操作不穩定時，取消再重勾此選項刷新快取應可改善。" },
     "config_maximumAcceptableDelayForTabDuplication_before": { "message": "中斷未於" },
     "config_maximumAcceptableDelayForTabDuplication_after": { "message": "亳秒完成的分頁複製。" },
-    "config_delayForDuplicatedTabDetection_label_before": { "message": "Delay to detect duplicated tabs:" },
-    "config_delayForDuplicatedTabDetection_label_after": { "message": "msec" },
-    "config_delayForDuplicatedTabDetection_description": { "message": "Please increase this if duplicated tabs are not detected correctly." },
     "config_delayForDuplicatedTabDetection_autoDetect": { "message": "自動偵測" },
     "config_delayForDuplicatedTabDetection_test": { "message": "Test detection" },
     "config_delayForDuplicatedTabDetection_test_resultMessage": { "message": "$PERCENTAGE$% successfully detected.",
@@ -800,7 +730,6 @@
     "config_labelOverflowStyle_crop":    { "message": "截斷並以「..」取代(效能更佳)" },
 
     "config_requestPermissions_bookmarks": { "message": "允許讀取和創建書籤" },
-    "config_requestPermissions_bookmarks_context": { "message": "Allow to open the context menu on bookmarks" },
   
     "config_requestPermissions_fallbackToToolbarButton_title": { "message": "點擊「Tree Style Tab」的工具列按鈕" },
     "config_requestPermissions_fallbackToToolbarButton_message": { "message": "由於 Firefox 的問題，不能由此頁頁要求權限，點擊工具列上的「Tree Style Tab」按鈕以給予權限。" },

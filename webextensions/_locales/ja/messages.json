@@ -861,7 +861,7 @@
   "config_warnOnCloseTabs_label": { "message": "同時に複数のタブを閉じるときは確認する" },
   "config_warnOnCloseTabs_caption": { "message": "複数のタブを閉じる時" },
   "config_warnOnCloseTabsThreshold_before": { "message": "閉じるタブの数が " },
-  "config_warnOnCloseTabsThreshold_after": { "message": " 以下の場合は確認しない" },
+  "config_warnOnCloseTabsThreshold_after": { "message": " 未満の場合は確認しない" },
   "config_warnOnCloseTabsThreshold_description": { "message": "ウィンドウのすべてのタブを閉じる時は、タブの数によらず確認します。" },
   "config_warnOnCloseTabsByClosebox_label": { "message": "クローズボックスの通常のクリック操作で同時に複数のタブを閉じるときは確認する" },
   "config_warnOnCloseTabsWithListing_label": { "message": "閉じようとしているタブの一覧を確認のダイアログに表示する" },

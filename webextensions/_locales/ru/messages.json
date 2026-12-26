@@ -433,7 +433,6 @@
   "config_style_none_info": { "message": " ( * Можете перекрасить всё самостоятельно через \"Расширенные настройки\" => \"Пользовательские стили\")" },
 
   "config_colorScheme_caption": { "message": "Цветовая схема:" },
-  "config_colorScheme_photon": { "message": "Photon" },
   "config_colorScheme_systemColor": { "message": "Системные цвета" },
 
   "config_maxTreeLevel_before": { "message": "Отступ вкладок до" },
@@ -479,7 +478,6 @@
   "config_syncDeviceInfo_name_description_before": { "message": "TST не может определить имя устройства, из-за ограничений API WebExtensions. Установите имя(id) для этого устройства вручную. (Рекомендуется копировать " },
   "config_syncDeviceInfo_name_description_link": { "message": "имя устройства из Firefox Sync" },
   "config_syncDeviceInfo_name_description_href": { "message": "https://accounts.firefox.com/settings/clients" },
-  "config_syncDeviceInfo_name_description_after": { "message": ".)" },
   "config_syncDeviceExpirationDays_label_before": { "message": "Автоисключение неиспользуемых устройств, если они не подключались более " },
   "config_syncDeviceExpirationDays_label_after": { "message": " дней" },
   "config_syncDeviceExpirationDays_description": { "message": "\"0\" - \"не исключать\"." },
@@ -514,7 +512,6 @@
 
   "config_insertNewTabFromFirefoxViewAt_caption": { "message": "Куда вставлять новые вкладки от Firefox View (будут появляться как корневые вкладки)" },
   "config_insertNewTabFromFirefoxViewAt_noControl": { "message": "Без изменений (оставлять решение за браузером или другими расширениями вкладок)" },
-  "config_insertNewTabFromFirefoxViewAt_nextToLastRelatedTab": { "message": "Next to the recently opened child, or near the opener" },
   "config_insertNewTabFromFirefoxViewAt_top": { "message": "В верху дерева (рядом с открывающей)" },
   "config_insertNewTabFromFirefoxViewAt_end": { "message": "В конце дерева" },
 

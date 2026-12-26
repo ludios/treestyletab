@@ -680,10 +680,6 @@
     "message": "Schéma de couleur :",
     "hash": "116757b55afc8e038df21da385c437da"
   },
-  "config_colorScheme_photon": {
-    "message": "Photon",
-    "hash": "311fd0d76e3c685954e10bbc330ac1da"
-  },
   "config_colorScheme_systemColor": {
     "message": "Couleur du système",
     "hash": "dab5540a8cd4047f9e3411859792c4eb"

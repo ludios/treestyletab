@@ -251,15 +251,15 @@ Please remind that some existing features or options may violate this policy due
     * `widget.content.gtk-theme-override`=unset (default)
   * TST's options (pattern 1, using "Proton" theme)
     * "Appearance" => "Theme" => "Proton" (default)
-    * "Development" => "Color scheme" => "System Color" (default)
+    * "Appearance" => "Other colors" => "System colors" (default)
   * TST's options (pattern 1b, using "Photon" theme)
     * "Appearance" => "Theme" => "Photon" (default)
-    * *"Advanced" => "Extra style rules..." => [paste these lines](https://github.com/piroor/treestyletab/blob/5a8569c22feeaedeecde623a86832db7bc0419a2/webextensions/sidebar/styles/photon/photon.css#L49-L76) (not default)*
-    * "Development" => "Color scheme" => "System Color" (default)
+    * *"Advanced" => "User style sheet" => [paste these lines](https://github.com/piroor/treestyletab/blob/5a8569c22feeaedeecde623a86832db7bc0419a2/webextensions/sidebar/styles/photon/photon.css#L49-L76) (not default)*
+    * "Appearance" => "Other colors" => "System colors" (default)
   * TST's options (pattern 2, using less extra style rules)
-    * *"Appearance" => "Theme" => "High Contrast" (not default)*
-    * "Advanced" => "Extra style rules..." => no active style rule (default)
-    * "Development" => "Color scheme" => "System Color" (default)
+    * *"Appearance" => "Theme" => "High contrast" (not default)*
+    * "Advanced" => "User style sheet" => no active style rule (default)
+    * "Appearance" => "Other colors" => "System colors" (default)
   
   For more details, please see also [the discussions in the issue #2667](https://github.com/piroor/treestyletab/issues/2667).
   </details>
@@ -268,8 +268,8 @@ Please remind that some existing features or options may violate this policy due
   In short, there is a workaround:
   
   1. Go to TST's options.
-  2. Choose "Development" => "Color scheme" => "Photon".
-  3. Add a [CSS declaration applying Firefox's native tab colors](https://github.com/piroor/treestyletab/wiki/Code-snippets-for-custom-style-rules#apply-tab-colors-exactly-same-to-firefoxs-native-2780) to "Advanced" => "Extra style rules for contents provided by Tree Style Tab".
+  2. Choose "Appearance" => "Other colors" => "Like Firefox".
+  3. Add a [CSS declaration applying Firefox's native tab colors](https://github.com/piroor/treestyletab/wiki/Code-snippets-for-custom-style-rules#apply-tab-colors-exactly-same-to-firefoxs-native-2780) to "Advanced" => "User style sheet".
   
   For more detailed background, please see also [my comment in the issue #2780](https://github.com/piroor/treestyletab/issues/2780#issuecomment-746043627).
   </details>
@@ -296,7 +296,7 @@ Please remind that some existing features or options may violate this policy due
   
   1. Go to TST's configuration.
   2. "Development" section.
-  3. Expand the section "All Configs". Then all internal configurations are listed.
+  3. Expand "All configs". Then all internal configurations are listed.
   4. Clear the ☐ `autoAttach` checkbox.
   5. Clear the ☐ `syncParentTabAndOpenerTab` checkbox.
   
@@ -319,7 +319,7 @@ Please remind that some existing features or options may violate this policy due
   </details>
 * <details id="feature-requests-controlling-where-new-tabs-are-opened-from-links-or-bookmarks"><summary>Controlling where new tabs are opened from <a href="https://github.com/piroor/treestyletab/issues/1052">links</a> or <a href="https://github.com/piroor/treestyletab/issues/263">bookmarks</a></summary>
   
-  Available with TST 3.7.0 and later, as an expert option: "Tabs from any other trigger" under the "New Tabs Behavior" section.
+  Available with TST 3.7.0 and later, as an expert option: "Any other new tab" under "New tabs" => "Where new tabs open".
   [We cannot control the behavior for each detailed case, due to limitations of the WebExtensions API.](https://github.com/piroor/treestyletab/issues/2391#issuecomment-542302281)
   </details>
 * <details id="feature-requests-context-menu-to-reach-tree-style-tab-options"><summary>Context menu to reach Tree Style Tab options</summary>
@@ -465,7 +465,7 @@ Please remind that some existing features or options may violate this policy due
   </details>
 * <details id="feature-requests-new-tab-is-not-opened-with-expected-position-and-container-when-it-is-opened-with-a-custom-url-instead-of-the-default-new-tab-page-2485"><summary>New tab is not opened with expected position and container, when it is opened with a custom URL instead of the default new tab page. (<a href="https://github.com/piroor/treestyletab/issues/2485#issuecomment-719673532">#2485</a>)</summary>
   
-  You need to change the TST's option `New Tabs Behavior` => `Basic control for New Blank Tab` => `Guess a newly opened tab as opened by "New Blank Tab" action, when it is opened with the URL` to detect new tabs opened with any custom URL.
+  You need to change the TST's option `New tabs` => `Recognizing blank tabs` => `Treat a new tab as blank if its title is one of these` => `or its URL is one of these` to detect new tabs opened with any custom URL.
   It is `about:newtab` by default for Firefox's native new tabs.
 
   * If you use any addon providing a fixed custom new tab page (ex. [Momentum](https://addons.mozilla.org/firefox/addon/momentumdash/)), open a new tab and show the developer tool with the keyboard shortcut `Ctrl-Shift-K`, then type `location.href` in the console. You'll see the actual URL of the new tab page like `moz-extension://XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX/dashboard.html`.

@@ -406,7 +406,6 @@
   "context_openAllBookmarksWithStructure_label": { "message": "&Alle als Zweig laden" },
   "context_openAllBookmarksWithStructureRecursively_label": { "message": "&Alle als Zweig inklusive Unterverzeichnisse laden" },
 
-  "config_showTreeCommandsInTabsContextMenuGlobally_label": { "message": "Show commands for tree of tabs in tab context menu globally ex. on the native tab bar" },
 
 
   "config_title": { "message": "Tree Style Tab Einstellungen" },
@@ -434,7 +433,6 @@
   "config_style_none_info": { "message": " (*Passe alles selbst über das Feld \"Erweitert\" => \"User Style Sheet\" an)" },
 
   "config_colorScheme_caption": { "message": "Farbschema:" },
-  "config_colorScheme_photon": { "message": "Photon" },
   "config_colorScheme_systemColor": { "message": "Systemfarben" },
 
   "config_maxTreeLevel_before": { "message": "Tabs einrücken bis" },
@@ -459,8 +457,6 @@
   "config_suppressGapFromShownOrHiddenToolbarOnNewTab_label": { "message": "Neuer leerer Tab unter Firefox 85 und später" },
   "config_suppressGapFromShownOrHiddenToolbarOnlyOnMouseOperation_label": { "message": "Nur wenn von einer Mausaktion auf der Seitenleiste ausgelöst" },
   "config_showDialogInSidebar_label": { "message": "Zeige Dialoge in Seitenleiste falls möglich" },
-  "config_outOfScreenTabsRenderingPages_label": { "message": "Number of pages to pre-render tabs:" },
-  "config_outOfScreenTabsRenderingPages_description": { "message": "* \"-1\" will pre-render all tabs for better scrolling performance, and as a trade off you may need to wait long time on initialization." },
   "config_renderHiddenTabs_label": { "message": "Zeige versteckte Tabs an, die von anderen Addons versteckt wurden" },
 
 
@@ -472,7 +468,6 @@
   "config_extraItems_tabs_middleClick": { "message": "Aktion bei Mittelklick" },
   "config_extraItems_bookmarks_caption": { "message": "Zusätzliche Einträge im Lesezeichen-Kontextmenü" },
   "config_openAllBookmarksWithStructureDiscarded_label": { "message": "Tabs ausstehend lassen bis sie aktiv werden" },
-  "config_suppressGroupTabForStructuredTabsFromBookmarks_label": { "message": "Suppress top-level group tab when opened tabs are already organized as a tree" },
 
   "config_sendTabsToDevice_caption": { "message": "Tabs über das Kontextmenü via Firefox Sync zu anderen Geräten senden" },
   "config_syncRequirements_description": { "message": "Diese Funktion hängt ab von Firefox Sync und Tabs können nur an Geräte gesendet werden, auf denen TST installiert ist. Bitte Firefox Sync über die Browsereinstellungen aktivieren und TST auf den anderen Geräten installieren." },
@@ -490,7 +485,6 @@
   "config_removeDeviceButton_label": { "message": "Löschen" },
   "config_removeDeviceButton_tooltip": { "message": "Dieses Gerät von der Liste löschen" },
 
-  "config_autoAttachOnContextNewTabCommand_before": { "message": "For the \"New Tab\" context menu command, open new blank tab as" },
   "config_autoAttachOnContextNewTabCommand_noControl": { "message": "(keine Steuerung)" },
   "config_autoAttachOnContextNewTabCommand_independent": { "message": "Eigenständiger Tab" },
   "config_autoAttachOnContextNewTabCommand_childTop": { "message": "Erster Untergeordneter vom jetztigen Tab" },
@@ -513,14 +507,8 @@
   "config_autoAttachOnOpenedWithOwner_nextSibling": { "message": "Nächster Nachbar des übergeordneten Tabs" },
   "config_autoAttachOnOpenedWithOwner_after": { "message": "\u200b" },
 
-  "config_insertNewTabFromFirefoxViewAt_caption": { "message": "Insertion position of new child tabs from Firefox View (will appear as root tabs)" },
   "config_insertNewTabFromFirefoxViewAt_noControl": { "message": "No control (respect the decision by the browser or other tab addons)" },
-  "config_insertNewTabFromFirefoxViewAt_nextToLastRelatedTab": { "message": "Next to the recently opened child, or near the opener" },
-  "config_insertNewTabFromFirefoxViewAt_top": { "message": "The top of the tree (near the opener)" },
-  "config_insertNewTabFromFirefoxViewAt_end": { "message": "The end of the tree" },
 
-  "config_autoGroupNewTabsFromFirefoxView_label": { "message": "Auto-group tabs opened from Firefox View (a new tab for grouping will be opened with a title like \"Tabs from ...\")" },
-  "config_groupTabTemporaryStateForChildrenOfFirefoxView_label": { "message": "Default state of group tabs for tabs opened from Firefox View:" },
 
   "config_insertNewTabFromPinnedTabAt_caption": { "message": "Einfügeposition von neuen untergeordneten Tabs (werden als Wurzel-Tab behandelt) für angeheftete Tabs" },
   "config_insertNewTabFromPinnedTabAt_noControl": { "message": "Keine Steuerung (berücksichtigt die Entscheidung von Firefox oder anderen Erweiterungen)" },
@@ -547,33 +535,24 @@
   "config_autoAttachOnNewTabCommand_before": { "message": "Neuen leeren Tab als " },
   "config_autoAttachOnNewTabCommand_noControl": { "message": "(keine Steuerung)" },
   "config_autoAttachOnNewTabCommand_independent": { "message": "eigenständigen Tab" },
-  "config_autoAttachOnNewTabCommand_childTop": { "message": "First Child of the current tab" },
-  "config_autoAttachOnNewTabCommand_childEnd": { "message": "Last Child of the current tab" },
   "config_autoAttachOnNewTabCommand_sibling": { "message": "Tab auf der Ebene des aktiven Tab" },
   "config_autoAttachOnNewTabCommand_nextSibling": { "message": "direkten Nachbar auf der Ebene des aktiven Tab" },
   "config_autoAttachOnNewTabCommand_after": { "message": "öffnen" },
   "config_guessNewOrphanTabAsOpenedByNewTabCommandTitle_before": { "message": "Guess a newly opened tab as opened by \"New Blank Tab\" action, when it is opened with title(s) " },
   "config_guessNewOrphanTabAsOpenedByNewTabCommandUrl_before": { "message": "Einen neuen Tab behandeln als sei er durch den Befehl \"Neuer leerer Tab\" geöffnet worden, wenn er mit dieser URL geöffnet wird:" },
-  "config_guessNewOrphanTabAsOpenedByNewTabCommandUrl_after": { "message": "(*You can list multiple values with a separator \"|\")" },
 
   "config_autoAttachOnNewTabButtonMiddleClick_before": { "message": "Mit der mittleren Maustaste einen neuen leeren Tab öffnen als" },
   "config_autoAttachOnNewTabButtonMiddleClick_noControl": { "message": "(keine Steuerung)" },
   "config_autoAttachOnNewTabButtonMiddleClick_independent": { "message": "eigenständigen Tab" },
-  "config_autoAttachOnNewTabButtonMiddleClick_childTop": { "message": "First Child of the current tab" },
-  "config_autoAttachOnNewTabButtonMiddleClick_childEnd": { "message": "Last Child of the current tab" },
   "config_autoAttachOnNewTabButtonMiddleClick_sibling": { "message": "Tab auf der Ebene des aktiven Tab" },
   "config_autoAttachOnNewTabButtonMiddleClick_nextSibling": { "message": "direkten Nachbar auf der Ebene des aktiven Tab" },
   "config_autoAttachOnNewTabButtonMiddleClick_nextSiblingWithInheritedContainer": { "message": "identisch mit Strg-Klick (nächster Nachbar, gleiche Umgebung)" },
   "config_autoAttachOnNewTabButtonMiddleClick_after": { "message": "\u200b" },
 
-  "config_middleClickPasteURLOnNewTabButton_label": { "message": "Open new tab with URL in the clipboard" },
-  "config_middleClickPasteURLOnNewTabButton_description": { "message": "Simulation of the browser's built-in behavior for \"browser.tabs.searchclipboardfor.middleclick\"=\"true\", and you may need to activate \"dom.events.asyncClipboard.clipboardItem\"." },
 
   "config_autoAttachOnNewTabButtonAccelClick_before": { "message": "Für Strg/⌘-Klick, neuen leeren Tab öffnen als" },
   "config_autoAttachOnNewTabButtonAccelClick_noControl": { "message": "(keine Steuerung)" },
   "config_autoAttachOnNewTabButtonAccelClick_independent": { "message": "eigenständigen Tab" },
-  "config_autoAttachOnNewTabButtonAccelClick_childTop": { "message": "First Child of the current tab" },
-  "config_autoAttachOnNewTabButtonAccelClick_childEnd": { "message": "Last Child of the current tab" },
   "config_autoAttachOnNewTabButtonAccelClick_sibling": { "message": "Tab auf der Ebene des aktiven Tab" },
   "config_autoAttachOnNewTabButtonAccelClick_nextSibling": { "message": "direkten Nachbar auf der Ebene des aktiven Tab" },
   "config_autoAttachOnNewTabButtonAccelClick_nextSiblingWithInheritedContainer": { "message": "direkter Nachbar, gleiche Umgebung" },
@@ -586,8 +565,6 @@
   "config_autoAttachOnDuplicated_before": { "message": "Den Tab duplizieren als" },
   "config_autoAttachOnDuplicated_noControl": { "message": "(keine Steuerung)" },
   "config_autoAttachOnDuplicated_independent": { "message": "eigenständigen Tab" },
-  "config_autoAttachOnDuplicated_childTop": { "message": "First Child of the current tab" },
-  "config_autoAttachOnDuplicated_childEnd": { "message": "Last Child of the current tab" },
   "config_autoAttachOnDuplicated_sibling": { "message": "Tab auf der Ebene des aktiven Tab" },
   "config_autoAttachOnDuplicated_nextSibling": { "message": "direkten Nachbar auf der Ebene des aktiven Tab" },
   "config_autoAttachOnDuplicated_after": { "message": "\u200b" },
@@ -767,8 +744,6 @@
   "config_dropLinksOnTabBehavior_ask":     { "message": "Immer nachfragen" },
   "config_dropLinksOnTabBehavior_load":    { "message": "In diesem Tab öffnen" },
   "config_dropLinksOnTabBehavior_newtab":  { "message": "In einem neuen untergeordneten Tab öffnen" },
-  "config_simulateTabsLoadInBackgroundInverted_label": { "message": "When you open a dropped link in a new tab, switch to it immediately" },
-  "config_simulateTabsLoadInBackgroundInverted_description": { "message": "Simulation of the browser's built-in option \"When you open a link, image or media in a new tab, switch to it immediately\" (\"browser.tabs.loadInBackground\")." },
   "config_tabsLoadInBackgroundDiscarded_label": { "message": "Tabs ausstehend lassen bis sie aktiv werden" },
 
   "config_insertDroppedTabsAt_caption": { "message": "Einfügeposition von Tabs, die auf übergeordnete Tabs abgelegt werden" },

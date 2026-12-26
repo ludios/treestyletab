@@ -1186,10 +1186,6 @@
     "message": "Kleurstelling:",
     "hash": "116757b55afc8e038df21da385c437da"
   },
-  "config_colorScheme_photon": {
-    "message": "Photon",
-    "hash": "311fd0d76e3c685954e10bbc330ac1da"
-  },
   "config_colorScheme_systemColor": {
     "message": "Systeemkleuren",
     "hash": "dab5540a8cd4047f9e3411859792c4eb"
@@ -1347,10 +1343,6 @@
   "config_syncDeviceInfo_name_description_href": {
     "message": "https://accounts.firefox.com/settings/clients",
     "hash": "b97aa4c6f62b551a6b74e7768370513c"
-  },
-  "config_syncDeviceInfo_name_description_after": {
-    "message": ".)",
-    "hash": "13b5f38218d1ebdd99cd929f5092c99b"
   },
   "config_syncDeviceExpirationDays_label_before": {
     "message": "Ongebruikte apparaten automatisch vergeten na een periode van",
